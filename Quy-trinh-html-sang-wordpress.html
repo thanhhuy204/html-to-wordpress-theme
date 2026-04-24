@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Quy Trình Chuyển Đổi HTML → WordPress</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════
+   DESIGN TOKENS
+   ═══════════════════════════════════════ */
+    :root {
+      --bg-deep: #050510;
+      --bg-surface: #0A0A1A;
+      --bg-elevated: #12122A;
+      --text-primary: #F0F0FF;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-indigo: #6366F1;
+      --accent-violet: #8B5CF6;
+      --accent-amber: #F59E0B;
+      --accent-green: #10B981;
+      --accent-cyan: #06B6D4;
+      --accent-rose: #F43F5E;
+      --accent-orange: #F97316;
+      --gradient-brand: linear-gradient(135deg, #6366F1 0%, #8B5CF6 40%, #06B6D4 100%);
+      --gradient-orange: linear-gradient(135deg, #F97316 0%, #F59E0B 100%);
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    /* ═══════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      height: 100dvh;
+      width: 100vw;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(99, 102, 241, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99, 102, 241, 0.025) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ═══════════════════════════════════════
+   DECK & SLIDE LAYOUT
+   ═══════════════════════════════════════ */
+    .deck {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: clamp(1.5rem, 4vw, 3.5rem);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(40px);
+      transition: opacity 0.5s var(--ease-expo), transform 0.5s var(--ease-expo);
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+      z-index: 5;
+    }
+
+    .slide.prev {
+      transform: translateX(-40px);
+    }
+
+    .slide-inner {
+      margin: auto;
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: clamp(0.8rem, 2vw, 1.6rem);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ═══════════════════════════════════════
+   TYPOGRAPHY
+   ═══════════════════════════════════════ */
+    .t-hero {
+      font-size: clamp(2.2rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .t-h1 {
+      font-size: clamp(1.6rem, 3.8vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .t-h2 {
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .t-h3 {
+      font-size: clamp(0.95rem, 1.8vw, 1.3rem);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .t-body {
+      font-size: clamp(0.85rem, 1.5vw, 1.1rem);
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .t-small {
+      font-size: clamp(0.75rem, 1vw, 0.9rem);
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .t-mono {
+      font-family: var(--mono);
+      font-size: clamp(0.75rem, 1.1vw, 0.95rem);
+    }
+
+    .gradient-text {
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .orange-text {
+      background: var(--gradient-orange);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ═══════════════════════════════════════
+   COMPONENTS
+   ═══════════════════════════════════════ */
+    .card {
+      background: linear-gradient(180deg, rgba(99, 102, 241, 0.06) 0%, rgba(139, 92, 246, 0.03) 100%);
+      border: 1px solid rgba(99, 102, 241, 0.12);
+      border-radius: 16px;
+      padding: clamp(14px, 2vw, 24px);
+      backdrop-filter: blur(8px);
+      transition: border-color 0.3s, box-shadow 0.3s;
+      text-align: left;
+    }
+
+    .card:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+      box-shadow: 0 0 40px rgba(99, 102, 241, 0.08);
+    }
+
+    .card-orange {
+      background: linear-gradient(180deg, rgba(249, 115, 22, 0.08) 0%, rgba(245, 158, 11, 0.04) 100%);
+      border: 1px solid rgba(249, 115, 22, 0.2);
+    }
+
+    .card-orange:hover {
+      border-color: rgba(249, 115, 22, 0.4);
+      box-shadow: 0 0 40px rgba(249, 115, 22, 0.1);
+    }
+
+    .card-cyan {
+      border-color: rgba(6, 182, 212, 0.2);
+    }
+
+    .card-cyan:hover {
+      border-color: rgba(6, 182, 212, 0.4);
+      box-shadow: 0 0 40px rgba(6, 182, 212, 0.08);
+    }
+
+    .card-green {
+      border-color: rgba(16, 185, 129, 0.2);
+    }
+
+    .card-green:hover {
+      border-color: rgba(16, 185, 129, 0.4);
+      box-shadow: 0 0 40px rgba(16, 185, 129, 0.08);
+    }
+
+    .card-violet {
+      border-color: rgba(139, 92, 246, 0.2);
+    }
+
+    .card-violet:hover {
+      border-color: rgba(139, 92, 246, 0.4);
+      box-shadow: 0 0 40px rgba(139, 92, 246, 0.08);
+    }
+
+    .card-amber {
+      border-color: rgba(245, 158, 11, 0.2);
+    }
+
+    .card-amber:hover {
+      border-color: rgba(245, 158, 11, 0.4);
+      box-shadow: 0 0 40px rgba(245, 158, 11, 0.08);
+    }
+
+    .card-rose {
+      border-color: rgba(244, 63, 94, 0.2);
+    }
+
+    .card-rose:hover {
+      border-color: rgba(244, 63, 94, 0.4);
+      box-shadow: 0 0 40px rgba(244, 63, 94, 0.08);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: clamp(0.72rem, 1vw, 0.88rem);
+      font-weight: 600;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      color: var(--accent-indigo);
+    }
+
+    .badge-orange {
+      background: rgba(249, 115, 22, 0.12);
+      border-color: rgba(249, 115, 22, 0.2);
+      color: var(--accent-orange);
+    }
+
+    .badge-green {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.2);
+      color: var(--accent-green);
+    }
+
+    .badge-cyan {
+      background: rgba(6, 182, 212, 0.12);
+      border-color: rgba(6, 182, 212, 0.2);
+      color: var(--accent-cyan);
+    }
+
+    .badge-amber {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.2);
+      color: var(--accent-amber);
+    }
+
+    .icon-circle {
+      width: clamp(38px, 4.5vw, 52px);
+      height: clamp(38px, 4.5vw, 52px);
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-circle svg {
+      width: clamp(18px, 2.2vw, 26px);
+      height: clamp(18px, 2.2vw, 26px);
+    }
+
+    .ic-indigo {
+      background: rgba(99, 102, 241, 0.15);
+      color: var(--accent-indigo);
+    }
+
+    .ic-violet {
+      background: rgba(139, 92, 246, 0.15);
+      color: var(--accent-violet);
+    }
+
+    .ic-cyan {
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--accent-cyan);
+    }
+
+    .ic-green {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-green);
+    }
+
+    .ic-amber {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent-amber);
+    }
+
+    .ic-orange {
+      background: rgba(249, 115, 22, 0.15);
+      color: var(--accent-orange);
+    }
+
+    .ic-rose {
+      background: rgba(244, 63, 94, 0.15);
+      color: var(--accent-rose);
+    }
+
+    /* ═══════════════════════════════════════
+   GRID LAYOUTS
+   ═══════════════════════════════════════ */
+    .grid {
+      display: grid;
+      gap: clamp(8px, 1.2vw, 16px);
+      width: 100%;
+    }
+
+    .grid-2 {
+      grid-template-columns: 1fr;
+    }
+
+    .grid-3 {
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 600px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    /* ═══════════════════════════════════════
+   MESH BACKGROUND
+   ═══════════════════════════════════════ */
+    .mesh-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .mesh-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      will-change: transform;
+      animation: meshFloat var(--dur, 20s) ease-in-out infinite alternate;
+    }
+
+    @keyframes meshFloat {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      33% {
+        transform: translate(var(--dx, 30px), var(--dy, -30px)) scale(1.1);
+      }
+
+      66% {
+        transform: translate(calc(var(--dx, 30px) * -0.5), calc(var(--dy, -30px) * -0.5)) scale(0.95);
+      }
+
+      100% {
+        transform: translate(var(--dx2, -20px), var(--dy2, 20px)) scale(1.05);
+      }
+    }
+
+    /* ═══════════════════════════════════════
+   ANIMATED ELEMENTS
+   ═══════════════════════════════════════ */
+    [data-a] {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .slide.active [data-a] {
+      animation: fadeUp 0.6s var(--ease-expo) forwards;
+      animation-delay: calc(var(--d, 0) * 110ms + 150ms);
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 0.6;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.06);
+      }
+    }
+
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -16;
+      }
+    }
+
+    /* ═══════════════════════════════════════
+   STEP LIST
+   ═══════════════════════════════════════ */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(6px, 1vw, 10px);
+      width: 100%;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: clamp(8px, 1.2vw, 12px) clamp(10px, 1.5vw, 16px);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      font-size: clamp(0.82rem, 1.3vw, 1rem);
+      color: var(--text-secondary);
+      text-align: left;
+    }
+
+    .step-num {
+      font-family: var(--mono);
+      font-size: clamp(0.7rem, 1vw, 0.85rem);
+      color: var(--accent-indigo);
+      font-weight: 600;
+      flex-shrink: 0;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      border-radius: 6px;
+      padding: 2px 7px;
+    }
+
+    /* ═══════════════════════════════════════
+   FLOW ARROW
+   ═══════════════════════════════════════ */
+    .flow-row {
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 1.5vw, 16px);
+      width: 100%;
+      justify-content: center;
+    }
+
+    .flow-arrow {
+      font-size: clamp(1.2rem, 2vw, 1.8rem);
+      color: var(--accent-indigo);
+      flex-shrink: 0;
+      opacity: 0.6;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    .flow-box {
+      flex: 1;
+      padding: clamp(12px, 2vw, 20px);
+      border-radius: 14px;
+      text-align: center;
+      min-width: 0;
+    }
+
+    /* ═══════════════════════════════════════
+   NAVIGATION UI
+   ═══════════════════════════════════════ */
+    .nav-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--gradient-brand);
+      transition: width 0.4s var(--ease-expo);
+      z-index: 100;
+      border-radius: 0 2px 2px 0;
+    }
+
+    .nav-counter {
+      position: fixed;
+      bottom: clamp(12px, 2vw, 22px);
+      right: clamp(12px, 2vw, 22px);
+      font-family: var(--mono);
+      font-size: clamp(0.6rem, 0.85vw, 0.75rem);
+      color: var(--text-muted);
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .nav-dots {
+      position: fixed;
+      bottom: clamp(12px, 2vw, 22px);
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      z-index: 100;
+    }
+
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      padding: 0;
+    }
+
+    .nav-dot.active {
+      background: var(--accent-indigo);
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    .nav-dot:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .nav-arrows {
+      position: fixed;
+      bottom: clamp(12px, 2vw, 22px);
+      left: clamp(12px, 2vw, 22px);
+      display: flex;
+      gap: 8px;
+      z-index: 100;
+    }
+
+    .nav-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .nav-arrow:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+    }
+
+    .nav-arrow svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .nav-logo {
+      position: fixed;
+      bottom: clamp(12px, 2vw, 22px);
+      right: clamp(70px, 8vw, 90px);
+      z-index: 100;
+      pointer-events: none;
+      opacity: 0.3;
+      font-family: var(--mono);
+      font-size: clamp(0.55rem, 0.75vw, 0.7rem);
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    /* ═══════════════════════════════════════
+   OVERVIEW MODE
+   ═══════════════════════════════════════ */
+    .overview {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 16, 0.96);
+      backdrop-filter: blur(20px);
+      z-index: 200;
+      display: none;
+      place-items: center;
+      padding: clamp(16px, 3vw, 48px);
+      overflow-y: auto;
+    }
+
+    .overview.open {
+      display: grid;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(8px, 1.5vw, 16px);
+      max-width: 900px;
+      width: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .overview-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .overview-item {
+      aspect-ratio: 16/10;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--bg-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.2s;
+      color: var(--text-primary);
+      font-family: var(--font);
+    }
+
+    .overview-item:hover {
+      border-color: var(--accent-indigo);
+      background: var(--bg-elevated);
+    }
+
+    .overview-item.current {
+      border-color: var(--accent-indigo);
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+    }
+
+    .overview-num {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent-indigo);
+    }
+
+    .overview-title {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 0 8px;
+    }
+
+    /* ═══════════════════════════════════════
+   TREE DIAGRAM (SLIDE 4)
+   ═══════════════════════════════════════ */
+    .tree-container {
+      width: 100%;
+      max-width: 820px;
+      position: relative;
+    }
+
+    /* ═══════════════════════════════════════
+   CODE TAG
+   ═══════════════════════════════════════ */
+    .code-tag {
+      font-family: var(--mono);
+      font-size: clamp(0.72rem, 1vw, 0.88rem);
+      color: var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid rgba(6, 182, 212, 0.15);
+      border-radius: 6px;
+      padding: 2px 8px;
+    }
+
+    /* ═══════════════════════════════════════
+   PROCESS STEP BOX (SLIDE 6)
+   ═══════════════════════════════════════ */
+    .proc-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(6px, 1vw, 10px);
+      padding: clamp(14px, 2vw, 22px) clamp(10px, 1.5vw, 16px);
+      border-radius: 16px;
+      text-align: center;
+      position: relative;
+    }
+
+    .proc-num {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-deep);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent-indigo);
+      font-weight: 600;
+    }
+
+    /* note box */
+    .note-box {
+      width: 100%;
+      max-width: 820px;
+      background: rgba(99, 102, 241, 0.06);
+      border: 1px solid rgba(99, 102, 241, 0.15);
+      border-left: 3px solid var(--accent-indigo);
+      border-radius: 10px;
+      padding: clamp(10px, 1.5vw, 16px) clamp(14px, 2vw, 20px);
+      text-align: left;
+      font-size: clamp(0.82rem, 1.2vw, 0.98rem);
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Progress bar -->
+  <div class="nav-progress" id="progress" style="width:14.28%"></div>
+
+  <!-- Slide counter -->
+  <div class="nav-counter" id="counter">1 / 7</div>
+
+  <!-- Nav arrows -->
+  <div class="nav-arrows">
+    <button class="nav-arrow" id="btnPrev" aria-label="Slide trước">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    </button>
+    <button class="nav-arrow" id="btnNext" aria-label="Slide tiếp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 6 15 12 9 18" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Dots -->
+  <div class="nav-dots" id="dots"></div>
+
+  <!-- Logo -->
+  <div class="nav-logo">HTML → WordPress</div>
+
+  <!-- Overview -->
+  <div class="overview" id="overview">
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+     DECK
+     ═══════════════════════════════════════════ -->
+  <div class="deck" id="deck">
+
+    <!-- ───────────────────────────────
+       SLIDE 1 — TITLE
+       ─────────────────────────────── -->
+    <section class="slide" data-title="Giới Thiệu">
+      <div class="mesh-bg">
+        <div class="mesh-orb"
+          style="left:10%;top:20%;width:400px;height:400px;background:var(--accent-indigo);opacity:0.15;--dur:18s;--dx:40px;--dy:-20px;--dx2:-30px;--dy2:30px">
+        </div>
+        <div class="mesh-orb"
+          style="right:5%;bottom:10%;width:320px;height:320px;background:var(--accent-orange);opacity:0.1;--dur:24s;--dx:-30px;--dy:20px;--dx2:20px;--dy2:-40px">
+        </div>
+        <div class="mesh-orb"
+          style="left:50%;top:5%;width:200px;height:200px;background:var(--accent-cyan);opacity:0.1;--dur:20s;--dx:20px;--dy:30px;--dx2:-20px;--dy2:-10px">
+        </div>
+      </div>
+      <div class="slide-inner">
+        <!-- HTML & WP icons -->
+        <div data-a style="--d:0;display:flex;align-items:center;gap:clamp(12px,2vw,24px)">
+          <div
+            style="background:rgba(249,115,22,0.15);border:1px solid rgba(249,115,22,0.3);border-radius:14px;padding:clamp(10px,1.5vw,16px) clamp(16px,2vw,24px)">
+            <span class="t-mono"
+              style="color:var(--accent-orange);font-size:clamp(0.9rem,1.5vw,1.2rem);font-weight:700">&lt;HTML/&gt;</span>
+          </div>
+          <div
+            style="font-size:clamp(1.5rem,3vw,2.5rem);color:var(--accent-indigo);animation:pulse 2s ease-in-out infinite">
+            →</div>
+          <div
+            style="background:rgba(6,182,212,0.12);border:1px solid rgba(6,182,212,0.25);border-radius:14px;padding:clamp(10px,1.5vw,16px) clamp(16px,2vw,24px)">
+            <span class="t-mono"
+              style="color:var(--accent-cyan);font-size:clamp(0.9rem,1.5vw,1.2rem);font-weight:700">WordPress</span>
+          </div>
+        </div>
+
+        <h1 class="t-hero" data-a style="--d:1;max-width:900px">
+          Quy Trình <span class="gradient-text">Chuyển Đổi</span><br>HTML → WordPress
+        </h1>
+
+        <p class="t-body" data-a style="--d:2;max-width:640px;font-size:clamp(0.95rem,1.6vw,1.2rem)">
+          Giải mã kiến trúc: Từ giao diện tĩnh đến nền tảng động,<br>tối ưu hóa và <span
+            style="color:var(--accent-green)">không gián đoạn</span>.
+        </p>
+
+        <div data-a
+          style="--d:3;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:clamp(4px,1vw,12px)">
+          <span class="badge badge-orange">Kiến Trúc Theme</span>
+          <span class="badge badge-cyan">Deployment</span>
+          <span class="badge badge-green">Bảo Trì &amp; ACF</span>
+        </div>
+
+        <p class="t-small" data-a style="--d:4;margin-top:clamp(8px,1.5vw,20px)">Nhấn → hoặc Space để tiếp tục · O để
+          xem tổng quan</p>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────
+       SLIDE 2 — BỨC TRANH TOÀN CẢNH
+       ─────────────────────────────── -->
+    <section class="slide" data-title="Bức Tranh Toàn Cảnh">
+      <div class="mesh-bg">
+        <div class="mesh-orb"
+          style="left:5%;top:30%;width:300px;height:300px;background:var(--accent-orange);opacity:0.12;--dur:20s;--dx:30px;--dy:-20px;--dx2:-20px;--dy2:30px">
+        </div>
+        <div class="mesh-orb"
+          style="right:10%;top:20%;width:280px;height:280px;background:var(--accent-cyan);opacity:0.1;--dur:18s;--dx:-25px;--dy:25px;--dx2:15px;--dy2:-15px">
+        </div>
+      </div>
+      <div class="slide-inner">
+        <div data-a style="--d:0"><span class="badge">Bức Tranh Toàn Cảnh</span></div>
+        <h2 class="t-h1 gradient-text" data-a style="--d:1">Pipeline 3 Giai Đoạn</h2>
+
+        <div class="flow-row" data-a style="--d:2;max-width:980px">
+          <!-- Input -->
+          <div class="flow-box card card-orange" style="text-align:center">
+            <div style="margin-bottom:10px">
+              <div class="icon-circle ic-orange" style="margin:0 auto clamp(6px,1vw,10px)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+              </div>
+              <p class="t-h3 orange-text">Đầu Vào</p>
+              <p class="t-small" style="margin-top:4px">Nguyên Liệu Thô</p>
+            </div>
+            <p class="t-body" style="font-size:clamp(0.78rem,1.2vw,0.95rem)">Các file <span
+                class="code-tag">.html</span> tĩnh được thiết kế sẵn</p>
+          </div>
+
+          <div class="flow-arrow">⟶</div>
+
+          <!-- Processing -->
+          <div class="flow-box card card-violet" style="text-align:center">
+            <div style="margin-bottom:10px">
+              <div class="icon-circle ic-violet" style="margin:0 auto clamp(6px,1vw,10px)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14" />
+                </svg>
+              </div>
+              <p class="t-h3" style="color:var(--accent-violet)">Xử Lý</p>
+              <p class="t-small" style="margin-top:4px">Cỗ Máy Theme</p>
+            </div>
+            <p class="t-body" style="font-size:clamp(0.78rem,1.2vw,0.95rem)">Tự động bóc tách, <em>"dịch thuật"</em> và
+              lắp ráp chuẩn xác</p>
+          </div>
+
+          <div class="flow-arrow">⟶</div>
+
+          <!-- Output -->
+          <div class="flow-box card card-cyan" style="text-align:center">
+            <div style="margin-bottom:10px">
+              <div class="icon-circle ic-cyan" style="margin:0 auto clamp(6px,1vw,10px)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+              </div>
+              <p class="t-h3" style="color:var(--accent-cyan)">Đầu Ra</p>
+              <p class="t-small" style="margin-top:4px">Sản Phẩm Cuối</p>
+            </div>
+            <p class="t-body" style="font-size:clamp(0.78rem,1.2vw,0.95rem)">WordPress linh hoạt, nội dung dễ quản trị,
+              giữ nguyên thiết kế</p>
+          </div>
+        </div>
+
+        <div class="note-box" data-a style="--d:3">
+          <strong style="color:var(--text-primary)">🎯 Nguyên tắc cốt lõi:</strong> Tách biệt hoàn toàn giữa <span
+            style="color:var(--accent-orange)">xử lý logic</span> (PHP) và <span style="color:var(--accent-cyan)">hiển
+            thị tĩnh</span> (HTML/CSS) — đây là nền tảng của kiến trúc WordPress theme.
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────
+       SLIDE 3 — BƯỚC CHUẨN BỊ
+       ─────────────────────────────── -->
+    <section class="slide" data-title="Bước Chuẩn Bị">
+      <div class="mesh-bg">
+        <div class="mesh-orb"
+          style="left:20%;top:10%;width:350px;height:350px;background:var(--accent-indigo);opacity:0.12;--dur:22s;--dx:25px;--dy:20px;--dx2:-15px;--dy2:-30px">
+        </div>
+        <div class="mesh-orb"
+          style="right:15%;bottom:15%;width:250px;height:250px;background:var(--accent-green);opacity:0.1;--dur:17s;--dx:-20px;--dy:-15px;--dx2:30px;--dy2:20px">
+        </div>
+      </div>
+      <div class="slide-inner">
+        <div data-a style="--d:0"><span class="badge">Bước 1</span></div>
+        <h2 class="t-h1 gradient-text" data-a style="--d:1">Chuẩn bị Hệ thống và Nguyên liệu (Preparation)</h2>
+
+        <p class="t-body" data-a style="--d:2;max-width:960px;margin-bottom:20px">
+          Đây là giai đoạn thiết lập nền tảng kỹ thuật để đảm bảo tính tương thích:
+        </p>
+
+        <div class="grid grid-3" style="max-width:1040px" data-a style="--d:3">
+          <!-- Dữ liệu gốc -->
+          <div class="card card-orange"
+            style="display:flex; flex-direction:column; height:100%; padding:clamp(16px, 2vw, 24px)">
+            <div
+              style="display:flex; flex-direction:column; align-items:center; gap:12px; margin-bottom:20px; border-bottom:1px solid rgba(249,115,22,0.15); padding-bottom:16px">
+              <div class="icon-circle ic-orange" style="width:52px; height:52px">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </div>
+              <p class="t-h3 orange-text">Dữ Liệu Gốc</p>
+            </div>
+            <div class="step-list" style="flex:1; gap:12px">
+              <div class="step-item" style="padding:0; background:transparent; border:none; gap:10px">
+                <span style="color:var(--accent-orange); font-weight:bold">✓</span>
+                <span>Thu thập toàn bộ file <span class="code-tag">.html</span> (index, báo giá, sản phẩm).</span>
+              </div>
+              <div class="step-item" style="padding:0; background:transparent; border:none; gap:10px">
+                <span style="color:var(--accent-orange); font-weight:bold">✓</span>
+                <span>Cấu trúc thẻ chuẩn hóa (<span class="code-tag">&lt;head&gt;</span>, <span
+                    class="code-tag">&lt;nav&gt;</span>, <span class="code-tag">&lt;body&gt;</span>).</span>
+              </div>
+              <div class="step-item" style="padding:0; background:transparent; border:none; gap:10px">
+                <span style="color:var(--accent-orange); font-weight:bold">✓</span>
+                <span>CSS tổ chức khoa học (lưu riêng hoặc inline).</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Môi trường -->
+          <div class="card card-cyan"
+            style="display:flex; flex-direction:column; height:100%; padding:clamp(16px, 2vw, 24px)">
+            <div
+              style="display:flex; flex-direction:column; align-items:center; gap:12px; margin-bottom:20px; border-bottom:1px solid rgba(6,182,212,0.15); padding-bottom:16px">
+              <div class="icon-circle ic-cyan" style="width:52px; height:52px">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
+                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
+                  <line x1="6" y1="6" x2="6.01" y2="6" />
+                  <line x1="6" y1="18" x2="6.01" y2="18" />
+                </svg>
+              </div>
+              <p class="t-h3" style="color:var(--accent-cyan)">Môi Trường</p>
+            </div>
+            <div class="step-list" style="flex:1; gap:12px">
+              <div class="step-item" style="padding:0; background:transparent; border:none; gap:10px">
+                <span style="color:var(--accent-cyan); font-weight:bold">✓</span>
+                <span>Cài đặt sẵn lõi WordPress trên Local hoặc Hosting.</span>
+              </div>
+              <div class="step-item" style="padding:0; background:transparent; border:none; gap:10px">
+                <span style="color:var(--accent-cyan); font-weight:bold">✓</span>
+                <span>Sẵn sàng cấu trúc thư mục tại <span class="code-tag">wp-content/themes/</span>.</span>
+              </div>
+              <div class="step-item" style="padding:0; background:transparent; border:none; gap:10px">
+                <span style="color:var(--accent-cyan); font-weight:bold">✓</span>
+                <span>Môi trường PHP &amp; MySQL đang hoạt động tốt.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Công cụ -->
+          <div class="card card-violet"
+            style="display:flex; flex-direction:column; height:100%; padding:clamp(16px, 2vw, 24px)">
+            <div
+              style="display:flex; flex-direction:column; align-items:center; gap:12px; margin-bottom:20px; border-bottom:1px solid rgba(139,92,246,0.15); padding-bottom:16px">
+              <div class="icon-circle ic-violet" style="width:52px; height:52px">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                </svg>
+              </div>
+              <p class="t-h3" style="color:var(--accent-violet)">Công Cụ Hỗ Trợ</p>
+            </div>
+            <div class="step-list" style="flex:1; gap:12px">
+              <div class="step-item" style="padding:0; background:transparent; border:none; gap:10px">
+                <span style="color:var(--accent-violet); font-weight:bold">✓</span>
+                <span>Dùng phần mềm FTP (như <strong>FileZilla</strong>) tải dữ liệu.</span>
+              </div>
+              <div class="step-item" style="padding:0; background:transparent; border:none; gap:10px">
+                <span style="color:var(--accent-violet); font-weight:bold">✓</span>
+                <span>Cài Plugin dữ liệu nâng cao <strong>ACF/SCF</strong>.</span>
+              </div>
+              <div class="step-item" style="padding:0; background:transparent; border:none; gap:10px">
+                <span style="color:var(--accent-violet); font-weight:bold">✓</span>
+                <span>Text editor (như <strong>VS Code</strong>) để tinh chỉnh mã.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────
+       SLIDE 4 — KIẾN TRÚC THƯ MỤC THEME
+       ─────────────────────────────── -->
+    <section class="slide" data-title="Kiến Trúc Theme">
+      <div class="mesh-bg">
+        <div class="mesh-orb"
+          style="left:5%;top:5%;width:280px;height:280px;background:var(--accent-violet);opacity:0.12;--dur:19s;--dx:30px;--dy:20px;--dx2:-20px;--dy2:-30px">
+        </div>
+        <div class="mesh-orb"
+          style="right:5%;bottom:5%;width:260px;height:260px;background:var(--accent-amber);opacity:0.1;--dur:23s;--dx:-25px;--dy:-20px;--dx2:20px;--dy2:30px">
+        </div>
+      </div>
+      <div class="slide-inner">
+        <div data-a style="--d:0"><span class="badge badge-amber">Bước 2</span></div>
+        <h2 class="t-h1 gradient-text" data-a style="--d:1">Thiết lập Kiến trúc Thư mục Theme</h2>
+
+        <p class="t-body" data-a style="--d:2;max-width:960px;margin-bottom:0">
+          Phân tách thành phần vào thư mục theme (<span class="code-tag">your-theme/</span>) đảm bảo tách biệt logic
+          (PHP) và hiển thị tĩnh:
+        </p>
+
+        <div class="tree-container" data-a style="--d:3" style="margin:clamp(10px, 1.5vw, 16px) 0">
+          <svg viewBox="0 0 820 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:260px">
+            <!-- Root -->
+            <rect x="310" y="8" width="200" height="44" rx="10" fill="rgba(99,102,241,0.12)"
+              stroke="rgba(99,102,241,0.3)" stroke-width="1.5" />
+            <text x="410" y="26" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12"
+              fill="#94A3B8">📁</text>
+            <text x="410" y="42" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11"
+              fill="#F0F0FF" font-weight="600">your-theme/</text>
+
+            <!-- Vertical line down from root -->
+            <line x1="410" y1="52" x2="410" y2="74" stroke="rgba(99,102,241,0.3)" stroke-width="1.5"
+              stroke-dasharray="4 3" />
+
+            <!-- Config box -->
+            <rect x="310" y="74" width="200" height="44" rx="10" fill="rgba(99,102,241,0.08)"
+              stroke="rgba(99,102,241,0.2)" stroke-width="1.5" />
+            <text x="410" y="94" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11"
+              fill="#94A3B8">⚙️ Cấu Hình</text>
+            <text x="375" y="110" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10"
+              fill="#6366F1">style.css</text>
+            <text x="450" y="110" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10"
+              fill="#6366F1">functions.php</text>
+
+            <!-- Branches -->
+            <line x1="410" y1="118" x2="410" y2="140" stroke="rgba(99,102,241,0.3)" stroke-width="1.5"
+              stroke-dasharray="4 3" />
+            <line x1="150" y1="140" x2="670" y2="140" stroke="rgba(99,102,241,0.2)" stroke-width="1.5" />
+
+            <!-- Left branch — Giao Diện -->
+            <line x1="150" y1="140" x2="150" y2="160" stroke="rgba(99,102,241,0.3)" stroke-width="1.5"
+              stroke-dasharray="4 3" />
+            <rect x="40" y="160" width="220" height="82" rx="10" fill="rgba(6,182,212,0.08)"
+              stroke="rgba(6,182,212,0.2)" stroke-width="1.5" />
+            <text x="150" y="179" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11"
+              fill="#06B6D4" font-weight="700">Giao Diện Cốt Lõi</text>
+            <text x="80" y="198" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10"
+              fill="#64748B">index.php</text>
+            <text x="150" y="198" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10"
+              fill="#64748B">page-home.php</text>
+            <text x="225" y="198" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10"
+              fill="#64748B">page.php</text>
+            <text x="80" y="213" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9"
+              fill="#475569">(Fallback)</text>
+            <text x="150" y="213" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9"
+              fill="#475569">(Trang chủ)</text>
+            <text x="225" y="213" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9"
+              fill="#475569">(Khuôn đúc)</text>
+            <text x="80" y="232" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9"
+              fill="#475569">🔹 Fallback</text>
+            <text x="150" y="232" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9"
+              fill="#475569">🏠 Homepage</text>
+            <text x="225" y="232" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9"
+              fill="#475569">📄 Template</text>
+
+            <!-- Right branch — Nguyên Liệu Tĩnh -->
+            <line x1="670" y1="140" x2="670" y2="160" stroke="rgba(99,102,241,0.3)" stroke-width="1.5"
+              stroke-dasharray="4 3" />
+            <rect x="560" y="160" width="220" height="82" rx="10" fill="rgba(245,158,11,0.08)"
+              stroke="rgba(245,158,11,0.2)" stroke-width="1.5" />
+            <text x="670" y="179" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11"
+              fill="#F59E0B" font-weight="700">Nguyên Liệu Tĩnh</text>
+            <text x="615" y="198" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10"
+              fill="#64748B">index.html</text>
+            <text x="675" y="198" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10"
+              fill="#64748B">bao-gia.html</text>
+            <text x="735" y="198" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10"
+              fill="#64748B">*.html</text>
+            <text x="615" y="213" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9"
+              fill="#475569">🏠 Home</text>
+            <text x="675" y="213" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9"
+              fill="#475569">💰 Giá</text>
+            <text x="735" y="213" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9"
+              fill="#475569">📋 Khác</text>
+
+            <!-- Middle branch — An Toàn -->
+            <line x1="410" y1="140" x2="410" y2="255" stroke="rgba(244,63,94,0.3)" stroke-width="1.5"
+              stroke-dasharray="4 3" />
+            <rect x="330" y="255" width="160" height="44" rx="10" fill="rgba(244,63,94,0.08)"
+              stroke="rgba(244,63,94,0.2)" stroke-width="1.5" />
+            <text x="410" y="273" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11"
+              fill="#F43F5E" font-weight="700">🛡 An Toàn</text>
+            <text x="410" y="290" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10"
+              fill="#64748B">404.php</text>
+          </svg>
+        </div>
+
+        <div class="note-box" data-a style="--d:4"
+          style="margin-top:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:transparent;border:none;padding:0">
+          <div class="step-item"
+            style="padding:10px 14px;background:rgba(99,102,241,0.06);border-color:rgba(99,102,241,0.15)">
+            <div style="font-size:0.85rem"><strong style="color:var(--accent-indigo)">Tệp Cấu hình:</strong> <span
+                class="code-tag">style.css</span> (định danh) &amp; <span class="code-tag">functions.php</span> (điều
+              hướng).</div>
+          </div>
+          <div class="step-item"
+            style="padding:10px 14px;background:rgba(6,182,212,0.06);border-color:rgba(6,182,212,0.15)">
+            <div style="font-size:0.85rem"><strong style="color:var(--accent-cyan)">Lõi (PHP):</strong> <span
+                class="code-tag">index.php</span>, <span class="code-tag">page-home.php</span>, <span
+                class="code-tag">page.php</span>.</div>
+          </div>
+          <div class="step-item"
+            style="padding:10px 14px;background:rgba(245,158,11,0.06);border-color:rgba(245,158,11,0.15)">
+            <div style="font-size:0.85rem"><strong style="color:var(--accent-orange)">Tĩnh:</strong> Lưu trữ <span
+                class="code-tag">index.html</span>, <span class="code-tag">bao-gia.html</span>.</div>
+          </div>
+          <div class="step-item"
+            style="padding:10px 14px;background:rgba(244,63,94,0.06);border-color:rgba(244,63,94,0.15)">
+            <div style="font-size:0.85rem"><strong style="color:var(--accent-rose)">An toàn:</strong> Dùng <span
+                class="code-tag">404.php</span> bộ đệm lỗi.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────
+       SLIDE 5 — DEPLOYMENT
+       ─────────────────────────────── -->
+    <section class="slide" data-title="Deployment">
+      <div class="mesh-bg">
+        <div class="mesh-orb"
+          style="left:5%;bottom:10%;width:320px;height:320px;background:var(--accent-cyan);opacity:0.1;--dur:21s;--dx:25px;--dy:-25px;--dx2:-20px;--dy2:20px">
+        </div>
+        <div class="mesh-orb"
+          style="right:10%;top:15%;width:280px;height:280px;background:var(--accent-indigo);opacity:0.12;--dur:16s;--dx:-20px;--dy:30px;--dx2:25px;--dy2:-20px">
+        </div>
+      </div>
+      <div class="slide-inner">
+        <div data-a style="--d:0"><span class="badge badge-cyan">Bước 3</span></div>
+        <h2 class="t-h1 gradient-text" data-a style="--d:1">Triển khai Hạ tầng (Deployment)</h2>
+
+        <p class="t-body" data-a style="--d:2;max-width:900px;margin-bottom:20px">
+          Đây là bước vật lý duy nhất để kết nối dữ liệu giữa môi trường phát triển và máy chủ:
+        </p>
+
+        <div class="flow-row" data-a style="--d:3;max-width:900px;align-items:stretch">
+          <!-- Local -->
+          <div class="flow-box card" style="flex:1.2;text-align:center">
+            <div class="icon-circle ic-indigo" style="margin:0 auto clamp(6px,1vw,12px)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="14" rx="2" />
+                <line x1="9" y1="21" x2="15" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+            </div>
+            <p class="t-h3" style="color:var(--text-primary);margin-bottom:6px">Local</p>
+            <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+              <span class="code-tag">.php</span>
+              <span class="code-tag">.html</span>
+              <span class="code-tag">.css</span>
+            </div>
+            <p class="t-body" style="font-size:clamp(0.78rem,1.1vw,0.9rem);margin-top:8px">Thư mục gốc chứa toàn bộ các
+              file đã thiết lập</p>
+          </div>
+
+          <div
+            style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;flex-shrink:0;padding:0 4px">
+            <div
+              style="width:42px;height:42px;border-radius:50%;background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.25);display:flex;align-items:center;justify-content:center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2">
+                <polyline points="5 12 19 12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </div>
+            <span class="t-small" style="color:var(--accent-cyan);font-size:0.65rem">FileZilla / FTP</span>
+          </div>
+
+          <!-- Hosting -->
+          <div class="flow-box card card-cyan" style="flex:1.6;text-align:left">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+              <div class="icon-circle ic-cyan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 12H2" />
+                  <path
+                    d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+                </svg>
+              </div>
+              <p class="t-h3" style="color:var(--accent-cyan)">Hosting</p>
+            </div>
+            <div class="step-list" style="gap:6px">
+              <div class="step-item" style="font-family:var(--mono);font-size:clamp(0.7rem,1vw,0.85rem)">
+                📁 wp-content/
+              </div>
+              <div class="step-item"
+                style="margin-left:16px;font-family:var(--mono);font-size:clamp(0.7rem,1vw,0.85rem)">
+                📁 themes/
+              </div>
+              <div class="step-item"
+                style="margin-left:32px;background:rgba(6,182,212,0.08);border-color:rgba(6,182,212,0.2);font-family:var(--mono);font-size:clamp(0.7rem,1vw,0.85rem);color:var(--accent-cyan)">
+                📁 <strong>your-theme/</strong> ✅
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note-box" data-a style="--d:4"
+          style="background:rgba(6,182,212,0.06);border-color:rgba(6,182,212,0.2);border-left-color:var(--accent-cyan)">
+          <ul
+            style="margin-left:20px;color:var(--text-secondary);font-size:clamp(0.85rem, 1.2vw, 0.98rem);line-height:1.6">
+            <li style="margin-bottom:8px">Sử dụng giao thức FTP (qua <strong>FileZilla</strong>) để upload toàn bộ thư
+              mục theme đã thiết lập từ máy cục bộ lên Hosting.</li>
+            <li>Đảm bảo thư mục được đặt chính xác tại đường dẫn hệ thống: <span
+                class="code-tag">wp-content/themes/your-theme/</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────
+       SLIDE 6 — CẤU HÌNH WP ADMIN
+       ─────────────────────────────── -->
+    <section class="slide" data-title="Cấu Hình WP Admin">
+      <div class="mesh-bg">
+        <div class="mesh-orb"
+          style="left:10%;top:10%;width:300px;height:300px;background:var(--accent-green);opacity:0.1;--dur:20s;--dx:20px;--dy:25px;--dx2:-30px;--dy2:-15px">
+        </div>
+        <div class="mesh-orb"
+          style="right:5%;bottom:20%;width:250px;height:250px;background:var(--accent-indigo);opacity:0.12;--dur:18s;--dx:-20px;--dy:-20px;--dx2:25px;--dy2:25px">
+        </div>
+      </div>
+      <div class="slide-inner">
+        <div data-a style="--d:0"><span class="badge badge-green">Bước 4</span></div>
+        <h2 class="t-h1 gradient-text" data-a style="--d:1">Cấu hình và Đồng bộ hóa trên WP Admin</h2>
+
+        <p class="t-body" data-a style="--d:2;max-width:960px;margin-bottom:20px">
+          Sau khi dữ liệu đã được tải lên, cần thực hiện các thao tác kích hoạt hệ thống theo trình tự:
+        </p>
+
+        <div class="grid grid-3" style="max-width:960px" data-a style="--d:3">
+          <!-- Step 1 -->
+          <div class="card proc-step" style="border-color:rgba(99,102,241,0.25)">
+            <div class="proc-num">01</div>
+            <div class="icon-circle ic-indigo" style="margin-top:8px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <p class="t-h3" style="color:var(--accent-indigo)">Kích hoạt Theme</p>
+            <p class="t-body" style="font-size:clamp(0.78rem,1.1vw,0.9rem);text-align:center">
+              Tại mục <strong>Appearance -&gt; Themes</strong>, chọn <strong
+                style="color:var(--text-primary)">Activate</strong> theme vừa upload.
+            </p>
+            <div
+              style="margin-top:8px;padding:6px 14px;border-radius:999px;background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.2)">
+              <span class="t-mono" style="color:var(--accent-indigo)">Activate ✓</span>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="card proc-step" style="border-color:rgba(6,182,212,0.25)">
+            <div class="proc-num">02</div>
+            <div class="icon-circle ic-cyan" style="margin-top:8px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+              </svg>
+            </div>
+            <p class="t-h3" style="color:var(--accent-cyan)">Cấu hình Đường dẫn</p>
+            <p class="t-body" style="font-size:clamp(0.78rem,1.1vw,0.9rem);text-align:center">
+              Truy cập <strong>Settings -&gt; Permalinks</strong> và nhấn <strong style="color:var(--text-primary)">Save
+                Changes</strong>. Thao tác này là bắt buộc để hệ thống nạp lại toàn bộ các quy tắc Rewrite Rules.
+            </p>
+            <div
+              style="margin-top:8px;padding:6px 14px;border-radius:8px;background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.2)">
+              <span class="t-mono" style="color:var(--accent-cyan)">Save Changes →</span>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="card proc-step" style="border-color:rgba(16,185,129,0.25)">
+            <div class="proc-num">03</div>
+            <div class="icon-circle ic-green" style="margin-top:8px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+            </div>
+            <p class="t-h3" style="color:var(--accent-green)">Thiết lập Trang chủ</p>
+            <p class="t-body" style="font-size:clamp(0.78rem,1.1vw,0.9rem);text-align:center">
+              Trong mục <strong>Settings -&gt; Reading</strong>, tạo trang <strong
+                style="color:var(--text-primary)">"Home"</strong>, gán template <span
+                class="code-tag">page-home.php</span> và thiết lập làm Front Page.
+            </p>
+            <div style="margin-top:8px">
+              <span class="badge badge-green">Static Page ✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────
+       SLIDE 7 — CẬP NHẬT & BẢO TRÌ
+       ─────────────────────────────── -->
+    <section class="slide" data-title="Cập Nhật & Bảo Trì">
+      <div class="mesh-bg">
+        <div class="mesh-orb"
+          style="left:5%;bottom:10%;width:330px;height:330px;background:var(--accent-orange);opacity:0.1;--dur:22s;--dx:20px;--dy:-25px;--dx2:-15px;--dy2:20px">
+        </div>
+        <div class="mesh-orb"
+          style="right:5%;top:10%;width:280px;height:280px;background:var(--accent-violet);opacity:0.12;--dur:17s;--dx:-25px;--dy:20px;--dx2:20px;--dy2:-25px">
+        </div>
+      </div>
+      <div class="slide-inner">
+        <div data-a style="--d:0"><span class="badge">Bước 5</span></div>
+        <h2 class="t-h1 gradient-text" data-a style="--d:1">Vận hành, Cập nhật và Bảo trì</h2>
+
+        <p class="t-body" data-a style="--d:2;max-width:960px;margin-bottom:20px">
+          Sau khi hoàn tất chuyển đổi, người quản trị có hai phương thức để duy trì nội dung:
+        </p>
+
+        <div class="grid grid-2" style="max-width:900px" data-a style="--d:3">
+          <!-- Quick Update -->
+          <div class="card card-orange">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+              <div class="icon-circle ic-orange">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="23 4 23 10 17 10" />
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                </svg>
+              </div>
+              <div>
+                <p class="t-h3 orange-text">Cập nhật nhanh</p>
+                <p class="t-small">(Static Overwrite)</p>
+              </div>
+            </div>
+            <div class="step-list">
+              <div class="step-item"><span class="step-num">01</span> Sửa trực tiếp file <span
+                  class="code-tag">.html</span> tĩnh.</div>
+              <div class="step-item"><span class="step-num">02</span> Upload đè file qua FTP.</div>
+              <div class="step-item"><span class="step-num">03</span> <span style="color:var(--accent-green)">Hiệu lực
+                  ngay</span>, hợp với sửa cấu trúc tĩnh.</div>
+            </div>
+          </div>
+
+          <!-- Deep Management -->
+          <div class="card card-violet">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+              <div class="icon-circle ic-violet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="4" y1="21" x2="4" y2="14" />
+                  <line x1="4" y1="10" x2="4" y2="3" />
+                  <line x1="12" y1="21" x2="12" y2="12" />
+                  <line x1="12" y1="8" x2="12" y2="3" />
+                  <line x1="20" y1="21" x2="20" y2="16" />
+                  <line x1="20" y1="12" x2="20" y2="3" />
+                  <line x1="1" y1="14" x2="7" y2="14" />
+                  <line x1="9" y1="8" x2="15" y2="8" />
+                  <line x1="17" y1="16" x2="23" y2="16" />
+                </svg>
+              </div>
+              <div>
+                <p class="t-h3" style="color:var(--accent-violet)">Quản trị chuyên sâu</p>
+                <p class="t-small">(Dynamic Management)</p>
+              </div>
+            </div>
+            <div class="step-list">
+              <div class="step-item"><span class="step-num"
+                  style="background:rgba(139,92,246,0.12);border-color:rgba(139,92,246,0.2);color:var(--accent-violet)">01</span>
+                Dùng Plugin <strong>ACF</strong> gắn Custom Fields vào PHP.</div>
+              <div class="step-item"><span class="step-num"
+                  style="background:rgba(139,92,246,0.12);border-color:rgba(139,92,246,0.2);color:var(--accent-violet)">02</span>
+                Quản lý nội dung linh hoạt trực tiếp trên WP Admin.</div>
+              <div class="step-item"><span class="step-num"
+                  style="background:rgba(139,92,246,0.12);border-color:rgba(139,92,246,0.2);color:var(--accent-violet)">03</span>
+                Không cần phải can thiệp trực tiếp vào file vật lý.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /deck -->
+
+  <!-- ═══════════════════════════════════════
+     JAVASCRIPT
+     ═══════════════════════════════════════ -->
+  <script>
+    (function () {
+      'use strict';
+
+      const slides = document.querySelectorAll('.slide');
+      const total = slides.length;
+      let current = 0;
+      let overviewOpen = false;
+      let transitioning = false;
+
+      // Dots
+      const dotsContainer = document.getElementById('dots');
+      for (let i = 0; i < total; i++) {
+        const dot = document.createElement('button');
+        dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Slide ' + (i + 1));
+        dot.addEventListener('click', () => goTo(i));
+        dotsContainer.appendChild(dot);
+      }
+
+      // Overview
+      const overviewGrid = document.getElementById('overviewGrid');
+      slides.forEach((slide, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'overview-item' + (i === 0 ? ' current' : '');
+        btn.innerHTML = '<span class="overview-num">' + String(i + 1).padStart(2, '0') + '</span><span class="overview-title">' + (slide.dataset.title || '') + '</span>';
+        btn.addEventListener('click', () => { goTo(i); toggleOverview(); });
+        overviewGrid.appendChild(btn);
+      });
+
+      function goTo(index) {
+        if (index < 0 || index >= total || index === current || transitioning) return;
+        transitioning = true;
+        setTimeout(() => { transitioning = false; }, 520);
+
+        slides[current].querySelectorAll('[data-a]').forEach(el => {
+          el.style.animation = 'none';
+          el.offsetHeight;
+          el.style.animation = '';
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(24px)';
+        });
+
+        const fwd = index > current;
+        slides[current].classList.remove('active');
+        slides[current].classList.toggle('prev', fwd);
+
+        current = index;
+        slides[current].classList.remove('prev');
+        slides[current].classList.add('active');
+        if (!fwd) {
+          slides[current].style.transform = 'translateX(-40px)';
+          void slides[current].offsetHeight;
+          slides[current].style.transform = '';
+        }
+
+        slides[current].querySelectorAll('[data-a]').forEach(el => {
+          el.style.opacity = '';
+          el.style.transform = '';
+        });
+
+        updateUI();
+        history.replaceState(null, '', '#' + (current + 1));
+      }
+
+      function goNext() { goTo(current + 1); }
+      function goPrev() { goTo(current - 1); }
+
+      function updateUI() {
+        document.getElementById('progress').style.width = ((current + 1) / total * 100) + '%';
+        document.getElementById('counter').textContent = (current + 1) + ' / ' + total;
+        dotsContainer.querySelectorAll('.nav-dot').forEach((dot, i) => dot.classList.toggle('active', i === current));
+        overviewGrid.querySelectorAll('.overview-item').forEach((item, i) => item.classList.toggle('current', i === current));
+      }
+
+      document.getElementById('btnNext').addEventListener('click', goNext);
+      document.getElementById('btnPrev').addEventListener('click', goPrev);
+
+      document.addEventListener('keydown', e => {
+        if (overviewOpen && e.key === 'Escape') { toggleOverview(); return; }
+        if (overviewOpen) return;
+        switch (e.key) {
+          case 'ArrowRight': case ' ': case 'Enter': e.preventDefault(); goNext(); break;
+          case 'ArrowLeft': e.preventDefault(); goPrev(); break;
+          case 'f': case 'F': toggleFullscreen(); break;
+          case 'o': case 'O': toggleOverview(); break;
+          case 'Home': goTo(0); break;
+          case 'End': goTo(total - 1); break;
+        }
+      });
+
+      // Touch
+      let tx = 0, ty = 0, tt = 0;
+      const deck = document.getElementById('deck');
+      deck.addEventListener('touchstart', e => { tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY; tt = Date.now(); }, { passive: true });
+      deck.addEventListener('touchend', e => {
+        const dx = tx - e.changedTouches[0].clientX;
+        const dy = ty - e.changedTouches[0].clientY;
+        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40 && Date.now() - tt < 500) {
+          if (dx > 0) goNext(); else goPrev();
+        }
+      }, { passive: true });
+
+      // Click zone navigation
+      deck.addEventListener('click', e => {
+        if (e.target.closest('button, a, [data-interactive]')) return;
+        const x = e.clientX / window.innerWidth;
+        if (x > 0.65) goNext();
+        else if (x < 0.35) goPrev();
+      });
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => { });
+        else document.exitFullscreen();
+      }
+
+      function toggleOverview() {
+        overviewOpen = !overviewOpen;
+        document.getElementById('overview').classList.toggle('open', overviewOpen);
+      }
+
+      // Init
+      slides[0].classList.add('active');
+      updateUI();
+
+      const hash = parseInt(location.hash.replace('#', ''));
+      if (hash > 0 && hash <= total) {
+        slides[0].classList.remove('active');
+        current = hash - 1;
+        slides[current].classList.add('active');
+        updateUI();
+      }
+    })();
+  </script>
+</body>
+
+</html>
