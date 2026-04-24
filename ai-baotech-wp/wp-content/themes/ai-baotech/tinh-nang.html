@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Tính năng – AI BaoTech</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#050D1E;--navy2:#0A1628;--navy3:#0F1F3D;--blue:#1A5FE8;--blue2:#1E6FFF;--cyan:#00C4E8;--surface:#0D1E3C;--border:#1E3460;--border2:#253D6B;--text:#E4ECFF;--text2:#8BA3CC;--text3:#5A7399;--green:#00D68F;--amber:#F5A623;--font-head:'Sora',sans-serif;--font-body:'DM Sans',sans-serif;--font-ui:'Plus Jakarta Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--text);font-family:var(--font-body);line-height:1.6;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:99;background:rgba(5,13,30,0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;font-family:var(--font-ui)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--cyan));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:14px;color:#fff}
+.nav-logo-text{font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text)}
+.nav-logo-text span{color:var(--cyan)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--cyan)}
+.nav-cta{background:var(--blue2);color:#fff;padding:9px 20px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,0.1);transition:transform 0.2s}
+.nav-cta:hover{background:#2478FF;transform:translateY(-1px)}
+.section-label{display:inline-flex;align-items:center;gap:8px;background:rgba(26,95,232,0.15);border:1px solid rgba(26,95,232,0.35);padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;font-family:var(--font-ui);color:var(--cyan);margin-bottom:24px}
+h1{font-family:var(--font-head);font-size:clamp(30px,4vw,50px);font-weight:800;line-height:1.15;letter-spacing:-1px;margin-bottom:16px}
+h2{font-family:var(--font-head);font-size:clamp(22px,3vw,34px);font-weight:800;line-height:1.15;letter-spacing:-0.5px;margin-bottom:14px}
+section{padding:80px 5% 60px}
+.alt{background:var(--navy2)}
+.sec-inner{max-width:1240px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media(max-width:900px){.nav-links{display:none}.grid-2{grid-template-columns:1fr}}
+.btn-primary{background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;padding:13px 28px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;font-family:var(--font-ui)}
+.btn-outline{background:transparent;color:var(--text);padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:500;font-size:14px;border:1px solid var(--border2);display:inline-flex;align-items:center;gap:8px;font-family:var(--font-ui)}
+
+/* Tabs Styling */
+.tab-btns{display:flex;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:6px;overflow-x:auto;margin-bottom:32px;}
+.tab-btn{flex:1 0 auto;padding:10px 16px;border-radius:10px;border:none;cursor:pointer;font-size:13px;font-weight:600;font-family:var(--font-ui);white-space:nowrap;transition:all .2s;background:transparent;color:var(--text2);border-bottom:2px solid transparent;}
+.tab-panel{display:none;animation:fadeIn .3s ease-in-out;}
+.tab-panel.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+
+<div style="padding:130px 5% 48px;position:relative;overflow:hidden">
+  <div style="position:absolute;top:-200px;right:-100px;width:600px;height:600px;background:radial-gradient(circle,rgba(26,95,232,0.1) 0%,transparent 70%);pointer-events:none"></div>
+  <div style="max-width:1240px;margin:0 auto;text-align:center;position:relative;z-index:1">
+    <div class="section-label">Tính năng chi tiết</div>
+    <h1>Toàn bộ tính năng nền tảng</h1>
+    <p style="font-size:16px;color:var(--text2);line-height:1.75;max-width:580px;margin:0 auto">Khám phá chi tiết từng module — từ phát hiện gian lận đến báo cáo tuân thủ tự động.</p>
+  </div>
+</div>
+
+<section style="padding:0 5% 48px">
+  <div class="sec-inner">
+    
+    <div class="tab-btns">
+      <button class="tab-btn active" data-target="fraud" style="--ac:#FF4D4D;color:#FF4D4D;background:rgba(255,77,77,0.15);border-bottom-color:#FF4D4D">🛡️ Fraud Detection</button>
+      <button class="tab-btn" data-target="pricing" style="--ac:#F5A623">💰 Pricing Engine</button>
+      <button class="tab-btn" data-target="uw" style="--ac:#00D68F">📋 Underwriting</button>
+      <button class="tab-btn" data-target="dashboard" style="--ac:#1A5FE8">🖥️ Control Panel</button>
+      <button class="tab-btn" data-target="compliance" style="--ac:#A78BFA">📜 Compliance</button>
+    </div>
+
+    <!-- Panel 1: Fraud -->
+    <div id="fraud" class="tab-panel active">
+      <div class="grid-2">
+        <div>
+          <h2>Fraud Detection & Prevention</h2>
+          <p style="font-size:15px;color:var(--text2);line-height:1.8;margin-bottom:28px">Phát hiện gian lận real-time với độ chính xác 98.2%. Kết hợp behavioral analytics, network graph và ML ensemble để chặn gian lận trước khi bồi thường.</p>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+            <div style="background:var(--surface);border:1px solid rgba(255,77,77,0.3);border-radius:12px;padding:16px 18px">
+              <div style="font-family:var(--font-head);font-weight:800;font-size:24px;color:#FF4D4D">98.2%</div><div style="font-size:12px;color:var(--text3);margin-top:2px">Detection Accuracy</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid rgba(255,77,77,0.3);border-radius:12px;padding:16px 18px">
+              <div style="font-family:var(--font-head);font-weight:800;font-size:24px;color:#FF4D4D">&lt;1.8%</div><div style="font-size:12px;color:var(--text3);margin-top:2px">False Positive Rate</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid rgba(255,77,77,0.3);border-radius:12px;padding:16px 18px">
+              <div style="font-family:var(--font-head);font-weight:800;font-size:24px;color:#FF4D4D">&lt;2s</div><div style="font-size:12px;color:var(--text3);margin-top:2px">Processing Time</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid rgba(255,77,77,0.3);border-radius:12px;padding:16px 18px">
+              <div style="font-family:var(--font-head);font-weight:800;font-size:24px;color:#FF4D4D">2.3B VND</div><div style="font-size:12px;color:var(--text3);margin-top:2px">Annual Savings</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#FF4D4D;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Real-time Scoring</span><span style="background:rgba(255,77,77,0.2);color:#FF4D4D;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700">&lt;2s</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">Mỗi claim được đánh giá fraud score trong <2 giây ngay khi nhận yêu cầu bồi thường.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#FF4D4D;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Network Graph Analysis</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">Phát hiện các mạng lưới gian lận có tổ chức bằng cách phân tích quan hệ giữa policyholder, garage, bệnh viện, broker.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#FF4D4D;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Behavioral Pattern AI</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">So sánh hành vi claim hiện tại với lịch sử cá nhân và patterns của nhóm tương tự để phát hiện bất thường.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#FF4D4D;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Auto Case Filing</span><span style="background:rgba(255,77,77,0.2);color:#FF4D4D;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700">SIU Ready</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">Các claim có fraud score cao được tự động tạo case SIU kèm evidence package, sẵn sàng để investigator xử lý.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#FF4D4D;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Red Flag Library</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">200+ fraud indicators được đúc kết từ dữ liệu thị trường bảo hiểm Việt Nam và Đông Nam Á.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#FF4D4D;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">XAI Explainability</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">Mỗi quyết định fraud đều kèm giải thích rõ ràng — top factors, SHAP values và evidence trail để adjuster hiểu và audit.</p>
+             </div>
+           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 2: Pricing -->
+    <div id="pricing" class="tab-panel">
+      <div class="grid-2">
+        <div>
+          <h2>AI-Powered Pricing Engine</h2>
+          <p style="font-size:15px;color:var(--text2);line-height:1.8;margin-bottom:28px">Tính toán phí bảo hiểm tối ưu theo 50+ risk factors, cập nhật real-time theo dữ liệu thị trường và hành vi khách hàng. Hỗ trợ tất cả dòng sản phẩm P&C, Life, Health.</p>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+            <div style="background:var(--surface);border:1px solid rgba(245,166,35,0.3);border-radius:12px;padding:16px 18px">
+              <div style="font-family:var(--font-head);font-weight:800;font-size:24px;color:#F5A623">±2.1%</div><div style="font-size:12px;color:var(--text3);margin-top:2px">Pricing Accuracy</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid rgba(245,166,35,0.3);border-radius:12px;padding:16px 18px">
+              <div style="font-family:var(--font-head);font-weight:800;font-size:24px;color:#F5A623">&lt;500ms</div><div style="font-size:12px;color:var(--text3);margin-top:2px">Quote Latency</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid rgba(245,166,35,0.3);border-radius:12px;padding:16px 18px">
+              <div style="font-family:var(--font-head);font-weight:800;font-size:24px;color:#F5A623">50+</div><div style="font-size:12px;color:var(--text3);margin-top:2px">Risk Factors</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid rgba(245,166,35,0.3);border-radius:12px;padding:16px 18px">
+              <div style="font-family:var(--font-head);font-weight:800;font-size:24px;color:#F5A623">65%</div><div style="font-size:12px;color:var(--text3);margin-top:2px">Loss Ratio Target</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#F5A623;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">50+ Risk Factors</span><span style="background:rgba(245,166,35,0.2);color:#F5A623;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700">50+ factors</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">Phân tích toàn diện: tuổi, nghề nghiệp, lịch sử claim, credit score, vị trí địa lý, loại xe/tài sản, và nhiều yếu tố khác.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#F5A623;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Market Benchmarking</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">So sánh giá tự động với thị trường để đảm bảo cạnh tranh mà vẫn đảm bảo profitability mục tiêu.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#F5A623;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Dynamic Rate Tables</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">Rate tables được cập nhật tự động theo xu hướng claims và thay đổi thị trường, không cần hardcode.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#F5A623;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Multi-Line Support</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">Motor, Property, Health, Life, Marine, Liability — một engine, nhiều sản phẩm. Cấu hình per-product.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#F5A623;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Real-time Quote API</span><span style="background:rgba(245,166,35,0.2);color:#F5A623;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700">&lt;500ms</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">API latency &lt;500ms cho phép broker và kênh digital nhận báo giá tức thì, nâng cao conversion rate.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#F5A623;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Profitability Optimizer</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">Điều chỉnh giá tự động theo target combined ratio và portfolio balance để đạt lợi nhuận tối ưu.</p>
+             </div>
+           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 3: UW -->
+    <div id="uw" class="tab-panel">
+      <div class="grid-2">
+        <div>
+          <h2>Automated Underwriting</h2>
+          <p style="font-size:15px;color:var(--text2);line-height:1.8;margin-bottom:28px">Thẩm định tự động 94% hồ sơ, rút ngắn chu kỳ từ 5 ngày xuống 4 giờ. AI đọc và trích xuất thông tin từ tài liệu, ra quyết định và giải thích lý do.</p>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+            <div style="background:var(--surface);border:1px solid rgba(0,214,143,0.3);border-radius:12px;padding:16px 18px">
+              <div style="font-family:var(--font-head);font-weight:800;font-size:24px;color:#00D68F">94%</div><div style="font-size:12px;color:var(--text3);margin-top:2px">Auto-Approve Rate</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid rgba(0,214,143,0.3);border-radius:12px;padding:16px 18px">
+              <div style="font-family:var(--font-head);font-weight:800;font-size:24px;color:#00D68F">89%</div><div style="font-size:12px;color:var(--text3);margin-top:2px">STP Rate</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid rgba(0,214,143,0.3);border-radius:12px;padding:16px 18px">
+              <div style="font-family:var(--font-head);font-weight:800;font-size:24px;color:#00D68F">4h</div><div style="font-size:12px;color:var(--text3);margin-top:2px">Cycle Time</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid rgba(0,214,143,0.3);border-radius:12px;padding:16px 18px">
+              <div style="font-family:var(--font-head);font-weight:800;font-size:24px;color:#00D68F">-60%</div><div style="font-size:12px;color:var(--text3);margin-top:2px">Cost Reduction</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#00D68F;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Straight-Through Processing</span><span style="background:rgba(0,214,143,0.2);color:#00D68F;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700">STP 89%</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">89% hồ sơ đơn giản được xử lý hoàn toàn tự động — phê duyệt, phát hành hợp đồng và thông báo trong một luồng.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#00D68F;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Document AI</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">OCR + NLP tự động đọc và trích xuất thông tin từ CMND, giấy tờ xe, hồ sơ y tế, giấy chứng nhận kinh doanh.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#00D68F;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Risk Scoring Matrix</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">Ma trận rủi ro 5 chiều đánh giá tổng thể hồ sơ: tài chính, sức khỏe, nghề nghiệp, lịch sử bảo hiểm, hành vi.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#00D68F;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Decision Engine</span><span style="background:rgba(0,214,143,0.2);color:#00D68F;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700">3 outcomes</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">Quyết định 3 loại: Auto-Approve, Conditional (với điều kiện cụ thể), Manual Review (với pre-filled assessment).</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#00D68F;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Referral Queue</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">Hồ sơ phức tạp được đẩy vào queue underwriter kèm AI assessment đầy đủ, giúp human underwriter quyết định nhanh hơn 5×.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#00D68F;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Audit Trail</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">Mọi quyết định tự động hoặc thủ công đều được ghi log đầy đủ — timestamps, data used, model version, approver.</p>
+             </div>
+           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 4: Dashboard -->
+    <div id="dashboard" class="tab-panel">
+      <div class="grid-2">
+        <div>
+           <h2>Insurance Control Panel</h2>
+           <p style="font-size:15px;color:var(--text2);line-height:1.8;margin-bottom:28px">Giao diện điều khiển thời gian thực — KPI toàn công ty, trạng thái 6 AI Agents, Decision Explorer và Override Console trong một màn hình.</p>
+           <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+            <div style="background:var(--surface);border:1px solid rgba(26,95,232,0.3);border-radius:12px;padding:16px 18px">
+              <div style="font-family:var(--font-head);font-weight:800;font-size:24px;color:#1A5FE8">30s</div><div style="font-size:12px;color:var(--text3);margin-top:2px">Data Refresh</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid rgba(26,95,232,0.3);border-radius:12px;padding:16px 18px">
+              <div style="font-family:var(--font-head);font-weight:800;font-size:24px;color:#1A5FE8">&lt;1min</div><div style="font-size:12px;color:var(--text3);margin-top:2px">Alert Response</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid rgba(26,95,232,0.3);border-radius:12px;padding:16px 18px">
+              <div style="font-family:var(--font-head);font-weight:800;font-size:24px;color:#1A5FE8">&lt;200ms</div><div style="font-size:12px;color:var(--text3);margin-top:2px">Decision Lookup</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid rgba(26,95,232,0.3);border-radius:12px;padding:16px 18px">
+              <div style="font-family:var(--font-head);font-weight:800;font-size:24px;color:#1A5FE8">99.9%</div><div style="font-size:12px;color:var(--text3);margin-top:2px">Uptime SLA</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#1A5FE8;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Live KPI Strip</span><span style="background:rgba(26,95,232,0.2);color:#1A5FE8;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700">Real-time</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">GWP, Loss Ratio, Expense Ratio, Combined Ratio, New Policies, Claims Paid — cập nhật real-time mỗi 30 giây.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#1A5FE8;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Agent Health Monitor</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">Trạng thái và hiệu năng của 6 AI Agents: throughput, accuracy, uptime, pending queue — một cái nhìn tổng quan.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#1A5FE8;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Decision Explorer</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">Tra cứu, lọc và phân tích mọi quyết định AI trong hệ thống. Drill-down đến từng claim với XAI explanation đầy đủ.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#1A5FE8;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Alert Feed</span><span style="background:rgba(26,95,232,0.2);color:#1A5FE8;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700">Priority queue</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">Cảnh báo ưu tiên từ Fraud Agent, Actuarial Agent và Compliance engine. Click-to-action từ notification.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#1A5FE8;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Override Console</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">Nhân viên có thể ghi đè quyết định AI với lý do. Mọi override tạo audit event bất biến và kích hoạt re-training flag.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#1A5FE8;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Role-Based Views</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">CEO thấy executive summary, Underwriter thấy UW queue, Fraud Analyst thấy case list — mỗi role một workspace tối ưu.</p>
+             </div>
+           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 5: Compliance -->
+    <div id="compliance" class="tab-panel">
+       <div class="grid-2">
+        <div>
+           <h2>Governance & Compliance</h2>
+           <p style="font-size:15px;color:var(--text2);line-height:1.8;margin-bottom:28px">Tuân thủ đầy đủ IFRS 17, Solvency II và quy định Cục QLBH Việt Nam. Báo cáo định kỳ tự động, audit trail bất biến và cảnh báo compliance proactive.</p>
+           <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+            <div style="background:var(--surface);border:1px solid rgba(167,139,250,0.3);border-radius:12px;padding:16px 18px">
+              <div style="font-family:var(--font-head);font-weight:800;font-size:24px;color:#A78BFA">15+</div><div style="font-size:12px;color:var(--text3);margin-top:2px">Report Types</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid rgba(167,139,250,0.3);border-radius:12px;padding:16px 18px">
+              <div style="font-family:var(--font-head);font-weight:800;font-size:24px;color:#A78BFA">100%</div><div style="font-size:12px;color:var(--text3);margin-top:2px">Automation</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid rgba(167,139,250,0.3);border-radius:12px;padding:16px 18px">
+              <div style="font-family:var(--font-head);font-weight:800;font-size:24px;color:#A78BFA">100%</div><div style="font-size:12px;color:var(--text3);margin-top:2px">Audit Coverage</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid rgba(167,139,250,0.3);border-radius:12px;padding:16px 18px">
+              <div style="font-family:var(--font-head);font-weight:800;font-size:24px;color:#A78BFA">&lt;1min</div><div style="font-size:12px;color:var(--text3);margin-top:2px">Report Time</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#A78BFA;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">IFRS 17 Automation</span><span style="background:rgba(167,139,250,0.2);color:#A78BFA;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700">IFRS 17</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">Tính toán và báo cáo IFRS 17 tự động — Insurance Contract Liability, Risk Adjustment, Coverage Units — hàng tháng hoặc on-demand.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#A78BFA;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Regulatory Reporting</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">15+ loại báo cáo định kỳ gửi tự động theo lịch đến Cục QLBH, không cần intervention thủ công.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#A78BFA;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Immutable Audit Log</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">Toàn bộ hoạt động hệ thống được ghi vào append-only log, không thể sửa/xóa. Hỗ trợ xuất theo yêu cầu kiểm toán.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#A78BFA;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Solvency Monitoring</span><span style="background:rgba(167,139,250,0.2);color:#A78BFA;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700">Real-time</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">Theo dõi Capital Adequacy Ratio và Solvency Margin real-time. Cảnh báo sớm khi tiếp cận ngưỡng quy định.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#A78BFA;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Data Residency</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">Toàn bộ dữ liệu lưu trữ trong hạ tầng on-premise hoặc private cloud tại Việt Nam — đáp ứng yêu cầu data localization.</p>
+             </div>
+           </div>
+           <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+             <span style="color:#A78BFA;font-weight:700;font-size:16px;flex-shrink:0;margin-top:1px">✓</span>
+             <div>
+               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Actuarial Reserving</span></div>
+               <p style="font-size:13px;color:var(--text2);line-height:1.65">Tự động tính IBNR, IBNER, ULAE theo Chain-Ladder, BF và các phương pháp actuarial chuẩn. Kết xuất báo cáo FSA.</p>
+             </div>
+           </div>
+        </div>
+      </div>
+    </div>
+    
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:40px">
+      <a class="btn-primary" href="lien-he.html">Đặt lịch demo module này →</a>
+      <a class="btn-outline" href="san-pham.html">Xem tổng quan sản phẩm</a>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  // Simple Vanilla JS Tab Switcher
+  const btns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      // remove active classes
+      btns.forEach(b => {
+        b.classList.remove('active');
+        b.style.color = 'var(--text2)';
+        b.style.background = 'transparent';
+        b.style.borderBottomColor = 'transparent';
+      });
+      panels.forEach(p => p.classList.remove('active'));
+
+      // add active class
+      btn.classList.add('active');
+      const accent = btn.style.getPropertyValue('--ac');
+      btn.style.color = accent;
+      btn.style.background = accent + '20'; // slight opacity
+      btn.style.borderBottomColor = accent;
+
+      const target = document.getElementById(btn.getAttribute('data-target'));
+      if(target) target.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Liên hệ – AI BaoTech</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    :root {
+      --navy: #050D1E;
+      --navy2: #0A1628;
+      --navy3: #0F1F3D;
+      --blue: #1A5FE8;
+      --blue2: #1E6FFF;
+      --cyan: #00C4E8;
+      --surface: #0D1E3C;
+      --border: #1E3460;
+      --border2: #253D6B;
+      --text: #E4ECFF;
+      --text2: #8BA3CC;
+      --text3: #5A7399;
+      --green: #00D68F;
+      --amber: #F5A623;
+      --red: #FF4D4D;
+      --font-head: 'Sora', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-ui: 'Plus Jakarta Sans', sans-serif
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--navy);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 99;
+      background: rgba(5, 13, 30, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-ui)
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none
+    }
+
+    .nav-logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff
+    }
+
+    .nav-logo-text {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text)
+    }
+
+    .nav-logo-text span {
+      color: var(--cyan)
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none
+    }
+
+    .nav-links a {
+      color: var(--text2);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color .2s
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--cyan)
+    }
+
+    .nav-cta {
+      background: var(--blue2);
+      color: #fff;
+      padding: 9px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.2s
+    }
+
+    .nav-cta:hover {
+      background: #2478FF;
+      transform: translateY(-1px)
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 14px
+    }
+
+    .section-label::before {
+      content: '';
+      width: 20px;
+      height: 2px;
+      background: var(--cyan);
+      border-radius: 2px
+    }
+
+    h1 {
+      font-family: var(--font-head);
+      font-size: clamp(30px, 5vw, 50px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 16px
+    }
+
+    h1 span,
+    h2 span {
+      background: linear-gradient(90deg, var(--blue2), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text
+    }
+
+    h2 {
+      font-family: var(--font-head);
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px
+    }
+
+    h3 {
+      font-family: var(--font-head);
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px
+    }
+
+    section {
+      padding: 70px 5%
+    }
+
+    .alt {
+      background: var(--navy2)
+    }
+
+    .sec-inner {
+      max-width: 1240px;
+      margin: 0 auto
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      transition: border-color .2s
+    }
+
+    .card:hover {
+      border-color: var(--border2)
+    }
+
+    .grid-flex {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 48px;
+      align-items: flex-start
+    }
+
+    @media(max-width:900px) {
+      .nav-links {
+        display: none
+      }
+
+      .grid-flex {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--blue), var(--blue2));
+      color: #fff;
+      padding: 12px 26px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all .2s;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-ui)
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(26, 111, 255, .35)
+    }
+
+    .btn-primary:disabled {
+      background: var(--border2);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    @media(max-width:600px) {
+      .form-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+      font-family: var(--font-ui)
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text3);
+      margin-bottom: 6px
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--navy3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      font-family: var(--font-body);
+      transition: border-color .2s
+    }
+
+    .form-control:focus {
+      border-color: var(--cyan)
+    }
+
+    .form-control.error {
+      border-color: var(--red)
+    }
+
+    .error-msg {
+      font-size: 11px;
+      color: var(--red);
+      margin-top: 4px;
+      display: none
+    }
+  </style>
+</head>
+
+<body>
+  
+
+  <div style="padding:130px 5% 48px;position:relative;overflow:hidden">
+    <div
+      style="position:absolute;top:-200px;right:-100px;width:600px;height:600px;background:radial-gradient(circle,rgba(26,95,232,0.1) 0%,transparent 70%);pointer-events:none">
+    </div>
+    <div class="sec-inner" style="position:relative;z-index:1">
+      <div
+        style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text3);margin-bottom:20px;font-family:var(--font-ui)">
+        <a href="index.html" style="color:var(--text3);text-decoration:none">Trang chủ</a> › <span
+          style="color:var(--text)">Liên hệ</span></div>
+      <br>
+      <div class="section-label">Liên hệ</div>
+      <h1>Hãy nói chuyện với<br><span>chúng tôi</span></h1>
+      <p style="font-size:16px;color:var(--text2);line-height:1.7;max-width:560px;margin-bottom:32px">Đội ngũ chuyên gia
+        sẽ liên hệ trong vòng 24 giờ để sắp xếp buổi tư vấn hoặc demo phù hợp với nhu cầu của doanh nghiệp bạn.</p>
+    </div>
+  </div>
+
+  <section style="padding-top:0">
+    <div class="sec-inner">
+      <div class="grid-flex">
+
+        <div style="flex:1;display:flex;flex-direction:column;gap:24px">
+          <div class="card">
+            <h2 style="font-size:16px;margin-bottom:20px;font-weight:700">Thông tin liên hệ</h2>
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <a href="mailto:contact@aibaotech.vn"
+                style="display:flex;align-items:flex-start;gap:12px;text-decoration:none;color:var(--text);transition:opacity .2s"
+                onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                <div
+                  style="width:36px;height:36px;border-radius:8px;background:var(--navy3);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">
+                  📧</div>
+                <div>
+                  <div
+                    style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px;font-family:var(--font-ui)">
+                    Email</div>
+                  <div style="font-size:14px;font-weight:500">contact@aibaotech.vn</div>
+                </div>
+              </a>
+              <a href="tel:18006886"
+                style="display:flex;align-items:flex-start;gap:12px;text-decoration:none;color:var(--text);transition:opacity .2s"
+                onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                <div
+                  style="width:36px;height:36px;border-radius:8px;background:var(--navy3);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">
+                  📞</div>
+                <div>
+                  <div
+                    style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px;font-family:var(--font-ui)">
+                    Hotline</div>
+                  <div style="font-size:14px;font-weight:500">1800 6886</div>
+                </div>
+              </a>
+              <a href="#"
+                style="display:flex;align-items:flex-start;gap:12px;text-decoration:none;color:var(--text);transition:opacity .2s"
+                onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                <div
+                  style="width:36px;height:36px;border-radius:8px;background:var(--navy3);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">
+                  📍</div>
+                <div>
+                  <div
+                    style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px;font-family:var(--font-ui)">
+                    Địa chỉ</div>
+                  <div style="font-size:14px;line-height:1.5">Tòa nhà VietTech, 30 Hoàng Diệu, Ba Đình, Hà Nội</div>
+                </div>
+              </a>
+              <div style="display:flex;align-items:flex-start;gap:12px;color:var(--text)">
+                <div
+                  style="width:36px;height:36px;border-radius:8px;background:var(--navy3);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">
+                  🕐</div>
+                <div>
+                  <div
+                    style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px;font-family:var(--font-ui)">
+                    Giờ làm việc</div>
+                  <div style="font-size:14px">T2–T6: 8:00–18:00 | T7: 8:00–12:00</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size:16px;margin-bottom:20px;font-weight:700">Văn phòng</h2>
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div
+                style="display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--navy3);border-radius:10px;border:1px solid var(--border)">
+                <div style="width:8px;height:8px;border-radius:50%;background:#1A5FE8;flex-shrink:0;margin-top:5px">
+                </div>
+                <div>
+                  <div style="font-family:var(--font-head);font-weight:700;font-size:14px">Hà Nội</div>
+                  <div
+                    style="font-size:11px;color:#1A5FE8;font-weight:600;margin-bottom:4px;font-family:var(--font-ui)">
+                    Trụ sở chính</div>
+                  <div style="font-size:12px;color:var(--text3);line-height:1.6">Tòa nhà VietTech, 30 Hoàng Diệu, Ba
+                    Đình</div>
+                </div>
+              </div>
+              <div
+                style="display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--navy3);border-radius:10px;border:1px solid var(--border)">
+                <div style="width:8px;height:8px;border-radius:50%;background:#00D68F;flex-shrink:0;margin-top:5px">
+                </div>
+                <div>
+                  <div style="font-family:var(--font-head);font-weight:700;font-size:14px">TP. Hồ Chí Minh</div>
+                  <div
+                    style="font-size:11px;color:#00D68F;font-weight:600;margin-bottom:4px;font-family:var(--font-ui)">
+                    Văn phòng phía Nam</div>
+                  <div style="font-size:12px;color:var(--text3);line-height:1.6">Saigon Innovation Hub, 28 Phùng Khắc
+                    Khoan, Q.1</div>
+                </div>
+              </div>
+              <div
+                style="display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--navy3);border-radius:10px;border:1px solid var(--border)">
+                <div style="width:8px;height:8px;border-radius:50%;background:#F5A623;flex-shrink:0;margin-top:5px">
+                </div>
+                <div>
+                  <div style="font-family:var(--font-head);font-weight:700;font-size:14px">Singapore</div>
+                  <div
+                    style="font-size:11px;color:#F5A623;font-weight:600;margin-bottom:4px;font-family:var(--font-ui)">
+                    Regional HQ</div>
+                  <div style="font-size:12px;color:var(--text3);line-height:1.6">1 Raffles Quay, Level 26, Marina Bay
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div
+          style="flex:1.5;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px;position:relative;overflow:hidden">
+          <div
+            style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--cyan))">
+          </div>
+
+          <div id="form-container">
+            <div style="margin-bottom:24px">
+              <h2 style="font-size:20px;margin-bottom:4px">Gửi yêu cầu</h2>
+              <p style="font-size:13px;color:var(--text2)">Phản hồi trong 24 giờ làm việc</p>
+            </div>
+            <form id="contact-form">
+              <div class="form-grid">
+                <div class="form-group" style="margin-bottom:0">
+                  <label class="form-label">Họ và tên *</label>
+                  <input type="text" id="name" class="form-control" placeholder="Nguyễn Văn A">
+                  <div class="error-msg" id="err-name">Vui lòng nhập họ và tên</div>
+                </div>
+                <div class="form-group" style="margin-bottom:0">
+                  <label class="form-label">Công ty *</label>
+                  <input type="text" id="company" class="form-control" placeholder="Bảo hiểm XYZ">
+                  <div class="error-msg" id="err-company">Vui lòng nhập tên công ty</div>
+                </div>
+              </div>
+              <div class="form-grid" style="margin-top:16px">
+                <div class="form-group" style="margin-bottom:0">
+                  <label class="form-label">Email công việc *</label>
+                  <input type="email" id="email" class="form-control" placeholder="name@company.vn">
+                  <div class="error-msg" id="err-email">Email không hợp lệ</div>
+                </div>
+                <div class="form-group" style="margin-bottom:0">
+                  <label class="form-label">Số điện thoại</label>
+                  <input type="tel" id="phone" class="form-control" placeholder="+84 909 123 456">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Chủ đề</label>
+                <select id="category" class="form-control" style="cursor:pointer">
+                  <option value="demo">Đặt lịch demo / POC</option>
+                  <option value="pricing">Tư vấn giá & gói dịch vụ</option>
+                  <option value="technical">Hỗ trợ kỹ thuật / tích hợp</option>
+                  <option value="partnership">Hợp tác chiến lược</option>
+                  <option value="other">Khác</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nội dung (tùy chọn)</label>
+                <textarea id="message" rows="4" class="form-control"
+                  placeholder="Mô tả ngắn về nhu cầu hoặc câu hỏi của bạn..." style="resize:vertical"></textarea>
+              </div>
+
+              <button type="submit" id="submit-btn" class="btn-primary"
+                style="width:100%;justify-content:center;padding:14px;margin-top:8px">Gửi yêu cầu →</button>
+              <p style="font-size:11px;color:var(--text3);text-align:center;margin-top:16px;font-family:var(--font-ui)">
+                Thông tin của bạn được bảo mật theo hướng dẫn của chúng tôi.</p>
+            </form>
+          </div>
+
+          <div id="success-container" style="display:none;text-align:center;padding:60px 20px">
+            <div style="font-size:52px;margin-bottom:16px">✅</div>
+            <div
+              style="font-family:var(--font-head);font-weight:700;font-size:22px;color:var(--text);margin-bottom:12px">
+              Đã nhận yêu cầu!</div>
+            <p style="font-size:15px;color:var(--text2);line-height:1.75;max-width:380px;margin:0 auto">
+              Đội ngũ AI BaoTech sẽ liên hệ với bạn trong vòng <strong style="color:var(--cyan)">24 giờ làm
+                việc</strong> để sắp xếp buổi tư vấn phù hợp.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('contact-form');
+    const btn = document.getElementById('submit-btn');
+    const fContainer = document.getElementById('form-container');
+    const sContainer = document.getElementById('success-container');
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        // reset errors
+        document.querySelectorAll('.form-control').forEach(el => el.classList.remove('error'));
+        document.querySelectorAll('.error-msg').forEach(el => el.style.display = 'none');
+
+        const name = document.getElementById('name').value.trim();
+        const company = document.getElementById('company').value.trim();
+        const email = document.getElementById('email').value.trim();
+
+        let hasError = false;
+        if (!name) {
+          document.getElementById('name').classList.add('error');
+          document.getElementById('err-name').style.display = 'block';
+          hasError = true;
+        }
+        if (!company) {
+          document.getElementById('company').classList.add('error');
+          document.getElementById('err-company').style.display = 'block';
+          hasError = true;
+        }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          document.getElementById('email').classList.add('error');
+          document.getElementById('err-email').style.display = 'block';
+          hasError = true;
+        }
+
+        if (!hasError) {
+          btn.disabled = true;
+          btn.textContent = 'Đang gửi...';
+
+          // Simulate API call
+          setTimeout(() => {
+            fContainer.style.display = 'none';
+            sContainer.style.display = 'block';
+          }, 1000);
+        }
+      });
+
+      // clear error on input
+      document.querySelectorAll('.form-control').forEach(el => {
+        el.addEventListener('input', () => {
+          el.classList.remove('error');
+          const err = document.getElementById('err-' + el.id);
+          if (err) err.style.display = 'none';
+        });
+      });
+    }
+  </script>
+</body>
+
+</html>

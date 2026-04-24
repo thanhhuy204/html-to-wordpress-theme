@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Kiến trúc – AI BaoTech</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#050D1E;--navy2:#0A1628;--navy3:#0F1F3D;--blue:#1A5FE8;--blue2:#1E6FFF;--cyan:#00C4E8;--surface:#0D1E3C;--border:#1E3460;--border2:#253D6B;--text:#E4ECFF;--text2:#8BA3CC;--text3:#5A7399;--green:#00D68F;--amber:#F5A623;--font-head:'Sora',sans-serif;--font-body:'DM Sans',sans-serif;--font-ui:'Plus Jakarta Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--text);font-family:var(--font-body);line-height:1.6;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:99;background:rgba(5,13,30,0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;font-family:var(--font-ui)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--cyan));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:14px;color:#fff}
+.nav-logo-text{font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text)}
+.nav-logo-text span{color:var(--cyan)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--cyan)}
+.nav-cta{background:var(--blue2);color:#fff;padding:9px 20px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,0.1);transition:transform 0.2s}
+.nav-cta:hover{background:#2478FF;transform:translateY(-1px)}
+.section-label{display:inline-flex;align-items:center;gap:8px;background:rgba(0,196,232,0.12);border:1px solid rgba(0,196,232,0.3);padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;font-family:var(--font-ui);color:var(--cyan);margin-bottom:24px}
+h1{font-family:var(--font-head);font-size:clamp(32px,4.5vw,52px);font-weight:800;line-height:1.15;letter-spacing:-1px;margin-bottom:18px}
+h2{font-family:var(--font-head);font-size:clamp(22px,3vw,34px);font-weight:800;line-height:1.15;letter-spacing:-0.5px;margin-bottom:14px}
+section{padding:80px 5% 60px}
+.alt{background:var(--navy2)}
+.sec-inner{max-width:1240px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;position:relative;overflow:hidden}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+@media(max-width:900px){.nav-links{display:none}.grid-2{grid-template-columns:1fr}}
+.btn-primary{background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;padding:13px 28px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;display:inline-flex;align-items:center;font-family:var(--font-ui)}
+.btn-outline{background:transparent;color:var(--text);padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:500;font-size:14px;border:1px solid var(--border2);display:inline-flex;align-items:center;font-family:var(--font-ui)}
+</style>
+</head>
+<body>
+
+
+<div style="padding:130px 5% 60px;position:relative;overflow:hidden">
+  <div style="position:absolute;top:-200px;left:-100px;width:700px;height:700px;background:radial-gradient(circle,rgba(0,196,232,0.08) 0%,transparent 70%);pointer-events:none"></div>
+  <div style="max-width:1240px;margin:0 auto;text-align:center;position:relative;z-index:1">
+    <div class="section-label">5-Layer Architecture</div>
+    <h1>Kiến trúc hệ thống</h1>
+    <p style="font-size:17px;color:var(--text2);line-height:1.75;max-width:640px;margin:0 auto 40px">Kiến trúc 5 lớp được thiết kế cho hiệu năng, bảo mật và khả năng mở rộng — từ thu thập dữ liệu thô đến quản trị và tuân thủ.</p>
+  </div>
+</div>
+
+<section style="padding:0 5% 60px">
+  <div class="sec-inner">
+    
+    <!-- Flow diagram header -->
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px 28px;margin-bottom:40px;display:flex;align-items:center;gap:12px;overflow-x:auto;font-family:var(--font-ui)">
+      <!-- 1 -->
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div style="text-align:center"><div style="width:36px;height:36px;border-radius:8px;background:var(--navy3);display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-size:12px;font-weight:700;color:#fff">1</div><div style="font-size:10px;color:var(--text3);font-weight:500;white-space:nowrap">Data Sources</div></div>
+      </div>
+      <div style="width:24px;height:2px;background:var(--border2);border-radius:2px;flex-shrink:0"></div>
+      <!-- 2 -->
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div style="text-align:center"><div style="width:36px;height:36px;border-radius:8px;background:#164e63;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-size:12px;font-weight:700;color:#fff">2</div><div style="font-size:10px;color:var(--text3);font-weight:500;white-space:nowrap">ETL / Ingestion</div></div>
+      </div>
+      <div style="width:24px;height:2px;background:var(--border2);border-radius:2px;flex-shrink:0"></div>
+      <!-- 3 -->
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div style="text-align:center"><div style="width:36px;height:36px;border-radius:8px;background:#1e3a8a;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-size:12px;font-weight:700;color:#fff">3</div><div style="font-size:10px;color:var(--text3);font-weight:500;white-space:nowrap">Canonical Data</div></div>
+      </div>
+      <div style="width:24px;height:2px;background:var(--border2);border-radius:2px;flex-shrink:0"></div>
+      <!-- 4 -->
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div style="text-align:center"><div style="width:36px;height:36px;border-radius:8px;background:#4c1d95;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-size:12px;font-weight:700;color:#fff">4</div><div style="font-size:10px;color:var(--text3);font-weight:500;white-space:nowrap">AI Processing</div></div>
+      </div>
+      <div style="width:24px;height:2px;background:var(--border2);border-radius:2px;flex-shrink:0"></div>
+      <!-- 5 -->
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div style="text-align:center"><div style="width:36px;height:36px;border-radius:8px;background:#831843;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-size:12px;font-weight:700;color:#fff">5</div><div style="font-size:10px;color:var(--text3);font-weight:500;white-space:nowrap">Control UI</div></div>
+      </div>
+      <div style="width:24px;height:2px;background:var(--border2);border-radius:2px;flex-shrink:0"></div>
+      <!-- 6 -->
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div style="text-align:center"><div style="width:36px;height:36px;border-radius:8px;background:#881337;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-size:12px;font-weight:700;color:#fff">6</div><div style="font-size:10px;color:var(--text3);font-weight:500;white-space:nowrap">Governance</div></div>
+      </div>
+    </div>
+
+    <!-- Layer Cards -->
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <!-- 01 -->
+      <div class="card">
+        <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:#1A5FE8"></div>
+        <div class="grid-2">
+          <div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+              <span style="font-family:var(--font-head);font-weight:800;font-size:13px;color:#1A5FE8;opacity:0.7">01</span>
+              <div style="width:36px;height:36px;border-radius:8px;background:rgba(26,95,232,0.15);display:flex;align-items:center;justify-content:center;font-size:18px">🗂</div>
+              <div style="font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text)">Data Ingestion Layer</div>
+            </div>
+            <p style="font-size:14px;color:var(--text2);line-height:1.75;margin-bottom:16px">Thu thập và chuẩn hóa dữ liệu từ 5 nguồn chính của doanh nghiệp bảo hiểm qua ETL pipeline real-time. Hỗ trợ batch và streaming ingestion.</p>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#1A5FE8;font-weight:700;font-size:14px;font-family:var(--font-ui)">→</span>Real-time CDC (Change Data Capture)</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#1A5FE8;font-weight:700;font-size:14px;font-family:var(--font-ui)">→</span>Schema validation & normalization</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#1A5FE8;font-weight:700;font-size:14px;font-family:var(--font-ui)">→</span>Data quality scoring</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#1A5FE8;font-weight:700;font-size:14px;font-family:var(--font-ui)">→</span>PII tokenization tự động</div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--text3);letter-spacing:0.5px;margin-bottom:10px;text-transform:uppercase;font-family:var(--font-ui)">Nguồn dữ liệu</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <span style="background:rgba(26,95,232,0.15);border:1px solid rgba(26,95,232,0.3);color:#1A5FE8;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Policy Core System</span>
+              <span style="background:rgba(26,95,232,0.15);border:1px solid rgba(26,95,232,0.3);color:#1A5FE8;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Claims Management</span>
+              <span style="background:rgba(26,95,232,0.15);border:1px solid rgba(26,95,232,0.3);color:#1A5FE8;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">CRM Platform</span>
+              <span style="background:rgba(26,95,232,0.15);border:1px solid rgba(26,95,232,0.3);color:#1A5FE8;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Billing System</span>
+              <span style="background:rgba(26,95,232,0.15);border:1px solid rgba(26,95,232,0.3);color:#1A5FE8;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Credit Bureau APIs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 -->
+      <div class="card">
+        <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:#00C4E8"></div>
+        <div class="grid-2">
+          <div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+              <span style="font-family:var(--font-head);font-weight:800;font-size:13px;color:#00C4E8;opacity:0.7">02</span>
+              <div style="width:36px;height:36px;border-radius:8px;background:rgba(0,196,232,0.12);display:flex;align-items:center;justify-content:center;font-size:18px">🗃️</div>
+              <div style="font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text)">Canonical Data Platform</div>
+            </div>
+            <p style="font-size:14px;color:var(--text2);line-height:1.75;margin-bottom:16px">Lớp dữ liệu chuẩn hóa duy nhất — tất cả AI Agents đọc từ cùng một nguồn sự thật, đảm bảo tính nhất quán và audit trail đầy đủ.</p>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#00C4E8;font-weight:700;font-size:14px;font-family:var(--font-ui)">→</span>Golden record management</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#00C4E8;font-weight:700;font-size:14px;font-family:var(--font-ui)">→</span>Temporal data versioning</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#00C4E8;font-weight:700;font-size:14px;font-family:var(--font-ui)">→</span>GDPR/PDPA compliant storage</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#00C4E8;font-weight:700;font-size:14px;font-family:var(--font-ui)">→</span>Event sourcing pattern</div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--text3);letter-spacing:0.5px;margin-bottom:10px;text-transform:uppercase;font-family:var(--font-ui)">Components</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <span style="background:rgba(0,196,232,0.12);border:1px solid rgba(0,196,232,0.3);color:#00C4E8;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Unified Insurance Dataset</span>
+              <span style="background:rgba(0,196,232,0.12);border:1px solid rgba(0,196,232,0.3);color:#00C4E8;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Policy Registry</span>
+              <span style="background:rgba(0,196,232,0.12);border:1px solid rgba(0,196,232,0.3);color:#00C4E8;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Claims Ledger</span>
+              <span style="background:rgba(0,196,232,0.12);border:1px solid rgba(0,196,232,0.3);color:#00C4E8;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Risk Profile Store</span>
+              <span style="background:rgba(0,196,232,0.12);border:1px solid rgba(0,196,232,0.3);color:#00C4E8;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Compliance Vault</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 -->
+      <div class="card">
+        <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:#00D68F"></div>
+        <div class="grid-2">
+          <div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+              <span style="font-family:var(--font-head);font-weight:800;font-size:13px;color:#00D68F;opacity:0.7">03</span>
+              <div style="width:36px;height:36px;border-radius:8px;background:rgba(0,214,143,0.12);display:flex;align-items:center;justify-content:center;font-size:18px">🤖</div>
+              <div style="font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text)">AI Agents Layer</div>
+            </div>
+            <p style="font-size:14px;color:var(--text2);line-height:1.75;margin-bottom:16px">6 AI Agents chuyên biệt hoạt động song song, mỗi agent được tối ưu cho một domain nghiệp vụ cụ thể. Giao tiếp qua message bus, không phụ thuộc lẫn nhau.</p>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#00D68F;font-weight:700;font-size:14px;font-family:var(--font-ui)">→</span>ML model ensemble per agent</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#00D68F;font-weight:700;font-size:14px;font-family:var(--font-ui)">→</span>Explainable AI (XAI) built-in</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#00D68F;font-weight:700;font-size:14px;font-family:var(--font-ui)">→</span>A/B testing framework</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#00D68F;font-weight:700;font-size:14px;font-family:var(--font-ui)">→</span>Model drift detection</div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--text3);letter-spacing:0.5px;margin-bottom:10px;text-transform:uppercase;font-family:var(--font-ui)">AI Agents</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <span style="background:rgba(0,214,143,0.12);border:1px solid rgba(0,214,143,0.3);color:#00D68F;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Fraud Agent</span>
+              <span style="background:rgba(0,214,143,0.12);border:1px solid rgba(0,214,143,0.3);color:#00D68F;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Pricing Agent</span>
+              <span style="background:rgba(0,214,143,0.12);border:1px solid rgba(0,214,143,0.3);color:#00D68F;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Underwriting Agent</span>
+              <span style="background:rgba(0,214,143,0.12);border:1px solid rgba(0,214,143,0.3);color:#00D68F;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Billing Agent</span>
+              <span style="background:rgba(0,214,143,0.12);border:1px solid rgba(0,214,143,0.3);color:#00D68F;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Actuarial Agent</span>
+              <span style="background:rgba(0,214,143,0.12);border:1px solid rgba(0,214,143,0.3);color:#00D68F;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Reporting Agent</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 -->
+      <div class="card">
+        <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:#F5A623"></div>
+        <div class="grid-2">
+          <div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+              <span style="font-family:var(--font-head);font-weight:800;font-size:13px;color:#F5A623;opacity:0.7">04</span>
+              <div style="width:36px;height:36px;border-radius:8px;background:rgba(245,166,35,0.12);display:flex;align-items:center;justify-content:center;font-size:18px">🖥️</div>
+              <div style="font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text)">Control Panel UI</div>
+            </div>
+            <p style="font-size:14px;color:var(--text2);line-height:1.75;margin-bottom:16px">Giao diện điều khiển thời gian thực dành cho underwriters, fraud analysts và ban lãnh đạo. Hiển thị mọi quyết định AI kèm giải thích XAI.</p>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#F5A623;font-weight:700;font-size:14px;font-family:var(--font-ui)">→</span>Real-time WebSocket updates</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#F5A623;font-weight:700;font-size:14px;font-family:var(--font-ui)">→</span>Role-based views</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#F5A623;font-weight:700;font-size:14px;font-family:var(--font-ui)">→</span>Decision explainability panel</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#F5A623;font-weight:700;font-size:14px;font-family:var(--font-ui)">→</span>One-click override với audit log</div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--text3);letter-spacing:0.5px;margin-bottom:10px;text-transform:uppercase;font-family:var(--font-ui)">Components</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <span style="background:rgba(245,166,35,0.12);border:1px solid rgba(245,166,35,0.3);color:#F5A623;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Dashboard</span>
+              <span style="background:rgba(245,166,35,0.12);border:1px solid rgba(245,166,35,0.3);color:#F5A623;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Decision Explorer</span>
+              <span style="background:rgba(245,166,35,0.12);border:1px solid rgba(245,166,35,0.3);color:#F5A623;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Fraud Tools</span>
+              <span style="background:rgba(245,166,35,0.12);border:1px solid rgba(245,166,35,0.3);color:#F5A623;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Pricing & UW</span>
+              <span style="background:rgba(245,166,35,0.12);border:1px solid rgba(245,166,35,0.3);color:#F5A623;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Override Console</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05 -->
+      <div class="card">
+        <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:#FF4D4D"></div>
+        <div class="grid-2">
+          <div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+              <span style="font-family:var(--font-head);font-weight:800;font-size:13px;color:#FF4D4D;opacity:0.7">05</span>
+              <div style="width:36px;height:36px;border-radius:8px;background:rgba(255,77,77,0.10);display:flex;align-items:center;justify-content:center;font-size:18px">🛡️</div>
+              <div style="font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text)">Governance & Monitoring</div>
+            </div>
+            <p style="font-size:14px;color:var(--text2);line-height:1.75;margin-bottom:16px">Lớp quản trị bất biến — mọi hành động hệ thống và can thiệp con người đều được ghi log không thể xóa. Cảnh báo tự động khi phát hiện bất thường.</p>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#FF4D4D;font-weight:700;font-size:14px;font-family:var(--font-ui)">→</span>Immutable audit trail</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#FF4D4D;font-weight:700;font-size:14px;font-family:var(--font-ui)">→</span>Regulatory report automation</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#FF4D4D;font-weight:700;font-size:14px;font-family:var(--font-ui)">→</span>SLA monitoring & alerting</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#FF4D4D;font-weight:700;font-size:14px;font-family:var(--font-ui)">→</span>Model performance tracking</div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--text3);letter-spacing:0.5px;margin-bottom:10px;text-transform:uppercase;font-family:var(--font-ui)">Components</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <span style="background:rgba(255,77,77,0.10);border:1px solid rgba(255,77,77,0.3);color:#FF4D4D;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Override Control</span>
+              <span style="background:rgba(255,77,77,0.10);border:1px solid rgba(255,77,77,0.3);color:#FF4D4D;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Audit Log</span>
+              <span style="background:rgba(255,77,77,0.10);border:1px solid rgba(255,77,77,0.3);color:#FF4D4D;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Compliance Reports</span>
+              <span style="background:rgba(255,77,77,0.10);border:1px solid rgba(255,77,77,0.3);color:#FF4D4D;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Alert Engine</span>
+              <span style="background:rgba(255,77,77,0.10);border:1px solid rgba(255,77,77,0.3);color:#FF4D4D;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-ui)">Model Monitor</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:60px 5%;background:var(--navy2)">
+  <div class="sec-inner">
+    <div style="text-align:center;margin-bottom:40px">
+      <h2>Technology Stack</h2>
+      <p style="font-size:14px;color:var(--text2);max-width:500px;margin:0 auto">Được xây dựng trên nền tảng open-source đã được kiểm chứng và các công nghệ enterprise-grade.</p>
+    </div>
+    
+    <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));gap:16px">
+      <!-- AI / ML -->
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px">
+        <div style="font-size:11px;font-weight:700;color:var(--cyan);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:12px;font-family:var(--font-ui)">AI / ML</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>TensorFlow Serving</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>PyTorch</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>XGBoost</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>LightGBM</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>SHAP / LIME</div>
+        </div>
+      </div>
+      
+      <!-- Data Platform -->
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px">
+        <div style="font-size:11px;font-weight:700;color:var(--cyan);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:12px;font-family:var(--font-ui)">Data Platform</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>Apache Kafka</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>Apache Spark</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>PostgreSQL</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>Redis Cache</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>Elasticsearch</div>
+        </div>
+      </div>
+      
+      <!-- API & Integration -->
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px">
+        <div style="font-size:11px;font-weight:700;color:var(--cyan);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:12px;font-family:var(--font-ui)">API & Integration</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>REST APIs</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>GraphQL</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>WebSocket</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>Webhook</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>SOAP adapters</div>
+        </div>
+      </div>
+      
+      <!-- Security -->
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px">
+        <div style="font-size:11px;font-weight:700;color:var(--cyan);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:12px;font-family:var(--font-ui)">Security</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>TLS 1.3</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>AES-256</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>JWT + mTLS</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>WAF</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>SIEM integration</div>
+        </div>
+      </div>
+      
+      <!-- Infrastructure -->
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px">
+        <div style="font-size:11px;font-weight:700;color:var(--cyan);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:12px;font-family:var(--font-ui)">Infrastructure</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>Kubernetes</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>Docker</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>Terraform</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>Prometheus</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>Grafana</div>
+        </div>
+      </div>
+
+      <!-- Compliance -->
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px">
+        <div style="font-size:11px;font-weight:700;color:var(--cyan);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:12px;font-family:var(--font-ui)">Compliance</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>IFRS 17</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>Solvency II</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>ISO 27001</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>SOC 2</div>
+          <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px"><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);display:inline-block;flex-shrink:0"></span>PDPA / GDPR</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:80px 5%;text-align:center">
+  <div style="max-width:560px;margin:0 auto">
+    <h2>Muốn tìm hiểu sâu hơn?</h2>
+    <p style="font-size:15px;color:var(--text2);line-height:1.75;margin-bottom:28px">Đội ngũ kỹ thuật của chúng tôi sẵn sàng walk-through toàn bộ kiến trúc và giải thích cách tích hợp với hệ thống hiện tại của bạn.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+       <a class="btn-primary" href="lien-he.html">Liên hệ kỹ thuật →</a>
+       <a class="btn-outline" href="tich-hop.html">Xem tài liệu API</a>
+    </div>
+  </div>
+</section>
+</body>
+</html>

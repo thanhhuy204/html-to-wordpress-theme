@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Demo Fraud Scoring – AI BaoTech</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#050D1E;--navy2:#0A1628;--navy3:#0F1F3D;--blue:#1A5FE8;--blue2:#1E6FFF;--cyan:#00C4E8;--surface:#0D1E3C;--border:#1E3460;--border2:#253D6B;--text:#E4ECFF;--text2:#8BA3CC;--text3:#5A7399;--green:#00D68F;--amber:#F5A623;--font-head:'Sora',sans-serif;--font-body:'Plus Jakarta Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--text);font-family:var(--font-body);line-height:1.6;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(5,13,30,0.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between}
+.nl{display:flex;align-items:center;gap:10px;text-decoration:none}
+.ni{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--cyan));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:14px;color:#fff}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500}
+nav ul a:hover{color:var(--cyan)}
+.nc{background:var(--blue2);color:#fff;padding:9px 22px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600}
+.sl{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+.sl::before{content:'';width:20px;height:2px;background:var(--cyan);border-radius:2px}
+h1{font-family:var(--font-head);font-size:clamp(28px,4vw,46px);font-weight:800;line-height:1.1;letter-spacing:-1px;margin-bottom:14px}
+h1 span{background:linear-gradient(90deg,var(--blue2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+h3{font-family:var(--font-head);font-size:16px;font-weight:700;margin-bottom:10px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1200px;margin:0 auto;padding:0 5% 60px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px}
+label{display:block;font-size:12px;color:var(--text3);margin-bottom:6px;font-weight:600}
+select,input{width:100%;background:var(--navy3);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-family:var(--font-body);font-size:13px;outline:none;transition:border-color .2s}
+select:focus,input:focus{border-color:var(--blue2)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.fg{margin-bottom:12px}
+.btn{background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;padding:12px;border-radius:9px;border:none;font-family:var(--font-head);font-size:14px;font-weight:700;cursor:pointer;width:100%;transition:all .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(26,111,255,.4)}
+.bo{background:transparent;color:var(--text);padding:11px;border-radius:9px;border:1px solid var(--border2);font-family:var(--font-body);font-size:13px;cursor:pointer;width:100%;transition:all .2s}
+.bo:hover{border-color:var(--cyan);color:var(--cyan)}
+.factor-row{display:flex;justify-content:space-between;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px}
+.factor-row:last-child{border-bottom:none}
+footer{background:var(--navy2);border-top:1px solid var(--border);padding:40px 5% 24px}
+.fi{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.fi p{font-size:13px;color:var(--text3)}
+@media(max-width:900px){nav ul{display:none}.layout{grid-template-columns:1fr}.frow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nl" href="../index.html"><div class="ni">AI</div><span style="font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text)">BaoTech<span style="color:var(--cyan)">.</span></span></a>
+  <ul>
+    <li><a href="../san-pham.html">Sản phẩm</a></li>
+    <li><a href="../tinh-nang.html">Tính năng</a></li>
+    <li><a href="../giai-phap.html">Giải pháp</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+  </ul>
+  <a class="nc" href="../lien-he.html">Demo thật →</a>
+</nav>
+
+<div style="padding:120px 5% 30px">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="sl">Demo Interactive · Fraud Agent</div>
+    <h1>🕵️ Fraud Scoring <span>Simulator</span></h1>
+    <p style="font-size:15px;color:var(--text2);max-width:540px;margin-bottom:32px">Nhập thông tin hồ sơ bồi thường để xem AI chấm điểm rủi ro gian lận và giải thích kết quả (demo simulation).</p>
+  </div>
+</div>
+
+<div class="layout">
+  <!-- FORM -->
+  <div class="card">
+    <h3 style="margin-bottom:18px">Thông tin hồ sơ bồi thường</h3>
+    <div class="frow">
+      <div class="fg"><label>Loại bảo hiểm</label>
+        <select id="ins-type">
+          <option>Xe cơ giới</option>
+          <option>Sức khỏe</option>
+          <option>Tài sản</option>
+        </select></div>
+      <div class="fg"><label>Số tiền yêu cầu (triệu VNĐ)</label>
+        <input type="number" id="claim-amt" value="45" min="1"></div>
+    </div>
+    <div class="frow">
+      <div class="fg"><label>Ngày mua BH → ngày claim (ngày)</label>
+        <input type="number" id="days-since" value="12" min="1"></div>
+      <div class="fg"><label>Số lần claim 12 tháng gần nhất</label>
+        <input type="number" id="prev-claims" value="3" min="0"></div>
+    </div>
+    <div class="fg"><label>Thời điểm xảy ra sự cố</label>
+      <select id="inc-time">
+        <option>00:00 – 05:59 (đêm khuya)</option>
+        <option>06:00 – 11:59 (buổi sáng)</option>
+        <option>12:00 – 17:59 (ban ngày)</option>
+        <option>18:00 – 23:59 (buổi tối)</option>
+      </select></div>
+    <div class="fg"><label>Gara / Bệnh viện xử lý</label>
+      <select id="provider">
+        <option>Nhà cung cấp trong mạng lưới</option>
+        <option>Ngoài mạng – lần đầu sử dụng</option>
+        <option>Ngoài mạng – đã dùng 3+ lần</option>
+      </select></div>
+    <div class="fg"><label>Nhân chứng tai nạn</label>
+      <select id="witness">
+        <option>Có nhân chứng độc lập</option>
+        <option>Chỉ có người liên quan</option>
+        <option>Không có nhân chứng</option>
+      </select></div>
+    <div class="fg"><label>Tình trạng hồ sơ tài liệu</label>
+      <select id="docs">
+        <option>Đầy đủ, rõ ràng</option>
+        <option>Thiếu một số tài liệu</option>
+        <option>Nhiều điểm không nhất quán</option>
+      </select></div>
+    <button class="btn" onclick="runScore()">⚡ Chạy Fraud Scoring</button>
+  </div>
+
+  <!-- RESULT -->
+  <div class="card" id="result-panel">
+    <h3>Kết quả phân tích</h3>
+    <div style="text-align:center;padding:40px 0;color:var(--text3)">
+      <div style="font-size:40px;margin-bottom:12px">🤖</div>
+      <div style="font-size:14px">Nhập thông tin và nhấn<br>Chạy Fraud Scoring để xem kết quả</div>
+    </div>
+  </div>
+</div>
+
+<div style="max-width:1200px;margin:0 auto;padding:0 5% 60px">
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;align-items:flex-start;gap:14px">
+    <span style="font-size:18px;flex-shrink:0">ℹ️</span>
+    <p style="font-size:13px;color:var(--text2);line-height:1.6">Đây là <strong style="color:var(--text)">demo simulation</strong> với logic đơn giản để minh họa XAI explainability. Hệ thống thực tế dùng 50+ features, XGBoost model và network graph analysis, phản hồi trong dưới 2 giây. <a href="../lien-he.html" style="color:var(--cyan)">Đặt lịch demo với dữ liệu thực →</a></p>
+  </div>
+</div>
+
+<footer>
+  <div class="fi">
+    <p>© 2024 AI BaoTech · <a href="../index.html" style="color:var(--cyan);text-decoration:none">Trang chủ</a></p>
+    <a href="../lien-he.html" style="background:var(--blue2);color:#fff;padding:8px 18px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600">Demo thực tế →</a>
+  </div>
+</footer>
+
+<script>
+function runScore() {
+  var amt = parseInt(document.getElementById('claim-amt').value) || 45;
+  var days = parseInt(document.getElementById('days-since').value) || 30;
+  var prev = parseInt(document.getElementById('prev-claims').value) || 0;
+  var time = document.getElementById('inc-time').value;
+  var provider = document.getElementById('provider').value;
+  var witness = document.getElementById('witness').value;
+  var docs = document.getElementById('docs').value;
+
+  var score = 15;
+  var reasons = [];
+
+  // Amount
+  if (amt > 150) { score += 20; reasons.push({text: 'Số tiền rất cao (' + amt + 'M) – top 5% so với lịch sử', level: 'red'}); }
+  else if (amt > 80) { score += 12; reasons.push({text: 'Số tiền cao (' + amt + 'M) – trên mức trung bình', level: 'amber'}); }
+  else if (amt > 40) { score += 6; reasons.push({text: 'Số tiền (' + amt + 'M) – mức bình thường', level: 'green'}); }
+  else { reasons.push({text: 'Số tiền (' + amt + 'M) – mức thấp, ít rủi ro', level: 'green'}); }
+
+  // Days since purchase
+  if (days < 15) { score += 35; reasons.push({text: 'Claim sau ' + days + ' ngày mua BH – rất bất thường (< 15 ngày)', level: 'red'}); }
+  else if (days < 60) { score += 20; reasons.push({text: 'Claim sau ' + days + ' ngày – cảnh báo (< 60 ngày)', level: 'amber'}); }
+  else if (days < 180) { score += 8; reasons.push({text: 'Claim sau ' + days + ' ngày – chú ý', level: 'amber'}); }
+  else { reasons.push({text: 'Claim sau ' + days + ' ngày – bình thường', level: 'green'}); }
+
+  // Previous claims
+  if (prev >= 4) { score += 28; reasons.push({text: prev + ' lần claim trong 12 tháng – bất thường (TBngành: 0.3)', level: 'red'}); }
+  else if (prev >= 2) { score += 18; reasons.push({text: prev + ' lần claim trong 12 tháng – cao hơn trung bình', level: 'amber'}); }
+  else if (prev === 1) { score += 7; reasons.push({text: '1 lần claim – cần theo dõi', level: 'amber'}); }
+  else { score -= 5; reasons.push({text: 'Không có lịch sử claim – tích cực', level: 'green'}); }
+
+  // Time
+  if (time.indexOf('00:00') !== -1) { score += 12; reasons.push({text: 'Sự cố lúc đêm khuya (00–06h) – tần suất cao trong fraud', level: 'amber'}); }
+  else { reasons.push({text: 'Giờ xảy ra sự cố bình thường', level: 'green'}); }
+
+  // Provider
+  if (provider.indexOf('3+') !== -1) { score += 22; reasons.push({text: 'Gara/BV ngoài mạng đã dùng 3+ lần – dấu hiệu fraud ring', level: 'red'}); }
+  else if (provider.indexOf('lần đầu') !== -1) { score += 8; reasons.push({text: 'Gara/BV ngoài mạng lần đầu – cần kiểm tra', level: 'amber'}); }
+  else { reasons.push({text: 'Nhà cung cấp trong mạng lưới – OK', level: 'green'}); }
+
+  // Witness
+  if (witness.indexOf('Không') !== -1) { score += 10; reasons.push({text: 'Không có nhân chứng – không thể xác minh', level: 'amber'}); }
+  else if (witness.indexOf('liên quan') !== -1) { score += 5; reasons.push({text: 'Chỉ có nhân chứng liên quan – hạn chế', level: 'amber'}); }
+  else { reasons.push({text: 'Có nhân chứng độc lập – tích cực', level: 'green'}); }
+
+  // Docs
+  if (docs.indexOf('không nhất quán') !== -1) { score += 18; reasons.push({text: 'Tài liệu nhiều điểm không nhất quán – dấu hiệu rõ ràng', level: 'red'}); }
+  else if (docs.indexOf('Thiếu') !== -1) { score += 8; reasons.push({text: 'Hồ sơ thiếu tài liệu – cần bổ sung', level: 'amber'}); }
+  else { reasons.push({text: 'Hồ sơ đầy đủ, rõ ràng', level: 'green'}); }
+
+  score = Math.min(Math.max(score, 5), 97);
+
+  var levelColor, levelBg, levelText, action;
+  if (score >= 65) {
+    levelColor = '#FF7070'; levelBg = 'rgba(255,77,77,0.12)';
+    levelText = '🚨 RỦI RO CAO'; action = 'Đình chỉ chi trả – Điều tra ngay';
+  } else if (score >= 40) {
+    levelColor = 'var(--amber)'; levelBg = 'rgba(245,166,35,0.1)';
+    levelText = '⚠️ RỦI RO TRUNG BÌNH'; action = 'Yêu cầu thêm tài liệu – Xem xét';
+  } else {
+    levelColor = 'var(--green)'; levelBg = 'rgba(0,214,143,0.1)';
+    levelText = '✅ RỦI RO THẤP'; action = 'Có thể xử lý bồi thường';
+  }
+
+  var colorMap = {'red': '#FF7070', 'amber': 'var(--amber)', 'green': 'var(--green)'};
+  var factorHTML = reasons.map(function(r) {
+    return '<div class="factor-row"><span style="flex:1;color:var(--text2)">' + r.text + '</span><span style="width:8px;height:8px;border-radius:50%;background:' + colorMap[r.level] + ';flex-shrink:0;margin-top:5px;margin-left:10px"></span></div>';
+  }).join('');
+
+  document.getElementById('result-panel').innerHTML =
+    '<h3 style="margin-bottom:16px">Kết quả phân tích</h3>' +
+    '<div style="text-align:center;background:' + levelBg + ';border:1px solid ' + levelColor + ';border-radius:12px;padding:22px;margin-bottom:18px">' +
+      '<div style="font-family:var(--font-head);font-size:46px;font-weight:800;color:' + levelColor + ';line-height:1">' + score + '</div>' +
+      '<div style="font-size:11px;color:var(--text3);margin-top:2px;text-transform:uppercase">Fraud Risk Score / 100</div>' +
+      '<div style="font-size:15px;font-weight:700;color:' + levelColor + ';margin-top:10px">' + levelText + '</div>' +
+      '<div style="font-size:13px;color:var(--text2);margin-top:4px">' + action + '</div>' +
+    '</div>' +
+    '<div style="background:var(--navy3);border-radius:10px;padding:14px;margin-bottom:16px">' +
+      '<div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text3);margin-bottom:10px;letter-spacing:0.5px">Giải thích AI (XAI) – ' + reasons.length + ' yếu tố phân tích</div>' +
+      factorHTML +
+    '</div>' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+      '<button class="btn" style="font-size:13px" onclick="alert(\'Tính năng này có trong hệ thống thực – Liên hệ demo!\')">🔍 Điều tra</button>' +
+      '<button class="bo" style="font-size:13px" onclick="alert(\'Override đã ghi lại. Lý do được yêu cầu trong hệ thống thực.\')">✓ Override</button>' +
+    '</div>';
+}
+window.addEventListener('scroll', function() {
+  document.querySelector('nav').style.background = window.scrollY > 50 ? 'rgba(5,13,30,0.97)' : 'rgba(5,13,30,0.9)';
+});
+</script>
+</body>
+</html>

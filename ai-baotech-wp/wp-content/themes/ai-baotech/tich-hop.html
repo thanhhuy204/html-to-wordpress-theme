@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Tích hợp – AI BaoTech</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#050D1E;--navy2:#0A1628;--navy3:#0F1F3D;--blue:#1A5FE8;--blue2:#1E6FFF;--cyan:#00C4E8;--surface:#0D1E3C;--border:#1E3460;--border2:#253D6B;--text:#E4ECFF;--text2:#8BA3CC;--text3:#5A7399;--green:#00D68F;--amber:#F5A623;--font-head:'Sora',sans-serif;--font-body:'DM Sans',sans-serif;--font-ui:'Plus Jakarta Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--text);font-family:var(--font-body);line-height:1.6;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:99;background:rgba(5,13,30,0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;font-family:var(--font-ui)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--cyan));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:14px;color:#fff}
+.nav-logo-text{font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text)}
+.nav-logo-text span{color:var(--cyan)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--cyan)}
+.nav-cta{background:var(--blue2);color:#fff;padding:9px 20px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,0.1);transition:transform 0.2s}
+.nav-cta:hover{background:#2478FF;transform:translateY(-1px)}
+.section-label{display:inline-flex;align-items:center;gap:8px;background:rgba(26,95,232,0.15);border:1px solid rgba(26,95,232,0.35);padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;font-family:var(--font-ui);color:var(--cyan);margin-bottom:24px}
+h1{font-family:var(--font-head);font-size:clamp(30px,4vw,50px);font-weight:800;line-height:1.15;letter-spacing:-1px;margin-bottom:16px}
+h2{font-family:var(--font-head);font-size:clamp(22px,3vw,34px);font-weight:800;line-height:1.15;letter-spacing:-0.5px;margin-bottom:14px}
+section{padding:80px 5% 60px}
+.alt{background:var(--navy2)}
+.sec-inner{max-width:1240px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+@media(max-width:900px){.nav-links{display:none}.grid-2{grid-template-columns:1fr}}
+.btn-primary{background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;padding:13px 28px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;font-family:var(--font-ui)}
+.btn-outline{background:transparent;color:var(--text);padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:500;font-size:14px;border:1px solid var(--border2);display:inline-flex;align-items:center;gap:8px;font-family:var(--font-ui)}
+pre{margin:0;font-size:11px;color:var(--text2);line-height:1.7;font-family:monospace;overflow-x:auto;white-space:pre-wrap}
+</style>
+</head>
+<body>
+
+
+<div style="padding:130px 5% 60px;position:relative;overflow:hidden">
+  <div style="position:absolute;top:-200px;right:-100px;width:700px;height:700px;background:radial-gradient(circle,rgba(26,95,232,0.08) 0%,transparent 70%);pointer-events:none"></div>
+  <div style="max-width:1240px;margin:0 auto;text-align:center;position:relative;z-index:1">
+    <div class="section-label">Tích hợp & API</div>
+    <h1>API-first. Tích hợp trong 2–4 tuần.</h1>
+    <p style="font-size:16px;color:var(--text2);line-height:1.75;max-width:600px;margin:0 auto 40px">AI BaoTech được thiết kế để tích hợp với hệ thống hiện có — không yêu cầu thay thế core system. REST API, Webhook, Kafka và native adapters cho các platform phổ biến.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+       <a class="btn-primary" href="#api-reference">API Reference →</a>
+       <a class="btn-outline" href="lien-he.html">Tư vấn tích hợp</a>
+    </div>
+  </div>
+</div>
+
+<section style="padding:0 5% 60px">
+  <div class="sec-inner">
+    <div style="text-align:center;margin-bottom:40px">
+      <h2>Phương thức tích hợp</h2>
+    </div>
+    <div class="grid-2">
+      <!-- Method 1 -->
+      <div class="card">
+        <div style="padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px">
+          <div style="width:36px;height:36px;border-radius:8px;background:rgba(26,95,232,0.2);display:flex;align-items:center;justify-content:center;font-size:18px">🔌</div>
+          <div>
+            <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text)">REST API</div>
+            <p style="font-size:12px;color:var(--text2);margin-top:2px">API chuẩn RESTful với JSON response. Hỗ trợ OAuth 2.0 và API Key authentication. Đầy đủ tài liệu OpenAPI 3.0.</p>
+          </div>
+        </div>
+        <div style="padding:16px 20px;background:var(--navy3)">
+          <pre><code>POST /api/v2/claims/score
+Authorization: Bearer {token}
+
+{
+  "claim_id": "CLM-2024-001",
+  "policy_id": "POL-123456",
+  "claim_type": "motor_accident",
+  "amount": 45000000
+}</code></pre>
+        </div>
+      </div>
+      <!-- Method 2 -->
+      <div class="card">
+        <div style="padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px">
+          <div style="width:36px;height:36px;border-radius:8px;background:rgba(0,196,232,0.2);display:flex;align-items:center;justify-content:center;font-size:18px">🔗</div>
+          <div>
+            <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text)">Webhook Events</div>
+            <p style="font-size:12px;color:var(--text2);margin-top:2px">Nhận events real-time khi có quyết định AI, cảnh báo fraud, hoặc thay đổi trạng thái claim. Retry tự động với exponential backoff.</p>
+          </div>
+        </div>
+        <div style="padding:16px 20px;background:var(--navy3)">
+          <pre><code>// Webhook payload example
+{
+  "event": "fraud.alert.created",
+  "timestamp": "2024-03-15T10:30:00Z",
+  "data": {
+    "claim_id": "CLM-2024-001",
+    "fraud_score": 0.94,
+    "severity": "high",
+    "reasons": ["duplicate_garage", "short_policy_duration"]
+  }
+}</code></pre>
+        </div>
+      </div>
+      <!-- Method 3 -->
+      <div class="card">
+        <div style="padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px">
+          <div style="width:36px;height:36px;border-radius:8px;background:rgba(0,214,143,0.2);display:flex;align-items:center;justify-content:center;font-size:18px">📦</div>
+          <div>
+            <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text)">SDK & Libraries</div>
+            <p style="font-size:12px;color:var(--text2);margin-top:2px">Native SDKs cho Python, JavaScript/TypeScript, Java và .NET. Tích hợp trong &lt;1 giờ với code snippets được test sẵn.</p>
+          </div>
+        </div>
+        <div style="padding:16px 20px;background:var(--navy3)">
+          <pre><code>// JavaScript SDK example
+import { BaoTechClient } from '@aibaotech/sdk'
+
+const client = new BaoTechClient({ apiKey: process.env.BAOTECH_KEY })
+
+const result = await client.underwriting.evaluate({
+  policyId: 'POL-123456',
+  applicant: { age: 35, occupation: 'engineer' }
+})</code></pre>
+        </div>
+      </div>
+      <!-- Method 4 -->
+      <div class="card">
+        <div style="padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px">
+          <div style="width:36px;height:36px;border-radius:8px;background:rgba(245,166,35,0.2);display:flex;align-items:center;justify-content:center;font-size:18px">🔄</div>
+          <div>
+            <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text)">Event Stream (Kafka)</div>
+            <p style="font-size:12px;color:var(--text2);margin-top:2px">Kết nối trực tiếp vào Kafka topic cho throughput cao. Phù hợp cho tích hợp real-time với core system xử lý hàng nghìn events/giây.</p>
+          </div>
+        </div>
+        <div style="padding:16px 20px;background:var(--navy3)">
+          <pre><code># Kafka consumer config
+bootstrap.servers=kafka.aibaotech.vn:9093
+security.protocol=SSL
+ssl.cafile=ca-cert.pem
+group.id=insurer-group-prod
+topic=baotech.decisions.v2</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="api-reference" class="alt" style="padding:60px 5%">
+  <div class="sec-inner">
+    <div style="text-align:center;margin-bottom:36px">
+      <h2>API Reference — Các endpoint chính</h2>
+      <p style="font-size:14px;color:var(--text2);max-width:500px;margin:0 auto">Base URL: <code style="background:var(--surface);padding:2px 8px;border-radius:5px;font-size:12px;color:var(--cyan);font-family:monospace">https://api.aibaotech.vn</code></p>
+    </div>
+    
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);flex-wrap:wrap">
+        <span style="background:rgba(26,95,232,0.2);color:#1A5FE8;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;font-family:monospace;flex-shrink:0;min-width:44px;text-align:center">POST</span>
+        <code style="font-size:13px;color:var(--text);font-family:monospace;flex:1;min-width:200px">/api/v2/claims/score</code>
+        <span style="font-size:13px;color:var(--text2);flex:2;min-width:180px">Fraud score cho một claim</span>
+        <span style="font-size:11px;color:var(--green);font-weight:600;flex-shrink:0">&lt;200ms</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);flex-wrap:wrap">
+        <span style="background:rgba(26,95,232,0.2);color:#1A5FE8;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;font-family:monospace;flex-shrink:0;min-width:44px;text-align:center">POST</span>
+        <code style="font-size:13px;color:var(--text);font-family:monospace;flex:1;min-width:200px">/api/v2/pricing/quote</code>
+        <span style="font-size:13px;color:var(--text2);flex:2;min-width:180px">Tính phí bảo hiểm</span>
+        <span style="font-size:11px;color:var(--green);font-weight:600;flex-shrink:0">&lt;500ms</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);flex-wrap:wrap">
+        <span style="background:rgba(26,95,232,0.2);color:#1A5FE8;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;font-family:monospace;flex-shrink:0;min-width:44px;text-align:center">POST</span>
+        <code style="font-size:13px;color:var(--text);font-family:monospace;flex:1;min-width:200px">/api/v2/underwriting/evaluate</code>
+        <span style="font-size:13px;color:var(--text2);flex:2;min-width:180px">Thẩm định hồ sơ</span>
+        <span style="font-size:11px;color:var(--green);font-weight:600;flex-shrink:0">&lt;2s</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);flex-wrap:wrap">
+        <span style="background:rgba(0,214,143,0.2);color:#00D68F;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;font-family:monospace;flex-shrink:0;min-width:44px;text-align:center">GET</span>
+        <code style="font-size:13px;color:var(--text);font-family:monospace;flex:1;min-width:200px">/api/v2/decisions/{id}</code>
+        <span style="font-size:13px;color:var(--text2);flex:2;min-width:180px">Chi tiết quyết định + XAI</span>
+        <span style="font-size:11px;color:var(--green);font-weight:600;flex-shrink:0">&lt;100ms</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);flex-wrap:wrap">
+        <span style="background:rgba(26,95,232,0.2);color:#1A5FE8;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;font-family:monospace;flex-shrink:0;min-width:44px;text-align:center">POST</span>
+        <code style="font-size:13px;color:var(--text);font-family:monospace;flex:1;min-width:200px">/api/v2/policies/ingest</code>
+        <span style="font-size:13px;color:var(--text2);flex:2;min-width:180px">Nhập dữ liệu đơn bảo hiểm</span>
+        <span style="font-size:11px;color:var(--green);font-weight:600;flex-shrink:0">&lt;300ms</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);flex-wrap:wrap">
+        <span style="background:rgba(0,214,143,0.2);color:#00D68F;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;font-family:monospace;flex-shrink:0;min-width:44px;text-align:center">GET</span>
+        <code style="font-size:13px;color:var(--text);font-family:monospace;flex:1;min-width:200px">/api/v2/agents/health</code>
+        <span style="font-size:13px;color:var(--text2);flex:2;min-width:180px">Trạng thái 6 AI Agents</span>
+        <span style="font-size:11px;color:var(--green);font-weight:600;flex-shrink:0">&lt;50ms</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);flex-wrap:wrap">
+        <span style="background:rgba(26,95,232,0.2);color:#1A5FE8;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;font-family:monospace;flex-shrink:0;min-width:44px;text-align:center">POST</span>
+        <code style="font-size:13px;color:var(--text);font-family:monospace;flex:1;min-width:200px">/api/v2/reports/generate</code>
+        <span style="font-size:13px;color:var(--text2);flex:2;min-width:180px">Tạo báo cáo on-demand</span>
+        <span style="font-size:11px;color:var(--green);font-weight:600;flex-shrink:0">&lt;10s</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:14px 20px;flex-wrap:wrap">
+        <span style="background:rgba(0,214,143,0.2);color:#00D68F;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;font-family:monospace;flex-shrink:0;min-width:44px;text-align:center">GET</span>
+        <code style="font-size:13px;color:var(--text);font-family:monospace;flex:1;min-width:200px">/api/v2/audit/logs</code>
+        <span style="font-size:13px;color:var(--text2);flex:2;min-width:180px">Query audit trail</span>
+        <span style="font-size:11px;color:var(--green);font-weight:600;flex-shrink:0">&lt;300ms</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:60px 5%">
+  <div class="sec-inner">
+    <div style="text-align:center;margin-bottom:40px">
+      <h2>Tích hợp sẵn với 20+ hệ thống</h2>
+      <p style="font-size:14px;color:var(--text2);max-width:500px;margin:0 auto">Native adapters và REST connectors cho các nền tảng phổ biến trong ngành bảo hiểm Việt Nam.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:24px">
+      
+      <div>
+        <div style="font-size:12px;font-weight:700;color:#1A5FE8;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:12px">Core Insurance Systems</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:7px;background:rgba(26,95,232,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:10px;color:#1A5FE8;flex-shrink:0">FPT</div>
+            <div><div style="font-size:13px;font-weight:600;color:var(--text)">FPT Insurance Core</div><div style="font-size:10px;color:#00D68F;font-weight:600">Native adapter</div></div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:7px;background:rgba(26,95,232,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:10px;color:#1A5FE8;flex-shrink:0">CMC</div>
+            <div><div style="font-size:13px;font-weight:600;color:var(--text)">CMC InsurTech</div><div style="font-size:10px;color:#00D68F;font-weight:600">Native adapter</div></div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:7px;background:rgba(26,95,232,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:10px;color:#1A5FE8;flex-shrink:0">EX</div>
+            <div><div style="font-size:13px;font-weight:600;color:var(--text)">Exact Insurance</div><div style="font-size:10px;color:#00C4E8;font-weight:600">REST API</div></div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:7px;background:rgba(26,95,232,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:10px;color:#1A5FE8;flex-shrink:0">MJ</div>
+            <div><div style="font-size:13px;font-weight:600;color:var(--text)">Majesco</div><div style="font-size:10px;color:#00C4E8;font-weight:600">REST API</div></div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:7px;background:rgba(26,95,232,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:10px;color:#1A5FE8;flex-shrink:0">DC</div>
+            <div><div style="font-size:13px;font-weight:600;color:var(--text)">Duck Creek</div><div style="font-size:10px;color:#00C4E8;font-weight:600">REST API</div></div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:7px;background:rgba(26,95,232,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:10px;color:#1A5FE8;flex-shrink:0">GW</div>
+            <div><div style="font-size:13px;font-weight:600;color:var(--text)">Guidewire</div><div style="font-size:10px;color:#F5A623;font-weight:600">Roadmap Q3</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:12px;font-weight:700;color:#00D68F;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:12px">Data & Analytics</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:7px;background:rgba(0,214,143,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:10px;color:#00D68F;flex-shrink:0">SN</div>
+            <div><div style="font-size:13px;font-weight:600;color:var(--text)">Snowflake</div><div style="font-size:10px;color:#00D68F;font-weight:600">Native</div></div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:7px;background:rgba(0,214,143,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:10px;color:#00D68F;flex-shrink:0">DB</div>
+            <div><div style="font-size:13px;font-weight:600;color:var(--text)">Databricks</div><div style="font-size:10px;color:#00D68F;font-weight:600">Native</div></div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:7px;background:rgba(0,214,143,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:10px;color:#00D68F;flex-shrink:0">PBI</div>
+            <div><div style="font-size:13px;font-weight:600;color:var(--text)">Power BI</div><div style="font-size:10px;color:#00D68F;font-weight:600">Native</div></div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:7px;background:rgba(0,214,143,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:10px;color:#00D68F;flex-shrink:0">TAB</div>
+            <div><div style="font-size:13px;font-weight:600;color:var(--text)">Tableau</div><div style="font-size:10px;color:#00C4E8;font-weight:600">REST API</div></div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:7px;background:rgba(0,214,143,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:10px;color:#00D68F;flex-shrink:0">AS</div>
+            <div><div style="font-size:13px;font-weight:600;color:var(--text)">Apache Superset</div><div style="font-size:10px;color:#00C4E8;font-weight:600">REST API</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:12px;font-weight:700;color:#F5A623;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:12px">Payment & Finance</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:7px;background:rgba(245,166,35,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:10px;color:#F5A623;flex-shrink:0">VP</div>
+            <div><div style="font-size:13px;font-weight:600;color:var(--text)">VNPay</div><div style="font-size:10px;color:#00D68F;font-weight:600">Native</div></div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:7px;background:rgba(245,166,35,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:10px;color:#F5A623;flex-shrink:0">MM</div>
+            <div><div style="font-size:13px;font-weight:600;color:var(--text)">MoMo</div><div style="font-size:10px;color:#00D68F;font-weight:600">Native</div></div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:7px;background:rgba(245,166,35,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:10px;color:#F5A623;flex-shrink:0">NP</div>
+            <div><div style="font-size:13px;font-weight:600;color:var(--text)">Napas</div><div style="font-size:10px;color:#00D68F;font-weight:600">Native</div></div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:7px;background:rgba(245,166,35,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:10px;color:#F5A623;flex-shrink:0">V/M</div>
+            <div><div style="font-size:13px;font-weight:600;color:var(--text)">Visa / MC</div><div style="font-size:10px;color:#00C4E8;font-weight:600">Via gateway</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:12px;font-weight:700;color:#A78BFA;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:12px">CRM & Communication</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:7px;background:rgba(167,139,250,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:10px;color:#A78BFA;flex-shrink:0">SF</div>
+            <div><div style="font-size:13px;font-weight:600;color:var(--text)">Salesforce</div><div style="font-size:10px;color:#00C4E8;font-weight:600">REST API</div></div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:7px;background:rgba(167,139,250,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:10px;color:#A78BFA;flex-shrink:0">HS</div>
+            <div><div style="font-size:13px;font-weight:600;color:var(--text)">HubSpot</div><div style="font-size:10px;color:#00C4E8;font-weight:600">REST API</div></div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:7px;background:rgba(167,139,250,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:10px;color:#A78BFA;flex-shrink:0">MSA</div>
+            <div><div style="font-size:13px;font-weight:600;color:var(--text)">MISA CRM</div><div style="font-size:10px;color:#00D68F;font-weight:600">Native</div></div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:7px;background:rgba(167,139,250,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:10px;color:#A78BFA;flex-shrink:0">ZL</div>
+            <div><div style="font-size:13px;font-weight:600;color:var(--text)">Zalo OA</div><div style="font-size:10px;color:#00D68F;font-weight:600">Native</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="alt" style="padding:60px 5%">
+  <div style="max-width:900px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:40px">
+      <h2>Bắt đầu tích hợp</h2>
+    </div>
+    <div class="grid-4">
+       <div class="card" style="padding:20px 18px">
+         <div style="font-family:var(--font-head);font-weight:800;font-size:28px;color:var(--border2);margin-bottom:10px">01</div>
+         <div style="font-family:var(--font-head);font-weight:700;font-size:13px;color:var(--text);margin-bottom:6px">Liên hệ & thông tin</div>
+         <p style="font-size:12px;color:var(--text3);line-height:1.65">Nhận API credentials và sandbox environment trong 24h</p>
+       </div>
+       <div class="card" style="padding:20px 18px">
+         <div style="font-family:var(--font-head);font-weight:800;font-size:28px;color:var(--border2);margin-bottom:10px">02</div>
+         <div style="font-family:var(--font-head);font-weight:700;font-size:13px;color:var(--text);margin-bottom:6px">Sandbox testing</div>
+         <p style="font-size:12px;color:var(--text3);line-height:1.65">Test tích hợp với dữ liệu mẫu, không ảnh hưởng production</p>
+       </div>
+       <div class="card" style="padding:20px 18px">
+         <div style="font-family:var(--font-head);font-weight:800;font-size:28px;color:var(--border2);margin-bottom:10px">03</div>
+         <div style="font-family:var(--font-head);font-weight:700;font-size:13px;color:var(--text);margin-bottom:6px">POC 30 ngày</div>
+         <p style="font-size:12px;color:var(--text3);line-height:1.65">Chạy thử với dữ liệu thực trong môi trường production</p>
+       </div>
+       <div class="card" style="padding:20px 18px">
+         <div style="font-family:var(--font-head);font-weight:800;font-size:28px;color:var(--border2);margin-bottom:10px">04</div>
+         <div style="font-family:var(--font-head);font-weight:700;font-size:13px;color:var(--text);margin-bottom:6px">Go-live</div>
+         <p style="font-size:12px;color:var(--text3);line-height:1.65">Hỗ trợ kỹ thuật đầy đủ trong giai đoạn chuyển đổi</p>
+       </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:80px 5%;text-align:center">
+  <div style="max-width:520px;margin:0 auto">
+    <h2>Sẵn sàng bắt đầu?</h2>
+    <p style="font-size:15px;color:var(--text2);line-height:1.75;margin-bottom:28px">Nhận API key và sandbox access ngay hôm nay. Đội ngũ kỹ thuật sẽ hỗ trợ bạn trong suốt quá trình tích hợp.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+       <a class="btn-primary" href="lien-he.html">Yêu cầu API Access →</a>
+       <a class="btn-outline" href="ve-chung-toi.html">Xem chính sách bảo mật</a>
+    </div>
+  </div>
+</section>
+</body>
+</html>

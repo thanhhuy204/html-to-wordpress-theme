@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Về chúng tôi – AI BaoTech</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#050D1E;--navy2:#0A1628;--navy3:#0F1F3D;--blue:#1A5FE8;--blue2:#1E6FFF;--cyan:#00C4E8;--surface:#0D1E3C;--border:#1E3460;--border2:#253D6B;--text:#E4ECFF;--text2:#8BA3CC;--text3:#5A7399;--green:#00D68F;--amber:#F5A623;--font-head:'Sora',sans-serif;--font-body:'DM Sans',sans-serif;--font-ui:'Plus Jakarta Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--text);font-family:var(--font-body);line-height:1.6;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:99;background:rgba(5,13,30,0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;font-family:var(--font-ui)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--cyan));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:14px;color:#fff}
+.nav-logo-text{font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text)}
+.nav-logo-text span{color:var(--cyan)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--cyan)}
+.nav-cta{background:var(--blue2);color:#fff;padding:9px 20px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,0.1);transition:transform 0.2s}
+.nav-cta:hover{background:#2478FF;transform:translateY(-1px)}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+.section-label::before{content:'';width:20px;height:2px;background:var(--cyan);border-radius:2px}
+h1{font-family:var(--font-head);font-size:clamp(30px,5vw,50px);font-weight:800;line-height:1.1;letter-spacing:-1px;margin-bottom:16px}
+h1 span,h2 span{background:linear-gradient(90deg,var(--blue2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+h2{font-family:var(--font-head);font-size:clamp(22px,3vw,32px);font-weight:800;line-height:1.15;letter-spacing:-0.5px;margin-bottom:14px}
+h3{font-family:var(--font-head);font-size:17px;font-weight:700;margin-bottom:10px}
+section{padding:70px 5%}
+.alt{background:var(--navy2)}
+.sec-inner{max-width:1240px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;transition:border-color .2s}
+.card:hover{border-color:var(--border2)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.grid-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:16px}
+.btn-primary{background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;padding:12px 26px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:all .2s;border:none;cursor:pointer;font-family:var(--font-ui)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,111,255,.35)}
+.btn-outline{background:transparent;color:var(--text);padding:11px 24px;border-radius:10px;text-decoration:none;font-weight:500;font-size:14px;border:1px solid var(--border2);display:inline-flex;align-items:center;gap:8px;transition:all .2s;font-family:var(--font-ui)}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan)}
+@media(max-width:900px){.nav-links{display:none}.grid-2,.grid-3,.grid-4{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+
+.timeline-line{position:absolute;left:52px;top:0;bottom:0;width:2px;background:var(--border)}
+@media(max-width:768px){.timeline-line{display:none}}
+</style>
+</head>
+<body>
+
+
+<div style="padding:130px 5% 60px;position:relative;overflow:hidden">
+  <div style="position:absolute;top:-100px;left:-50px;width:500px;height:500px;background:radial-gradient(circle,rgba(0,214,143,0.06) 0%,transparent 70%);pointer-events:none"></div>
+  <div class="sec-inner" style="position:relative;z-index:1">
+    <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text3);margin-bottom:20px;font-family:var(--font-ui)"><a href="index.html" style="color:var(--text3);text-decoration:none">Trang chủ</a> › <span style="color:var(--text)">Về chúng tôi</span></div>
+    
+    <div class="grid-2" style="gap:60px;align-items:center">
+      <div>
+        <div class="section-label" style="--cyan:var(--green);color:var(--green)">Về chúng tôi</div>
+        <h1 style="font-size:clamp(30px,4vw,50px)">Chúng tôi tin rằng<br>bảo hiểm có thể <span>tốt hơn</span></h1>
+        <p style="font-size:15px;color:var(--text2);line-height:1.8;margin-bottom:20px">AI BaoTech được thành lập với sứ mệnh đơn giản: giúp các doanh nghiệp bảo hiểm vận hành thông minh hơn, nhanh hơn và chính xác hơn — thông qua công nghệ AI thiết kế riêng cho ngành.</p>
+        <p style="font-size:14px;color:var(--text3);line-height:1.7">Được thành lập năm 2020 tại Hà Nội, chúng tôi kết hợp chuyên môn actuarial sâu với kỹ thuật ML tiên tiến để tạo ra nền tảng Insurance Operating System thế hệ mới.</p>
+      </div>
+      <div class="grid-2" style="gap:16px">
+        <div class="card" style="text-align:center"><div style="font-family:var(--font-head);font-size:32px;font-weight:800;color:var(--blue2);margin-bottom:6px">15+</div><div style="font-size:13px;color:var(--text2)">Enterprise clients</div></div>
+        <div class="card" style="text-align:center"><div style="font-family:var(--font-head);font-size:32px;font-weight:800;color:var(--cyan);margin-bottom:6px">2M+</div><div style="font-size:13px;color:var(--text2)">Claims xử lý/năm</div></div>
+        <div class="card" style="text-align:center"><div style="font-family:var(--font-head);font-size:32px;font-weight:800;color:var(--green);margin-bottom:6px">65+</div><div style="font-size:13px;color:var(--text2)">Nhân sự</div></div>
+        <div class="card" style="text-align:center"><div style="font-family:var(--font-head);font-size:32px;font-weight:800;color:var(--amber);margin-bottom:6px">4</div><div style="font-size:13px;color:var(--text2)">Quốc gia</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<section class="alt">
+  <div class="sec-inner">
+    <div style="text-align:center;margin-bottom:40px">
+      <h2>Giá trị <span>cốt lõi</span></h2>
+    </div>
+    <div class="grid-4">
+      <div class="card">
+        <div style="font-size:28px;margin-bottom:12px">🎯</div>
+        <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);margin-bottom:8px">Precision First</div>
+        <p style="font-size:13px;color:var(--text2);line-height:1.7">Mọi quyết định AI phải chính xác và có thể giải thích. Không black-box trong bảo hiểm.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:28px;margin-bottom:12px">🛡️</div>
+        <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);margin-bottom:8px">Security by Design</div>
+        <p style="font-size:13px;color:var(--text2);line-height:1.7">Bảo mật không phải afterthought — được tích hợp vào kiến trúc từ ngày đầu.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:28px;margin-bottom:12px">🤝</div>
+        <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);margin-bottom:8px">Partnership Mindset</div>
+        <p style="font-size:13px;color:var(--text2);line-height:1.7">Chúng tôi là đối tác chiến lược, không chỉ là vendor. Thành công của khách hàng là thành công của chúng tôi.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:28px;margin-bottom:12px">🌱</div>
+        <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);margin-bottom:8px">Local + Global</div>
+        <p style="font-size:13px;color:var(--text2);line-height:1.7">Hiểu sâu thị trường Việt Nam nhưng xây dựng với tiêu chuẩn toàn cầu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-inner">
+    <div style="text-align:center;margin-bottom:40px">
+      <h2>Hành trình <span>phát triển</span></h2>
+    </div>
+    <div style="position:relative">
+      <div class="timeline-line"></div>
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <!-- 2020 -->
+        <div style="display:flex;gap:24px;align-items:flex-start">
+          <div style="width:80px;height:40px;border-radius:10px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:14px;color:var(--cyan);flex-shrink:0;position:relative;z-index:1">2020</div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 20px;flex:1">
+            <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);margin-bottom:6px">Thành lập</div>
+            <p style="font-size:13px;color:var(--text2);line-height:1.7">BaoTech được thành lập tại Hà Nội bởi nhóm sáng lập gồm các kỹ sư ML và chuyên gia bảo hiểm với 15+ năm kinh nghiệm.</p>
+          </div>
+        </div>
+        <!-- 2021 -->
+        <div style="display:flex;gap:24px;align-items:flex-start">
+          <div style="width:80px;height:40px;border-radius:10px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:14px;color:var(--cyan);flex-shrink:0;position:relative;z-index:1">2021</div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 20px;flex:1">
+            <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);margin-bottom:6px">Fraud Agent v1</div>
+            <p style="font-size:13px;color:var(--text2);line-height:1.7">Ra mắt Fraud Detection Agent đầu tiên — triển khai thử nghiệm tại 2 công ty bảo hiểm phi nhân thọ. Kết quả vượt kỳ vọng 40%.</p>
+          </div>
+        </div>
+        <!-- 2022 -->
+        <div style="display:flex;gap:24px;align-items:flex-start">
+          <div style="width:80px;height:40px;border-radius:10px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:14px;color:var(--cyan);flex-shrink:0;position:relative;z-index:1">2022</div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 20px;flex:1">
+            <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);margin-bottom:6px">Series A</div>
+            <p style="font-size:13px;color:var(--text2);line-height:1.7">Gọi vốn thành công Series A $4M từ các quỹ đầu tư InsurTech khu vực. Mở rộng đội ngũ lên 35 người.</p>
+          </div>
+        </div>
+        <!-- 2023 -->
+        <div style="display:flex;gap:24px;align-items:flex-start">
+          <div style="width:80px;height:40px;border-radius:10px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:14px;color:var(--cyan);flex-shrink:0;position:relative;z-index:1">2023</div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 20px;flex:1">
+            <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);margin-bottom:6px">Full Platform</div>
+            <p style="font-size:13px;color:var(--text2);line-height:1.7">Ra mắt nền tảng AI BaoTech hoàn chỉnh với 6 AI Agents. 8 khách hàng doanh nghiệp đang sử dụng production.</p>
+          </div>
+        </div>
+        <!-- 2024 -->
+        <div style="display:flex;gap:24px;align-items:flex-start">
+          <div style="width:80px;height:40px;border-radius:10px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:14px;color:var(--cyan);flex-shrink:0;position:relative;z-index:1">2024</div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 20px;flex:1">
+            <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);margin-bottom:6px">SEA Expansion</div>
+            <p style="font-size:13px;color:var(--text2);line-height:1.7">Mở rộng sang thị trường Singapore, Thailand và Indonesia. Đạt mốc 15 enterprise clients.</p>
+          </div>
+        </div>
+        <!-- 2025 -->
+        <div style="display:flex;gap:24px;align-items:flex-start">
+          <div style="width:80px;height:40px;border-radius:10px;background:var(--blue2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:14px;color:#fff;flex-shrink:0;position:relative;z-index:1">2025</div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 20px;flex:1">
+            <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);margin-bottom:6px">IFRS 17 Ready</div>
+            <p style="font-size:13px;color:var(--text2);line-height:1.7">Hoàn thiện Actuarial Agent đáp ứng IFRS 17. Được Cục QLBH Việt Nam công nhận là giải pháp tiêu biểu.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="sec-inner">
+     <div style="text-align:center;margin-bottom:40px">
+      <h2>Đội ngũ <span>sáng lập</span></h2>
+      <p style="font-size:14px;color:var(--text2);max-width:500px;margin:0 auto">Kết hợp chuyên môn actuarial, ML engineering và product design để tạo ra sản phẩm thực sự phù hợp với ngành bảo hiểm.</p>
+    </div>
+    <div class="grid-4">
+      <div class="card" style="text-align:center">
+        <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#1A5FE8,#00C4E8);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-family:var(--font-head);font-weight:800;font-size:18px;color:#fff">NT</div>
+        <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);margin-bottom:4px">Nguyễn Minh Trí</div>
+        <div style="font-size:12px;color:var(--cyan);font-weight:600;margin-bottom:12px">CEO & Co-founder</div>
+        <p style="font-size:12px;color:var(--text3);line-height:1.7">15 năm kinh nghiệm trong ngành bảo hiểm. Cựu Giám đốc Kỹ thuật tại Bảo Việt và AIA Vietnam. MBA từ INSEAD.</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#00D68F,#00C4E8);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-family:var(--font-head);font-weight:800;font-size:18px;color:#fff">TL</div>
+        <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);margin-bottom:4px">Trần Phương Linh</div>
+        <div style="font-size:12px;color:var(--cyan);font-weight:600;margin-bottom:12px">CTO & Co-founder</div>
+        <p style="font-size:12px;color:var(--text3);line-height:1.7">PhD Machine Learning tại Đại học NUS Singapore. 10 năm xây dựng ML systems. Ex-Google Brain.</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#A78BFA,#1A5FE8);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-family:var(--font-head);font-weight:800;font-size:18px;color:#fff">LN</div>
+        <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);margin-bottom:4px">Lê Hoàng Nam</div>
+        <div style="font-size:12px;color:var(--cyan);font-weight:600;margin-bottom:12px">Chief Actuary</div>
+        <p style="font-size:12px;color:var(--text3);line-height:1.7">Fellow of the Institute of Actuaries (FIA). 12 năm kinh nghiệm actuarial. IFRS 17 expert.</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#F5A623,#FF4D4D);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-family:var(--font-head);font-weight:800;font-size:18px;color:#fff">VN</div>
+        <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);margin-bottom:4px">Võ Thị Bích Ngọc</div>
+        <div style="font-size:12px;color:var(--cyan);font-weight:600;margin-bottom:12px">Head of Product</div>
+        <p style="font-size:12px;color:var(--text3);line-height:1.7">Cựu PM tại Grab và Tiki. Chuyên gia về Insurance UX/CX. Stanford Design Thinking certified.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-inner" style="text-align:center">
+     <div style="font-size:12px;font-weight:700;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;font-family:var(--font-ui)">Nhà đầu tư tin tưởng</div>
+     <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;font-weight:600;color:var(--text2);font-family:var(--font-ui)">InsurTech Asia Fund</div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;font-weight:600;color:var(--text2);font-family:var(--font-ui)">Vietnam Investments Group</div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;font-weight:600;color:var(--text2);font-family:var(--font-ui)">SEA Tech Ventures</div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;font-weight:600;color:var(--text2);font-family:var(--font-ui)">Dragon Capital</div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;font-weight:600;color:var(--text2);font-family:var(--font-ui)">Mekong Capital</div>
+     </div>
+  </div>
+</section>
+
+<section class="alt" style="text-align:center">
+  <div style="max-width:540px;margin:0 auto">
+    <h2>Cùng xây dựng tương lai bảo hiểm</h2>
+    <p style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:24px">Chúng tôi luôn tìm kiếm đối tác chiến lược, nhà đầu tư và nhân tài muốn tạo ra impact thực sự trong ngành bảo hiểm.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+       <a href="lien-he.html" class="btn-primary">Liên hệ với chúng tôi →</a>
+       <a href="#" class="btn-outline">Tuyển dụng</a>
+    </div>
+  </div>
+</section>
+</body>
+</html>

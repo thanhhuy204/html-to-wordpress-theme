@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Báo giá – AI BaoTech</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#050D1E;--navy2:#0A1628;--navy3:#0F1F3D;--blue:#1A5FE8;--blue2:#1E6FFF;--cyan:#00C4E8;--surface:#0D1E3C;--border:#1E3460;--border2:#253D6B;--text:#E4ECFF;--text2:#8BA3CC;--text3:#5A7399;--green:#00D68F;--amber:#F5A623;--font-head:'Sora',sans-serif;--font-body:'DM Sans',sans-serif;--font-ui:'Plus Jakarta Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--text);font-family:var(--font-body);line-height:1.6;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:99;background:rgba(5,13,30,0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;font-family:var(--font-ui)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--cyan));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:14px;color:#fff}
+.nav-logo-text{font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text)}
+.nav-logo-text span{color:var(--cyan)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--cyan)}
+.nav-cta{background:var(--blue2);color:#fff;padding:9px 20px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,0.1);transition:transform 0.2s}
+.nav-cta:hover{background:#2478FF;transform:translateY(-1px)}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+.section-label::before{content:'';width:20px;height:2px;background:var(--cyan);border-radius:2px}
+h1{font-family:var(--font-head);font-size:clamp(30px,5vw,50px);font-weight:800;line-height:1.1;letter-spacing:-1px;margin-bottom:16px}
+h1 span,h2 span{background:linear-gradient(90deg,var(--blue2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+h2{font-family:var(--font-head);font-size:clamp(22px,3vw,32px);font-weight:800;line-height:1.15;letter-spacing:-0.5px;margin-bottom:14px}
+h3{font-family:var(--font-head);font-size:17px;font-weight:700;margin-bottom:10px}
+section{padding:70px 5%}
+.alt{background:var(--navy2)}
+.sec-inner{max-width:1240px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;transition:border-color .2s}
+.card:hover{border-color:var(--border2)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.grid-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:16px}
+.btn-primary{background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;padding:12px 26px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:all .2s;border:none;cursor:pointer;font-family:var(--font-ui)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,111,255,.35)}
+.btn-outline{background:transparent;color:var(--text);padding:11px 24px;border-radius:10px;text-decoration:none;font-weight:500;font-size:14px;border:1px solid var(--border2);display:inline-flex;align-items:center;gap:8px;transition:all .2s;font-family:var(--font-ui)}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan)}
+.check-list{display:flex;flex-direction:column;gap:7px}
+.check-item{font-size:13px;color:var(--text2);display:flex;align-items:flex-start;gap:8px}
+.check-item::before{content:'✓';color:var(--cyan);font-weight:700;flex-shrink:0}
+@media(max-width:900px){.nav-links{display:none}.grid-2,.grid-3,.grid-4{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+
+.toggle-group{display:inline-flex;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:4px;gap:2px;}
+.toggle-btn{padding:8px 20px;border-radius:9px;border:none;cursor:pointer;font-family:var(--font-ui);font-weight:600;font-size:13px;background:transparent;color:var(--text2);transition:all .2s;display:flex;align-items:center;gap:6px;}
+.toggle-btn.active{background:var(--blue2);color:#fff;}
+</style>
+</head>
+<body>
+
+<div style="padding:130px 5% 60px;position:relative;overflow:hidden;text-align:center">
+  <div style="position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(26,95,232,0.1) 0%,transparent 70%);pointer-events:none"></div>
+  <div class="sec-inner" style="position:relative;z-index:1;max-width:800px">
+    <div style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text3);margin-bottom:20px;font-family:var(--font-ui)"><a href="index.html" style="color:var(--text3);text-decoration:none">Trang chủ</a> › <span style="color:var(--text)">Bảng giá</span></div>
+    <br>
+    <div class="section-label">Bảng giá</div>
+    <h1>Giá minh bạch,<br><span>không ẩn phí</span></h1>
+    <p style="font-size:16px;color:var(--text2);line-height:1.7;margin-bottom:32px">Chọn gói phù hợp với quy mô doanh nghiệp. Tất cả gói đều bao gồm POC 30 ngày miễn phí.</p>
+    
+    <div class="toggle-group">
+      <button class="toggle-btn" id="btn-monthly">Theo tháng</button>
+      <button class="toggle-btn active" id="btn-yearly">Theo năm <span style="background:rgba(0,214,143,.2);color:var(--green);padding:1px 7px;border-radius:5px;font-size:10px;font-weight:700">-20%</span></button>
+    </div>
+  </div>
+</div>
+
+<section style="padding-top:20px">
+  <div class="sec-inner">
+    <div class="grid-3">
+      <!-- Starter -->
+      <div class="card" style="display:flex;flex-direction:column">
+        <h3 style="font-size:20px;margin-bottom:6px">Starter</h3>
+        <div style="font-size:12px;color:#8BA3CC;font-weight:600;margin-bottom:14px;font-family:var(--font-ui)">Bắt đầu với AI bảo hiểm</div>
+        <p style="font-size:13px;color:var(--text2);margin-bottom:24px">Phù hợp cho công ty bảo hiểm vừa và nhỏ muốn bắt đầu với 1–2 AI Agent.</p>
+        <div style="margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid var(--border)">
+          <div style="display:flex;align-items:baseline;gap:4px">
+            <span style="font-family:var(--font-head);font-weight:800;font-size:40px;color:var(--text)" class="price-val" data-monthly="15" data-yearly="12">$12M</span>
+            <span style="font-size:13px;color:var(--text3)">/tháng</span>
+          </div>
+          <div style="font-size:12px;color:var(--green);margin-top:4px" class="price-save" data-save="Tiết kiệm $36M VND/năm">Tiết kiệm $36M VND/năm</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:4px;font-family:var(--font-ui)">Đơn vị: triệu VND · Chưa bao gồm VAT</div>
+        </div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;flex:1;margin-bottom:28px">
+          <li style="display:flex;gap:8px;font-size:13px;color:var(--text2)"><span style="color:var(--green);font-weight:700">✓</span> 2 AI Agents (Fraud + Pricing)</li>
+          <li style="display:flex;gap:8px;font-size:13px;color:var(--text2)"><span style="color:var(--green);font-weight:700">✓</span> Đến 50.000 claims/tháng</li>
+          <li style="display:flex;gap:8px;font-size:13px;color:var(--text2)"><span style="color:var(--green);font-weight:700">✓</span> Dashboard cơ bản</li>
+          <li style="display:flex;gap:8px;font-size:13px;color:var(--text2)"><span style="color:var(--green);font-weight:700">✓</span> API access (REST)</li>
+          <li style="display:flex;gap:8px;font-size:13px;color:var(--text2)"><span style="color:var(--green);font-weight:700">✓</span> Email support</li>
+          <li style="display:flex;gap:8px;font-size:13px;color:var(--text2)"><span style="color:var(--green);font-weight:700">✓</span> Audit log 90 ngày</li>
+        </ul>
+        <a href="lien-he.html" class="btn-outline" style="justify-content:center;border-color:#8BA3CC">Bắt đầu dùng thử →</a>
+      </div>
+
+      <!-- Professional -->
+      <div class="card" style="border:2px solid #1E6FFF;background:#0F1F3D;position:relative;display:flex;flex-direction:column">
+        <div style="position:absolute;top:0;left:0;right:0;height:4px;background:#1E6FFF"></div>
+        <div style="position:absolute;top:16px;right:16px;background:rgba(30,111,255,0.15);color:#1E6FFF;padding:4px 12px;border-radius:8px;font-size:11px;font-weight:700;font-family:var(--font-ui)">Phổ biến nhất</div>
+        <h3 style="font-size:20px;margin-bottom:6px">Professional</h3>
+        <div style="font-size:12px;color:#1E6FFF;font-weight:600;margin-bottom:14px;font-family:var(--font-ui)">Nền tảng đầy đủ cho doanh nghiệp lớn</div>
+        <p style="font-size:13px;color:var(--text2);margin-bottom:24px">Đầy đủ 6 AI Agents, phù hợp cho các công ty bảo hiểm.</p>
+        <div style="margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid var(--border)">
+          <div style="display:flex;align-items:baseline;gap:4px">
+            <span style="font-family:var(--font-head);font-weight:800;font-size:40px;color:#1E6FFF" class="price-val" data-monthly="45" data-yearly="36">$36M</span>
+            <span style="font-size:13px;color:var(--text3)">/tháng</span>
+          </div>
+          <div style="font-size:12px;color:var(--green);margin-top:4px" class="price-save" data-save="Tiết kiệm $108M VND/năm">Tiết kiệm $108M VND/năm</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:4px;font-family:var(--font-ui)">Đơn vị: triệu VND · Chưa bao gồm VAT</div>
+        </div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;flex:1;margin-bottom:28px">
+          <li style="display:flex;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#1E6FFF;font-weight:700">✓</span> Tất cả 6 AI Agents</li>
+          <li style="display:flex;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#1E6FFF;font-weight:700">✓</span> Đến 500.000 claims/tháng</li>
+          <li style="display:flex;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#1E6FFF;font-weight:700">✓</span> Full Control Panel + Decision Explorer</li>
+          <li style="display:flex;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#1E6FFF;font-weight:700">✓</span> API + Webhook + SDK</li>
+          <li style="display:flex;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#1E6FFF;font-weight:700">✓</span> Priority support 24/7</li>
+          <li style="display:flex;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#1E6FFF;font-weight:700">✓</span> Audit log 2 năm</li>
+          <li style="display:flex;gap:8px;font-size:13px;color:var(--text2)"><span style="color:#1E6FFF;font-weight:700">✓</span> IFRS 17 Reporting</li>
+        </ul>
+        <a href="lien-he.html" class="btn-primary" style="justify-content:center">Dùng thử 30 ngày miễn phí →</a>
+      </div>
+
+       <!-- Enterprise -->
+      <div class="card" style="display:flex;flex-direction:column">
+        <h3 style="font-size:20px;margin-bottom:6px">Enterprise</h3>
+        <div style="font-size:12px;color:#A78BFA;font-weight:600;margin-bottom:14px;font-family:var(--font-ui)">Giải pháp tùy chỉnh</div>
+        <p style="font-size:13px;color:var(--text2);margin-bottom:24px">On-premise hoặc private cloud. Tùy chỉnh hoàn toàn theo yêu cầu vận hành.</p>
+        <div style="margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid var(--border)">
+          <div style="font-family:var(--font-head);font-weight:800;font-size:28px;color:#A78BFA;margin-top:10px">
+            Liên hệ báo giá
+          </div>
+          <div style="font-size:12px;color:transparent;margin-top:4px" class="price-save">-</div>
+          <div style="font-size:11px;color:transparent;margin-top:4px;font-family:var(--font-ui)">-</div>
+        </div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;flex:1;margin-bottom:28px">
+          <li style="display:flex;gap:8px;font-size:13px;color:var(--text2)"><span style="color:var(--green);font-weight:700">✓</span> Unlimited claims volume</li>
+          <li style="display:flex;gap:8px;font-size:13px;color:var(--text2)"><span style="color:var(--green);font-weight:700">✓</span> On-premise deployment</li>
+          <li style="display:flex;gap:8px;font-size:13px;color:var(--text2)"><span style="color:var(--green);font-weight:700">✓</span> Custom AI model per line</li>
+          <li style="display:flex;gap:8px;font-size:13px;color:var(--text2)"><span style="color:var(--green);font-weight:700">✓</span> White-label Control Panel</li>
+          <li style="display:flex;gap:8px;font-size:13px;color:var(--text2)"><span style="color:var(--green);font-weight:700">✓</span> Dedicated support team</li>
+          <li style="display:flex;gap:8px;font-size:13px;color:var(--text2)"><span style="color:var(--green);font-weight:700">✓</span> Audit log không giới hạn</li>
+        </ul>
+        <a href="lien-he.html" class="btn-outline" style="justify-content:center;border-color:#A78BFA">Liên hệ báo giá →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="sec-inner">
+    <div style="text-align:center;margin-bottom:40px">
+      <h2>Modules <span>bổ sung</span></h2>
+    </div>
+    <div class="grid-3">
+       <div class="card">
+         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+            <div>
+              <div style="font-family:var(--font-head);font-weight:700;font-size:14px;margin-bottom:6px">Actuarial Reserving</div>
+              <div style="font-size:12px;color:var(--text3)">IBNR, Chain-Ladder, IFRS 17 reserves</div>
+            </div>
+            <div style="font-size:12px;color:var(--cyan);font-weight:700;white-space:nowrap;font-family:var(--font-ui)">+5M VNĐ/tháng</div>
+         </div>
+       </div>
+       <div class="card">
+         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+            <div>
+              <div style="font-family:var(--font-head);font-weight:700;font-size:14px;margin-bottom:6px">Telematics Integration</div>
+              <div style="font-size:12px;color:var(--text3)">Tích hợp IoT/OBD cho motor</div>
+            </div>
+            <div style="font-size:12px;color:var(--cyan);font-weight:700;white-space:nowrap;font-family:var(--font-ui)">+8M VNĐ/tháng</div>
+         </div>
+       </div>
+       <div class="card">
+         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+            <div>
+              <div style="font-family:var(--font-head);font-weight:700;font-size:14px;margin-bottom:6px">Document AI OCR</div>
+              <div style="font-size:12px;color:var(--text3)">Xử lý tài liệu hồ sơ, invoice</div>
+            </div>
+            <div style="font-size:12px;color:var(--cyan);font-weight:700;white-space:nowrap;font-family:var(--font-ui)">+3M VNĐ/tháng</div>
+         </div>
+       </div>
+       <div class="card">
+         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+            <div>
+              <div style="font-family:var(--font-head);font-weight:700;font-size:14px;margin-bottom:6px">Satellite Crop Module</div>
+              <div style="font-size:12px;color:var(--text3)">Giám sát nông nghiệp qua vệ tinh</div>
+            </div>
+            <div style="font-size:12px;color:var(--cyan);font-weight:700;white-space:nowrap;font-family:var(--font-ui)">+6M VNĐ/tháng</div>
+         </div>
+       </div>
+       <div class="card">
+         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+            <div>
+              <div style="font-family:var(--font-head);font-weight:700;font-size:14px;margin-bottom:6px">Regulatory Reporting</div>
+              <div style="font-size:12px;color:var(--text3)">15+ báo cáo Cục QLBH tự động</div>
+            </div>
+            <div style="font-size:12px;color:var(--cyan);font-weight:700;white-space:nowrap;font-family:var(--font-ui)">+4M VNĐ/tháng</div>
+         </div>
+       </div>
+       <div class="card">
+         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+            <div>
+              <div style="font-family:var(--font-head);font-weight:700;font-size:14px;margin-bottom:6px">Advanced Analytics</div>
+              <div style="font-size:12px;color:var(--text3)">Portfolio analytics & predictive</div>
+            </div>
+            <div style="font-size:12px;color:var(--cyan);font-weight:700;white-space:nowrap;font-family:var(--font-ui)">+7M VNĐ/tháng</div>
+         </div>
+       </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-inner" style="max-width:800px">
+    <div style="text-align:center;margin-bottom:40px">
+      <h2>Câu hỏi <span>thường gặp</span></h2>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+       <div class="card">
+         <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);margin-bottom:8px">Tôi có thể dùng thử trước khi ký hợp đồng không?</div>
+         <p style="font-size:13px;color:var(--text2);line-height:1.7">Có. Tất cả các gói đều có POC 30 ngày miễn phí với dữ liệu thực của doanh nghiệp bạn, không yêu cầu cam kết.</p>
+       </div>
+       <div class="card">
+         <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);margin-bottom:8px">Giá có bao gồm chi phí triển khai không?</div>
+         <p style="font-size:13px;color:var(--text2);line-height:1.7">Gói Professional trở lên bao gồm onboarding và hỗ trợ triển khai cơ bản. Với cấu hình phức tạp hoặc tích hợp đặc biệt, chúng tôi sẽ báo giá riêng.</p>
+       </div>
+       <div class="card">
+         <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);margin-bottom:8px">Tôi có thể nâng cấp gói theo tháng không?</div>
+         <p style="font-size:13px;color:var(--text2);line-height:1.7">Có. Bạn có thể nâng cấp bất kỳ lúc nào. Khoản tiền dư sẽ được cộng vào kỳ tiếp theo. Downgrade áp dụng từ kỳ tháng kế tiếp.</p>
+       </div>
+       <div class="card">
+         <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);margin-bottom:8px">Dữ liệu của tôi được lưu trữ ở đâu?</div>
+         <p style="font-size:13px;color:var(--text2);line-height:1.7">Mặc định trên cloud tại Việt Nam (Viettel IDC). Gói Enterprise hỗ trợ on-premise hoặc private cloud hoàn toàn trong hạ tầng của doanh nghiệp.</p>
+       </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Simple pricing toggle
+  const btnMonthly = document.getElementById('btn-monthly');
+  const btnYearly = document.getElementById('btn-yearly');
+  const priceVals = document.querySelectorAll('.price-val');
+  const priceSaves = document.querySelectorAll('.price-save');
+
+  function updatePricing(isYearly) {
+    if (isYearly) {
+      btnYearly.classList.add('active');
+      btnMonthly.classList.remove('active');
+      priceVals.forEach(el => el.textContent = '$' + el.getAttribute('data-yearly') + 'M');
+      priceSaves.forEach(el => { el.style.visibility = 'visible'; el.textContent = el.getAttribute('data-save'); });
+    } else {
+      btnMonthly.classList.add('active');
+      btnYearly.classList.remove('active');
+      priceVals.forEach(el => el.textContent = '$' + el.getAttribute('data-monthly') + 'M');
+      priceSaves.forEach(el => el.style.visibility = 'hidden');
+    }
+  }
+
+  if(btnMonthly && btnYearly) {
+    btnMonthly.addEventListener('click', () => updatePricing(false));
+    btnYearly.addEventListener('click', () => updatePricing(true));
+  }
+</script>
+</body>
+</html>

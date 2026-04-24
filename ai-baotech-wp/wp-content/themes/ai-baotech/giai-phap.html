@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Giải pháp – AI BaoTech</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#050D1E;--navy2:#0A1628;--navy3:#0F1F3D;--blue:#1A5FE8;--blue2:#1E6FFF;--cyan:#00C4E8;--surface:#0D1E3C;--border:#1E3460;--border2:#253D6B;--text:#E4ECFF;--text2:#8BA3CC;--text3:#5A7399;--green:#00D68F;--amber:#F5A623;--font-head:'Sora',sans-serif;--font-body:'DM Sans',sans-serif;--font-ui:'Plus Jakarta Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--text);font-family:var(--font-body);line-height:1.6;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:99;background:rgba(5,13,30,0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;font-family:var(--font-ui)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--cyan));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:14px;color:#fff}
+.nav-logo-text{font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text)}
+.nav-logo-text span{color:var(--cyan)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--cyan)}
+.nav-cta{background:var(--blue2);color:#fff;padding:9px 20px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,0.1);transition:transform 0.2s}
+.nav-cta:hover{background:#2478FF;transform:translateY(-1px)}
+.section-label{display:inline-flex;align-items:center;gap:8px;background:rgba(26,95,232,0.15);border:1px solid rgba(26,95,232,0.35);padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;font-family:var(--font-ui);color:var(--cyan);margin-bottom:24px}
+h1{font-family:var(--font-head);font-size:clamp(30px,4vw,50px);font-weight:800;line-height:1.15;letter-spacing:-1px;margin-bottom:16px}
+h2{font-family:var(--font-head);font-size:clamp(22px,3vw,34px);font-weight:800;line-height:1.15;letter-spacing:-0.5px;margin-bottom:14px}
+section{padding:80px 5% 60px}
+.alt{background:var(--navy2)}
+.sec-inner{max-width:1240px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.btn-primary{background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;padding:14px 36px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px;font-family:var(--font-ui)}
+@media(max-width:900px){.nav-links{display:none}.grid-2,.grid-3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+
+<div style="padding:130px 5% 60px;position:relative;overflow:hidden">
+  <div style="position:absolute;top:-200px;right:-100px;width:700px;height:700px;background:radial-gradient(circle,rgba(26,95,232,0.08) 0%,transparent 70%);pointer-events:none"></div>
+  <div style="max-width:1240px;margin:0 auto;text-align:center;position:relative;z-index:1">
+    <div class="section-label">Giải pháp theo ngành</div>
+    <h1>Phù hợp với mọi dòng sản phẩm bảo hiểm</h1>
+    <p style="font-size:16px;color:var(--text2);line-height:1.75;max-width:620px;margin:0 auto 40px">Từ motor đến life, từ property đến agriculture — AI BaoTech được cấu hình chuyên biệt cho từng phân khúc với use cases cụ thể và KPI đã được kiểm chứng.</p>
+  </div>
+</div>
+
+<section style="padding:0 5% 60px">
+  <div class="sec-inner">
+    <div style="display:flex;flex-direction:column;gap:32px">
+      <!-- Motor -->
+      <div class="card">
+        <div style="padding:28px 28px 0;border-bottom:1px solid var(--border);padding-bottom:24px">
+           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap">
+             <div style="display:flex;align-items:center;gap:14px">
+               <div style="width:52px;height:52px;background:rgba(26,95,232,0.2);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">🚗</div>
+               <div>
+                 <div style="font-family:var(--font-head);font-weight:700;font-size:18px;color:var(--text);margin-bottom:4px">Bảo hiểm xe cơ giới</div>
+                 <p style="font-size:13px;color:var(--text2);line-height:1.6;max-width:500px">Giải pháp toàn diện cho bảo hiểm ô tô và xe máy — từ định phí theo telematics đến phát hiện gian lận tai nạn và xử lý claim tự động.</p>
+               </div>
+             </div>
+             <div style="display:flex;gap:20px;flex-shrink:0">
+               <div style="text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:20px;color:#1A5FE8">-45%</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Loss Ratio</div></div>
+               <div style="text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:20px;color:#1A5FE8">24h</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Claim cycle</div></div>
+               <div style="text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:20px;color:#1A5FE8">98%</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Fraud accuracy</div></div>
+             </div>
+           </div>
+        </div>
+        <div style="padding:28px" class="grid-4">
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#1A5FE8;margin-right:6px">→</span>Telematics Pricing</div><p style="font-size:12px;color:var(--text3);line-height:1.65">Định phí dựa trên hành vi lái xe thực tế từ IoT/OBD device. Phần thưởng cho lái xe an toàn.</p></div>
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#1A5FE8;margin-right:6px">→</span>Fraud Detection</div><p style="font-size:12px;color:var(--text3);line-height:1.65">Phát hiện tai nạn dàn dựng, invoice phình thổi từ garage, mạng lưới gian lận có tổ chức.</p></div>
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#1A5FE8;margin-right:6px">→</span>Photo Assessment AI</div><p style="font-size:12px;color:var(--text3);line-height:1.65">Ước tính thiệt hại từ ảnh chụp trong &lt;5 phút, giảm phụ thuộc vào surveyor.</p></div>
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#1A5FE8;margin-right:6px">→</span>Fast-track Claims</div><p style="font-size:12px;color:var(--text3);line-height:1.65">80% claim nhỏ được xử lý tự động trong 24 giờ, không cần surveyor đến hiện trường.</p></div>
+        </div>
+      </div>
+
+      <!-- Health -->
+      <div class="card">
+        <div style="padding:28px 28px 0;border-bottom:1px solid var(--border);padding-bottom:24px">
+           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap">
+             <div style="display:flex;align-items:center;gap:14px">
+               <div style="width:52px;height:52px;background:rgba(0,214,143,0.2);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">🏥</div>
+               <div>
+                 <div style="font-family:var(--font-head);font-weight:700;font-size:18px;color:var(--text);margin-bottom:4px">Bảo hiểm sức khỏe</div>
+                 <p style="font-size:13px;color:var(--text2);line-height:1.6;max-width:500px">Tự động hóa giám định y tế, kiểm soát chi phí điều trị và phát hiện lạm dụng bảo hiểm y tế với AI được train trên dữ liệu Việt Nam.</p>
+               </div>
+             </div>
+             <div style="display:flex;gap:20px;flex-shrink:0">
+               <div style="text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:20px;color:#00D68F">-35%</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Medical cost</div></div>
+               <div style="text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:20px;color:#00D68F">15min</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Pre-auth time</div></div>
+               <div style="text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:20px;color:#00D68F">92%</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Auto-approval</div></div>
+             </div>
+           </div>
+        </div>
+        <div style="padding:28px" class="grid-4">
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#00D68F;margin-right:6px">→</span>Medical Bill Audit</div><p style="font-size:12px;color:var(--text3);line-height:1.65">AI kiểm tra invoice bệnh viện so với chuẩn điều trị và giá thị trường. Flagging tự động khi có bất thường.</p></div>
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#00D68F;margin-right:6px">→</span>Churning Detection</div><p style="font-size:12px;color:var(--text3);line-height:1.65">Phát hiện bệnh nhân "di chuyển" giữa nhiều bệnh viện để tối đa hóa thanh toán trên cùng một tình trạng.</p></div>
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#00D68F;margin-right:6px">→</span>Pre-auth Automation</div><p style="font-size:12px;color:var(--text3);line-height:1.65">Phê duyệt nhập viện/phẫu thuật tự động trong &lt;15 phút dựa trên chẩn đoán và protocol điều trị.</p></div>
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#00D68F;margin-right:6px">→</span>Network Management</div><p style="font-size:12px;color:var(--text3);line-height:1.65">Phân tích utilization pattern của từng cơ sở y tế để tối ưu mạng lưới provider.</p></div>
+        </div>
+      </div>
+
+      <!-- Property -->
+      <div class="card">
+        <div style="padding:28px 28px 0;border-bottom:1px solid var(--border);padding-bottom:24px">
+           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap">
+             <div style="display:flex;align-items:center;gap:14px">
+               <div style="width:52px;height:52px;background:rgba(245,166,35,0.2);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">🏢</div>
+               <div>
+                 <div style="font-family:var(--font-head);font-weight:700;font-size:18px;color:var(--text);margin-bottom:4px">Bảo hiểm tài sản doanh nghiệp</div>
+                 <p style="font-size:13px;color:var(--text2);line-height:1.6;max-width:500px">Thẩm định rủi ro tài sản thương mại, định phí động theo exposure và quản lý portfolio tập trung.</p>
+               </div>
+             </div>
+             <div style="display:flex;gap:20px;flex-shrink:0">
+               <div style="text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:20px;color:#F5A623">±3%</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Pricing acc</div></div>
+               <div style="text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:20px;color:#F5A623">-50%</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Survey time</div></div>
+               <div style="text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:20px;color:#F5A623">99%</div><div style="font-size:11px;color:var(--text3);margin-top:2px">CAT coverage</div></div>
+             </div>
+           </div>
+        </div>
+        <div style="padding:28px" class="grid-4">
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#F5A623;margin-right:6px">→</span>Property Risk Scoring</div><p style="font-size:12px;color:var(--text3);line-height:1.65">Đánh giá rủi ro từ satellite imagery, dữ liệu địa lý và lịch sử thiên tai.</p></div>
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#F5A623;margin-right:6px">→</span>CAT Modeling</div><p style="font-size:12px;color:var(--text3);line-height:1.65">Mô hình hóa tổn thất do thiên tai cho portfolio theo khu vực địa lý.</p></div>
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#F5A623;margin-right:6px">→</span>Portfolio Optimization</div><p style="font-size:12px;color:var(--text3);line-height:1.65">Cân bằng exposure tự động theo vùng, ngành để đạt target combined ratio.</p></div>
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#F5A623;margin-right:6px">→</span>Engineering Survey AI</div><p style="font-size:12px;color:var(--text3);line-height:1.65">Hỗ trợ surveyor với checklist thông minh và auto-score từ ảnh hiện trường.</p></div>
+        </div>
+      </div>
+
+      <!-- Agriculture -->
+      <div class="card">
+        <div style="padding:28px 28px 0;border-bottom:1px solid var(--border);padding-bottom:24px">
+           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap">
+             <div style="display:flex;align-items:center;gap:14px">
+               <div style="width:52px;height:52px;background:rgba(0,196,232,0.2);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">🌾</div>
+               <div>
+                 <div style="font-family:var(--font-head);font-weight:700;font-size:18px;color:var(--text);margin-bottom:4px">Bảo hiểm nông nghiệp</div>
+                 <p style="font-size:13px;color:var(--text2);line-height:1.6;max-width:500px">Bảo hiểm mùa màng và vật nuôi dựa trên dữ liệu vệ tinh, thời tiết — tự động hóa 100%.</p>
+               </div>
+             </div>
+             <div style="display:flex;gap:20px;flex-shrink:0">
+               <div style="text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:20px;color:#00C4E8">100%</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Auto claims</div></div>
+               <div style="text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:20px;color:#00C4E8">3 days</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Payout time</div></div>
+               <div style="text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:20px;color:#00C4E8">-70%</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Admin cost</div></div>
+             </div>
+           </div>
+        </div>
+        <div style="padding:28px" class="grid-4">
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#00C4E8;margin-right:6px">→</span>Satellite Crop Monitoring</div><p style="font-size:12px;color:var(--text3);line-height:1.65">Giám sát qua ảnh vệ tinh NDVI để phát hiện thiệt hại sớm.</p></div>
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#00C4E8;margin-right:6px">→</span>Weather Index Insurance</div><p style="font-size:12px;color:var(--text3);line-height:1.65">Tự động chi trả khi chỉ số thời tiết vượt ngưỡng — không cần khảo sát.</p></div>
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#00C4E8;margin-right:6px">→</span>Parametric Claims</div><p style="font-size:12px;color:var(--text3);line-height:1.65">Claim được xử lý tự động 100% dựa trên dữ liệu khách quan.</p></div>
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#00C4E8;margin-right:6px">→</span>Farmer Micro-insurance</div><p style="font-size:12px;color:var(--text3);line-height:1.65">Sản phẩm micro-insurance linh hoạt, phù hợp với nông dân VN.</p></div>
+        </div>
+      </div>
+
+      <!-- Marine -->
+      <div class="card">
+        <div style="padding:28px 28px 0;border-bottom:1px solid var(--border);padding-bottom:24px">
+           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap">
+             <div style="display:flex;align-items:center;gap:14px">
+               <div style="width:52px;height:52px;background:rgba(167,139,250,0.2);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">🚢</div>
+               <div>
+                 <div style="font-family:var(--font-head);font-weight:700;font-size:18px;color:var(--text);margin-bottom:4px">Bảo hiểm hàng hải & vận tải</div>
+                 <p style="font-size:13px;color:var(--text2);line-height:1.6;max-width:500px">Theo dõi cargo real-time, định phí theo hành trình và phát hiện gian lận bằng AI với nền tảng logistics.</p>
+               </div>
+             </div>
+             <div style="display:flex;gap:20px;flex-shrink:0">
+               <div style="text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:20px;color:#A78BFA">-40%</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Proc. time</div></div>
+               <div style="text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:20px;color:#A78BFA">95%</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Doc acc</div></div>
+               <div style="text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:20px;color:#A78BFA">Real-time</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Tracking</div></div>
+             </div>
+           </div>
+        </div>
+        <div style="padding:28px" class="grid-4">
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#A78BFA;margin-right:6px">→</span>Cargo Tracking Integration</div><p style="font-size:12px;color:var(--text3);line-height:1.65">Tích hợp với TMS/WMS và AIS để theo dõi trạng thái hàng hóa real-time.</p></div>
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#A78BFA;margin-right:6px">→</span>Dynamic Marine Pricing</div><p style="font-size:12px;color:var(--text3);line-height:1.65">Định phí theo tuyến đường, loại hàng, mùa vụ và chỉ số rủi ro.</p></div>
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#A78BFA;margin-right:6px">→</span>Bill of Lading AI</div><p style="font-size:12px;color:var(--text3);line-height:1.65">Trích xuất/xác minh thông tin từ Bill of Lading tự động.</p></div>
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#A78BFA;margin-right:6px">→</span>Port Risk Scoring</div><p style="font-size:12px;color:var(--text3);line-height:1.65">Đánh giá rủi ro theo cảng dựa trên lịch sử thiệt hại.</p></div>
+        </div>
+      </div>
+
+      <!-- Life -->
+      <div class="card">
+        <div style="padding:28px 28px 0;border-bottom:1px solid var(--border);padding-bottom:24px">
+           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap">
+             <div style="display:flex;align-items:center;gap:14px">
+               <div style="width:52px;height:52px;background:rgba(255,77,77,0.2);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">👤</div>
+               <div>
+                 <div style="font-family:var(--font-head);font-weight:700;font-size:18px;color:var(--text);margin-bottom:4px">Bảo hiểm nhân thọ</div>
+                 <p style="font-size:13px;color:var(--text2);line-height:1.6;max-width:500px">Thẩm định sức khỏe tự động, quản lý hợp đồng dài hạn và mô hình hóa tử vong theo dữ liệu dân số VN.</p>
+               </div>
+             </div>
+             <div style="display:flex;gap:20px;flex-shrink:0">
+               <div style="text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:20px;color:#FF4D4D">30min</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Underwriting</div></div>
+               <div style="text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:20px;color:#FF4D4D">-40%</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Lapse rate</div></div>
+               <div style="text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:20px;color:#FF4D4D">IFRS 17</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Compliant</div></div>
+             </div>
+           </div>
+        </div>
+        <div style="padding:28px" class="grid-4">
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#FF4D4D;margin-right:6px">→</span>Digital Underwriting</div><p style="font-size:12px;color:var(--text3);line-height:1.65">Thẩm định sức khỏe từ dữ liệu y tế, wearables tự động.</p></div>
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#FF4D4D;margin-right:6px">→</span>Mortality Modeling</div><p style="font-size:12px;color:var(--text3);line-height:1.65">Bảng tử vong cập nhật theo dữ liệu thực tế Việt Nam để tránh rủi ro.</p></div>
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#FF4D4D;margin-right:6px">→</span>Policy Lapse Prediction</div><p style="font-size:12px;color:var(--text3);line-height:1.65">Dự báo khả năng hủy hợp đồng để kích hoạt retention campaign.</p></div>
+           <div style="background:var(--navy3);border:1px solid var(--border);padding:14px 16px;border-radius:10px"><div style="font-family:var(--font-head);font-weight:600;font-size:13px;color:var(--text);margin-bottom:5px"><span style="color:#FF4D4D;margin-right:6px">→</span>IFRS 17 Actuarial</div><p style="font-size:12px;color:var(--text3);line-height:1.65">Tính Insurance Contract Liability tự động hàng tháng.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" style="padding:60px 5%">
+  <div class="sec-inner">
+    <div style="text-align:center;margin-bottom:40px">
+      <h2>Case studies thực tế</h2>
+      <p style="font-size:15px;color:var(--text2);max-width:480px;margin:0 auto">Kết quả đã được kiểm chứng tại các doanh nghiệp bảo hiểm trong khu vực.</p>
+    </div>
+    
+    <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));gap:20px">
+      <div class="card" style="padding:24px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(26,95,232,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:12px;color:#1A5FE8">TG</div>
+          <div><div style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Công ty Bảo hiểm Toàn Cầu</div><div style="font-size:11px;color:#1A5FE8;font-weight:600">Motor Insurance</div></div>
+        </div>
+        <p style="font-size:13px;color:var(--text2);line-height:1.7">&ldquo;Giảm 43% loss ratio sau 6 tháng triển khai Fraud Agent và Pricing Engine.&rdquo;</p>
+      </div>
+      <div class="card" style="padding:24px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(0,214,143,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:12px;color:#00D68F">MS</div>
+          <div><div style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">MedShield Vietnam</div><div style="font-size:11px;color:#00D68F;font-weight:600">Health Insurance</div></div>
+        </div>
+        <p style="font-size:13px;color:var(--text2);line-height:1.7">&ldquo;Tự động hóa 91% pre-authorization, tiết kiệm 2.1 tỷ VND chi phí vận hành mỗi năm.&rdquo;</p>
+      </div>
+      <div class="card" style="padding:24px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(0,196,232,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:12px;color:#00C4E8">AP</div>
+          <div><div style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">AgriProtect</div><div style="font-size:11px;color:#00C4E8;font-weight:600">Agricultural Insurance</div></div>
+        </div>
+        <p style="font-size:13px;color:var(--text2);line-height:1.7">&ldquo;Xử lý 100% claims tự động từ dữ liệu vệ tinh, giảm 70% chi phí điều tra thiệt hại.&rdquo;</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:80px 5%;text-align:center">
+  <div style="max-width:560px;margin:0 auto">
+     <h2>Giải pháp cho doanh nghiệp của bạn?</h2>
+     <p style="font-size:15px;color:var(--text2);line-height:1.75;margin-bottom:28px">Chúng tôi sẽ cùng bạn xác định use cases phù hợp nhất và thiết kế roadmap triển khai thực tế.</p>
+     <a class="btn-primary" href="lien-he.html">Tư vấn giải pháp miễn phí →</a>
+  </div>
+</section>
+</body>
+</html>

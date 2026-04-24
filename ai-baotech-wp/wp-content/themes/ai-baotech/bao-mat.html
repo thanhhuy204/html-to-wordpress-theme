@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Bảo mật & Tuân thủ AI BaoTech</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#050D1E;--navy2:#0A1628;--navy3:#0F1F3D;--blue:#1A5FE8;--blue2:#1E6FFF;--cyan:#00C4E8;--surface:#0D1E3C;--border:#1E3460;--border2:#253D6B;--text:#E4ECFF;--text2:#8BA3CC;--text3:#5A7399;--green:#00D68F;--amber:#F5A623;--red:#FF4D4D;--font-head:'Sora',sans-serif;--font-body:'DM Sans',sans-serif;--font-ui:'Plus Jakarta Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--text);font-family:var(--font-body);line-height:1.6;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:99;background:rgba(5,13,30,0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;font-family:var(--font-ui)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--cyan));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:14px;color:#fff}
+.nav-logo-text{font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text)}
+.nav-logo-text span{color:var(--cyan)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--cyan)}
+.nav-cta{background:var(--blue2);color:#fff;padding:9px 20px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,0.1);transition:transform 0.2s}
+.nav-cta:hover{background:#2478FF;transform:translateY(-1px)}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+.section-label::before{content:'';width:20px;height:2px;background:var(--cyan);border-radius:2px}
+h1{font-family:var(--font-head);font-size:clamp(30px,5vw,50px);font-weight:800;line-height:1.1;letter-spacing:-1px;margin-bottom:16px}
+h1 span,h2 span{background:linear-gradient(90deg,var(--blue2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+h2{font-family:var(--font-head);font-size:clamp(22px,3vw,34px);font-weight:800;line-height:1.15;letter-spacing:-0.5px;margin-bottom:14px}
+h3{font-family:var(--font-head);font-size:17px;font-weight:700;margin-bottom:10px}
+section{padding:70px 5%}
+.alt{background:var(--navy2)}
+.sec-inner{max-width:1240px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;transition:border-color .2s}
+.card:hover{border-color:var(--border2)}
+.btn-primary{background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;padding:12px 26px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:all .2s;border:none;cursor:pointer;font-family:var(--font-ui)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,111,255,.35)}
+
+.cert-tag{border:1px solid rgba(255,255,255,0.1);padding:6px 14px;border-radius:8px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;margin:5px;font-family:var(--font-ui)}
+.sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;max-width:1240px;margin:0 auto}
+.compliance-list{display:flex;flex-direction:column;gap:14px}
+.comp-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;display:flex;gap:16px;align-items:flex-start}
+.resp-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:40px auto}
+@media(max-width:768px){.resp-grid{grid-template-columns:1fr}}
+@media(max-width:900px){.nav-links{display:none}}
+</style>
+</head>
+<body>
+
+
+<div style="padding:130px 5% 60px;position:relative;overflow:hidden;text-align:center">
+  <div style="position:absolute;top:-200px;left:-100px;width:700px;height:700px;background:radial-gradient(circle,rgba(0,214,143,0.06) 0%,transparent 70%);pointer-events:none"></div>
+  <div class="sec-inner" style="position:relative;z-index:1;max-width:900px">
+    <div style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text3);margin-bottom:24px;font-family:var(--font-ui)"><a href="index.html" style="color:var(--text3);text-decoration:none">Trang chủ</a> › <span style="color:var(--text)">Bảo mật & Tuân thủ</span></div>
+    <br>
+    <div class="section-label" style="--cyan:var(--green);color:var(--green)">Bảo mật & Tuân thủ</div>
+    <h1>Bảo mật cấp doanh nghiệp, <br><span>tuân thủ đầy đủ quy định</span></h1>
+    <p style="font-size:16px;color:var(--text2);line-height:1.75;max-width:620px;margin:0 auto 40px">Xây dựng trên nguyên tắc Security-by-Design. Mọi dữ liệu bảo hiểm của khách hàng được bảo vệ theo tiêu chuẩn cao nhất — từ hạ tầng đến ứng dụng.</p>
+    
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+       <div class="cert-tag" style="color:var(--blue);border-color:rgba(26,95,232,0.4);background:rgba(26,95,232,0.15)">
+         <span style="width:6px;height:6px;border-radius:50%;background:var(--blue)"></span> ISO 27001
+       </div>
+       <div class="cert-tag" style="color:var(--cyan);border-color:rgba(0,196,232,0.4);background:rgba(0,196,232,0.15)">
+         <span style="width:6px;height:6px;border-radius:50%;background:var(--cyan)"></span> SOC 2 Type II
+       </div>
+       <div class="cert-tag" style="color:var(--green);border-color:rgba(0,214,143,0.4);background:rgba(0,214,143,0.15)">
+         <span style="width:6px;height:6px;border-radius:50%;background:var(--green)"></span> IFRS 17 Ready
+       </div>
+       <div class="cert-tag" style="color:var(--amber);border-color:rgba(245,166,35,0.4);background:rgba(245,166,35,0.15)">
+         <span style="width:6px;height:6px;border-radius:50%;background:var(--amber)"></span> Cục QLBH Việt Nam
+       </div>
+       <div class="cert-tag" style="color:#A78BFA;border-color:rgba(167,139,250,0.4);background:rgba(167,139,250,0.15)">
+         <span style="width:6px;height:6px;border-radius:50%;background:#A78BFA"></span> PDPA / GDPR
+       </div>
+       <div class="cert-tag" style="color:var(--red);border-color:rgba(255,77,77,0.4);background:rgba(255,77,77,0.15)">
+         <span style="width:6px;height:6px;border-radius:50%;background:var(--red)"></span> PCI DSS Level 1
+       </div>
+    </div>
+  </div>
+</div>
+
+<section style="padding:60px 5%">
+  <div class="sec-inner">
+    <div style="text-align:center;margin-bottom:40px">
+      <h2 style="margin-bottom:10px">Kiến trúc bảo mật đa lớp</h2>
+      <p style="font-size:14px;color:var(--text2);max-width:500px;margin:0 auto">Defense-in-depth — 6 lớp bảo mật độc lập, không có single point of failure.</p>
+    </div>
+    <div class="sec-grid">
+       <!-- Layer 1 -->
+       <div class="card" style="position:relative;overflow:hidden">
+         <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--blue)"></div>
+         <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:12px">
+           <div style="width:40px;height:40px;border-radius:10px;background:rgba(26,95,232,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🔐</div>
+           <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);padding-top:8px">Mã hóa đầu cuối</div>
+         </div>
+         <p style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:14px">TLS 1.3 cho dữ liệu in-transit. AES-256 cho dữ liệu at-rest. Mọi field nhạy cảm (PII, tài khoản ngân hàng) được mã hóa riêng biệt ở tầng ứng dụng.</p>
+         <div style="display:flex;flex-direction:column;gap:5px">
+           <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><span style="color:var(--blue);font-weight:700">→</span> TLS 1.3 cho tất cả API calls</div>
+           <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><span style="color:var(--blue);font-weight:700">→</span> AES-256-GCM cho database</div>
+           <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><span style="color:var(--blue);font-weight:700">→</span> Field-level encryption cho PII</div>
+         </div>
+       </div>
+       <!-- Layer 2 -->
+       <div class="card" style="position:relative;overflow:hidden">
+         <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--cyan)"></div>
+         <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:12px">
+           <div style="width:40px;height:40px;border-radius:10px;background:rgba(0,196,232,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🛡️</div>
+           <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);padding-top:8px">Zero-Trust Architecture</div>
+         </div>
+         <p style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:14px">Không có implicit trust trong mạng nội bộ. Mọi service-to-service call đều xác thực bằng mTLS và JWT. Principle of least privilege áp dụng cho mọi identity.</p>
+         <div style="display:flex;flex-direction:column;gap:5px">
+            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><span style="color:var(--cyan);font-weight:700">→</span> mTLS cho inter-service communication</div>
+            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><span style="color:var(--cyan);font-weight:700">→</span> JWT + short-lived tokens</div>
+            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><span style="color:var(--cyan);font-weight:700">→</span> Network micro-segmentation</div>
+         </div>
+       </div>
+       <!-- Layer 3 -->
+       <div class="card" style="position:relative;overflow:hidden">
+         <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--green)"></div>
+         <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:12px">
+           <div style="width:40px;height:40px;border-radius:10px;background:rgba(0,214,143,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🔍</div>
+           <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);padding-top:8px">Security Monitoring</div>
+         </div>
+         <p style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:14px">SIEM tích hợp với 500+ security rules. Phát hiện anomaly và threat trong real-time. Security team on-call 24/7 với SLA response &lt;15 phút.</p>
+         <div style="display:flex;flex-direction:column;gap:5px">
+            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><span style="color:var(--green);font-weight:700">→</span> SIEM với 500+ detection rules</div>
+            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><span style="color:var(--green);font-weight:700">→</span> Anomaly detection AI</div>
+            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><span style="color:var(--green);font-weight:700">→</span> P1 response SLA &lt;15 phút</div>
+         </div>
+       </div>
+       <!-- Layer 4 -->
+       <div class="card" style="position:relative;overflow:hidden">
+         <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--amber)"></div>
+         <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:12px">
+           <div style="width:40px;height:40px;border-radius:10px;background:rgba(245,166,35,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🏗️</div>
+           <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);padding-top:8px">Infrastructure Security</div>
+         </div>
+         <p style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:14px">Hạ tầng được xây dựng trên nguyên tắc immutable infrastructure. Vulnerability scanning tự động, penetration testing định kỳ bởi bên thứ ba độc lập.</p>
+         <div style="display:flex;flex-direction:column;gap:5px">
+            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><span style="color:var(--amber);font-weight:700">→</span> Immutable infrastructure</div>
+            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><span style="color:var(--amber);font-weight:700">→</span> Automated scanning</div>
+            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><span style="color:var(--amber);font-weight:700">→</span> WAF + DDoS protection</div>
+         </div>
+       </div>
+       <!-- Layer 5 -->
+       <div class="card" style="position:relative;overflow:hidden">
+         <div style="position:absolute;top:0;left:0;right:0;height:2px;background:#A78BFA"></div>
+         <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:12px">
+           <div style="width:40px;height:40px;border-radius:10px;background:rgba(167,139,250,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">👥</div>
+           <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);padding-top:8px">IAM</div>
+         </div>
+         <p style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:14px">SSO tích hợp với hệ thống directory của doanh nghiệp. MFA bắt buộc cho tất cả access. RBAC chi tiết theo từng chức năng nghiệp vụ.</p>
+         <div style="display:flex;flex-direction:column;gap:5px">
+            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><span style="color:#A78BFA;font-weight:700">→</span> SAML 2.0 / OIDC SSO</div>
+            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><span style="color:#A78BFA;font-weight:700">→</span> MFA bắt buộc (TOTP/FIDO2)</div>
+            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><span style="color:#A78BFA;font-weight:700">→</span> RBAC chi tiết</div>
+         </div>
+       </div>
+       <!-- Layer 6 -->
+       <div class="card" style="position:relative;overflow:hidden">
+         <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--red)"></div>
+         <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:12px">
+           <div style="width:40px;height:40px;border-radius:10px;background:rgba(255,77,77,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🗄️</div>
+           <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);padding-top:8px">Data Residency</div>
+         </div>
+         <p style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:14px">Dữ liệu bảo hiểm của bạn không bao giờ rời khỏi Việt Nam. Sao lưu 3-2-1 trong các data center độc lập tại Hà Nội và TP.HCM.</p>
+         <div style="display:flex;flex-direction:column;gap:5px">
+            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><span style="color:var(--red);font-weight:700">→</span> Data center tại Việt Nam</div>
+            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><span style="color:var(--red);font-weight:700">→</span> Backup 3-2-1 cross-site</div>
+            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><span style="color:var(--red);font-weight:700">→</span> RPO &lt; 1 giờ | RTO &lt; 4 giờ</div>
+         </div>
+       </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="sec-inner">
+    <div style="text-align:center;margin-bottom:40px">
+      <h2>Chứng nhận & Tiêu chuẩn</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
+       <div class="card" style="padding:22px">
+         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+           <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text)">ISO 27001</div>
+           <span style="background:rgba(26,95,232,0.2);color:var(--blue);padding:3px 9px;border-radius:6px;font-size:10px;font-weight:700;font-family:var(--font-ui)">Certified</span>
+         </div>
+         <p style="font-size:12px;color:var(--text2);line-height:1.7">Information Security Management System. Được chứng nhận bởi BSI Group cho toàn bộ hạ tầng và quy trình vận hành.</p>
+       </div>
+       <div class="card" style="padding:22px">
+         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+           <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text)">SOC 2 Type II</div>
+           <span style="background:rgba(0,196,232,0.2);color:var(--cyan);padding:3px 9px;border-radius:6px;font-size:10px;font-weight:700;font-family:var(--font-ui)">Audited</span>
+         </div>
+         <p style="font-size:12px;color:var(--text2);line-height:1.7">Service Organization Control 2. Kiểm toán độc lập đảm bảo Security, Availability theo tiêu chuẩn AICPA.</p>
+       </div>
+       <div class="card" style="padding:22px">
+         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+           <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text)">IFRS 17 Ready</div>
+           <span style="background:rgba(0,214,143,0.2);color:var(--green);padding:3px 9px;border-radius:6px;font-size:10px;font-weight:700;font-family:var(--font-ui)">Compliant</span>
+         </div>
+         <p style="font-size:12px;color:var(--text2);line-height:1.7">Nền tảng actuarial và reporting tuân thủ đầy đủ chuẩn mực IFRS 17 hiệu lực từ 01/2023.</p>
+       </div>
+       <div class="card" style="padding:22px">
+         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+           <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text)">Cục QLBH Việt Nam</div>
+           <span style="background:rgba(245,166,35,0.2);color:var(--amber);padding:3px 9px;border-radius:6px;font-size:10px;font-weight:700;font-family:var(--font-ui)">Approved</span>
+         </div>
+         <p style="font-size:12px;color:var(--text2);line-height:1.7">Được Cục Quản lý và Giám sát Bảo hiểm công nhận đáp ứng yêu cầu quản lý nhà nước.</p>
+       </div>
+       <div class="card" style="padding:22px">
+         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+           <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text)">PDPA / GDPR</div>
+           <span style="background:rgba(167,139,250,0.2);color:#A78BFA;padding:3px 9px;border-radius:6px;font-size:10px;font-weight:700;font-family:var(--font-ui)">Compliant</span>
+         </div>
+         <p style="font-size:12px;color:var(--text2);line-height:1.7">Tuân thủ Luật Bảo vệ Dữ liệu Cá nhân Việt Nam và GDPR cho phép xử lý dữ liệu hợp pháp.</p>
+       </div>
+       <div class="card" style="padding:22px">
+         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+           <div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text)">PCI DSS Level 1</div>
+           <span style="background:rgba(255,77,77,0.2);color:var(--red);padding:3px 9px;border-radius:6px;font-size:10px;font-weight:700;font-family:var(--font-ui)">Certified</span>
+         </div>
+         <p style="font-size:12px;color:var(--text2);line-height:1.7">Payment Card Industry Data Security Standard Level 1 — tiêu chuẩn cao nhất cho xử lý thanh toán.</p>
+       </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-inner">
+    <div style="text-align:center;margin-bottom:40px">
+      <h2>Tuân thủ quy định <span>pháp lý</span></h2>
+      <p style="font-size:14px;color:var(--text2);max-width:500px;margin:0 auto">Được thiết kế riêng cho thị trường bảo hiểm Việt Nam, tương thích với quốc tế.</p>
+    </div>
+    <div class="compliance-list">
+       <div class="comp-item">
+         <div style="flex:1">
+           <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+             <div style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Thông tư 70/2022/TT-BTC</div>
+             <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:2px 8px;border-radius:5px;font-size:10px;font-weight:600">Việt Nam</span>
+           </div>
+           <p style="font-size:13px;color:var(--text2);line-height:1.7">Quy định về CNTT trong hoạt động bảo hiểm. Tuân thủ audit trail và data retention.</p>
+         </div>
+         <div style="background:rgba(245,166,35,0.15);color:var(--amber);padding:5px 12px;border-radius:8px;font-size:11px;font-weight:700;font-family:var(--font-ui);white-space:nowrap">Full compliance</div>
+       </div>
+       <div class="comp-item">
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+            <div style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Luật Kinh doanh Bảo hiểm 2022</div>
+            <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:2px 8px;border-radius:5px;font-size:10px;font-weight:600">Việt Nam</span>
+          </div>
+          <p style="font-size:13px;color:var(--text2);line-height:1.7">Hỗ trợ đầy đủ báo cáo định kỳ — bao gồm thanh khoản, dự phòng và vốn chủ sở hữu.</p>
+        </div>
+        <div style="background:rgba(245,166,35,0.15);color:var(--amber);padding:5px 12px;border-radius:8px;font-size:11px;font-weight:700;font-family:var(--font-ui);white-space:nowrap">Full compliance</div>
+      </div>
+       <div class="comp-item">
+         <div style="flex:1">
+           <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+             <div style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">IFRS 17</div>
+             <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:2px 8px;border-radius:5px;font-size:10px;font-weight:600">International</span>
+           </div>
+           <p style="font-size:13px;color:var(--text2);line-height:1.7">Tự động tính CSM, RA, PVFCF theo tiêu chuẩn kế toán bảo hiểm mới nhất.</p>
+         </div>
+         <div style="background:rgba(0,214,143,0.15);color:var(--green);padding:5px 12px;border-radius:8px;font-size:11px;font-weight:700;font-family:var(--font-ui);white-space:nowrap">Certified ready</div>
+       </div>
+       <div class="comp-item">
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+            <div style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--text)">Solvency II</div>
+            <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:2px 8px;border-radius:5px;font-size:10px;font-weight:600">EU / Regional</span>
+          </div>
+          <p style="font-size:13px;color:var(--text2);line-height:1.7">Hỗ trợ tính toán SCR (Solvency Capital Requirement) và MCR.</p>
+        </div>
+        <div style="background:rgba(0,196,232,0.15);color:var(--cyan);padding:5px 12px;border-radius:8px;font-size:11px;font-weight:700;font-family:var(--font-ui);white-space:nowrap">Supported</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="sec-inner" style="max-width:900px">
+     <div style="text-align:center;margin-bottom:32px">
+       <h2>Mô hình trách nhiệm chia sẻ</h2>
+       <p style="font-size:14px;color:var(--text2);max-width:520px;margin:0 auto">AI BaoTech bảo mật nền tảng. Doanh nghiệp bạn kiểm soát access và cấu hình.</p>
+     </div>
+     <div class="resp-grid">
+       <div class="card" style="border:1px solid rgba(26,95,232,0.3)">
+         <div style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--blue);margin-bottom:14px">AI BaoTech chịu trách nhiệm</div>
+         <ul style="font-size:13px;color:var(--text2);line-height:1.8;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:8px">
+           <li style="display:flex;gap:8px"><span style="color:var(--blue);font-weight:700">✓</span> Bảo mật hạ tầng cloud</li>
+           <li style="display:flex;gap:8px"><span style="color:var(--blue);font-weight:700">✓</span> Patch & vulnerability management</li>
+           <li style="display:flex;gap:8px"><span style="color:var(--blue);font-weight:700">✓</span> Mã hóa data at-rest & in-transit</li>
+           <li style="display:flex;gap:8px"><span style="color:var(--blue);font-weight:700">✓</span> Network security & DDoS protection</li>
+           <li style="display:flex;gap:8px"><span style="color:var(--blue);font-weight:700">✓</span> SOC monitoring 24/7</li>
+           <li style="display:flex;gap:8px"><span style="color:var(--blue);font-weight:700">✓</span> Disaster recovery coordination</li>
+         </ul>
+       </div>
+       <div class="card" style="border:1px solid rgba(0,214,143,0.3)">
+         <div style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--green);margin-bottom:14px">Doanh nghiệp bạn kiểm soát</div>
+         <ul style="font-size:13px;color:var(--text2);line-height:1.8;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:8px">
+           <li style="display:flex;gap:8px"><span style="color:var(--green);font-weight:700">✓</span> Quản lý accounts & permissions</li>
+           <li style="display:flex;gap:8px"><span style="color:var(--green);font-weight:700">✓</span> Cấu hình business rules</li>
+           <li style="display:flex;gap:8px"><span style="color:var(--green);font-weight:700">✓</span> API key management</li>
+           <li style="display:flex;gap:8px"><span style="color:var(--green);font-weight:700">✓</span> Data classification policy</li>
+           <li style="display:flex;gap:8px"><span style="color:var(--green);font-weight:700">✓</span> Override approval workflow</li>
+           <li style="display:flex;gap:8px"><span style="color:var(--green);font-weight:700">✓</span> Compliance reporting schedule</li>
+         </ul>
+       </div>
+     </div>
+  </div>
+</section>
+
+<section style="text-align:center">
+  <div style="max-width:520px;margin:0 auto">
+    <h2 style="font-size:clamp(20px,3vw,32px);margin-bottom:14px">Muốn xem Security Documentation?</h2>
+    <p style="font-size:15px;color:var(--text2);margin-bottom:28px">Chúng tôi cung cấp White Paper và SOC 2 Report theo yêu cầu sau khi ký NDA.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+       <a href="lien-he.html" class="btn-primary">Yêu cầu tài liệu bảo mật →</a>
+       <a href="tich-hop.html" style="background:transparent;color:var(--text);padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:500;font-size:14px;border:1px solid var(--border2)">Xem tài liệu API</a>
+    </div>
+  </div>
+</section>
+</body>
+</html>

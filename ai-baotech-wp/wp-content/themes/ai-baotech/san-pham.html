@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Sản phẩm – AI BaoTech</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#050D1E;--navy2:#0A1628;--navy3:#0F1F3D;--blue:#1A5FE8;--blue2:#1E6FFF;--cyan:#00C4E8;--surface:#0D1E3C;--border:#1E3460;--border2:#253D6B;--text:#E4ECFF;--text2:#8BA3CC;--text3:#5A7399;--green:#00D68F;--amber:#F5A623;--font-head:'Sora',sans-serif;--font-body:'DM Sans',sans-serif;--font-ui:'Plus Jakarta Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--text);font-family:var(--font-body);line-height:1.6;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:99;background:rgba(5,13,30,0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;font-family:var(--font-ui)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--cyan));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:14px;color:#fff}
+.nav-logo-text{font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text)}
+.nav-logo-text span{color:var(--cyan)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--cyan)}
+.nav-cta{background:var(--blue2);color:#fff;padding:9px 20px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,0.1);transition:transform 0.2s}
+.nav-cta:hover{background:#2478FF;transform:translateY(-1px)}
+.section-label{display:inline-flex;align-items:center;gap:8px;background:rgba(26,95,232,0.15);border:1px solid rgba(26,95,232,0.35);padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;font-family:var(--font-ui);color:var(--cyan);margin-bottom:24px}
+h1{font-family:var(--font-head);font-size:clamp(30px,4vw,50px);font-weight:800;line-height:1.15;letter-spacing:-1px;margin-bottom:16px}
+h2{font-family:var(--font-head);font-size:clamp(22px,3vw,34px);font-weight:800;line-height:1.15;letter-spacing:-0.5px;margin-bottom:14px}
+section{padding:80px 5% 60px}
+.alt{background:var(--navy2)}
+.sec-inner{max-width:1240px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.btn-primary{background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;padding:14px 36px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px;font-family:var(--font-ui)}
+.btn-outline{background:transparent;color:var(--text);padding:13px 36px;border-radius:10px;text-decoration:none;font-weight:500;font-size:15px;border:1px solid var(--border2);display:inline-flex;align-items:center;gap:8px;font-family:var(--font-ui)}
+@media(max-width:900px){.nav-links{display:none}.grid-2,.grid-3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+
+<div style="padding:130px 5% 60px;position:relative;overflow:hidden">
+  <div style="position:absolute;top:-200px;right:-200px;width:700px;height:700px;background:radial-gradient(circle,rgba(26,95,232,0.1) 0%,transparent 70%);pointer-events:none"></div>
+  <div style="max-width:1240px;margin:0 auto;text-align:center;position:relative;z-index:1">
+    <div class="section-label"><span style="width:7px;height:7px;border-radius:50%;background:var(--cyan);display:inline-block"></span> 6 AI Agents chuyên biệt</div>
+    <h1>Sản phẩm AI BaoTech</h1>
+    <p style="font-size:17px;color:var(--text2);line-height:1.75;max-width:640px;margin:0 auto 40px">Bộ 6 AI Agents chuyên biệt, hoạt động song song real-time, bao phủ toàn bộ vòng đời vận hành bảo hiểm — từ định phí, thẩm định đến thanh toán và báo cáo.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+       <a class="btn-primary" href="#agents">Khám phá các Agents →</a>
+       <a class="btn-outline" href="lien-he.html">Yêu cầu demo</a>
+    </div>
+  </div>
+</div>
+
+<section id="agents" style="padding:60px 5%">
+  <div class="sec-inner">
+    <div class="grid-3">
+      <!-- Fraud Agent -->
+      <div class="card" style="padding:28px;border-top:3px solid #FF4D4D;transition:border-color .2s,transform .2s" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='#FF4D4D'" onmouseout="this.style.transform='none';this.style.borderColor='var(--border)'">
+        <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:18px">
+          <div style="width:48px;height:48px;border-radius:12px;background:rgba(255,77,77,0.15);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🛡️</div>
+          <div><div style="font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text);margin-bottom:3px">Fraud Agent</div><div style="font-size:12px;color:#FF4D4D;font-weight:600">Phát hiện gian lận real-time</div></div>
+        </div>
+        <p style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:18px">Phân tích hành vi, lịch sử claim và network graph để xác định gian lận trước khi bồi thường. Tích hợp trực tiếp vào quy trình xử lý claim.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:18px">
+          <div style="background:var(--navy3);padding:10px 6px;text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:16px;color:#FF4D4D">98.2%</div><div style="font-size:10px;color:var(--text3);margin-top:2px">Độ chính xác</div></div>
+          <div style="background:var(--navy3);padding:10px 6px;text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:16px;color:#FF4D4D">&lt;2s</div><div style="font-size:10px;color:var(--text3);margin-top:2px">Thời gian xử lý</div></div>
+          <div style="background:var(--navy3);padding:10px 6px;text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:16px;color:#FF4D4D">&lt;1.8%</div><div style="font-size:10px;color:var(--text3);margin-top:2px">False positive</div></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">Behavioral scoring</span>
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">Network graph analysis</span>
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">Real-time alerts</span>
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">Auto case filing</span>
+        </div>
+      </div>
+
+      <!-- Pricing Agent -->
+      <div class="card" style="padding:28px;border-top:3px solid #F5A623;transition:border-color .2s,transform .2s" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='#F5A623'" onmouseout="this.style.transform='none';this.style.borderColor='var(--border)'">
+        <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:18px">
+          <div style="width:48px;height:48px;border-radius:12px;background:rgba(245,166,35,0.15);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">💰</div>
+          <div><div style="font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text);margin-bottom:3px">Pricing Agent</div><div style="font-size:12px;color:#F5A623;font-weight:600">Định phí theo 50+ risk factors</div></div>
+        </div>
+        <p style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:18px">Tính toán phí bảo hiểm tối ưu dựa trên 50+ yếu tố rủi ro, dữ liệu lịch sử và mô hình thị trường real-time. Hỗ trợ tất cả dòng sản phẩm.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:18px">
+          <div style="background:var(--navy3);padding:10px 6px;text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:16px;color:#F5A623">50+</div><div style="font-size:10px;color:var(--text3);margin-top:2px">Risk factors</div></div>
+          <div style="background:var(--navy3);padding:10px 6px;text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:16px;color:#F5A623">±2.1%</div><div style="font-size:10px;color:var(--text3);margin-top:2px">Pricing accuracy</div></div>
+          <div style="background:var(--navy3);padding:10px 6px;text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:16px;color:#F5A623">&lt;500ms</div><div style="font-size:10px;color:var(--text3);margin-top:2px">Time to quote</div></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">Multi-line pricing</span>
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">Market benchmarking</span>
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">Dynamic adjustment</span>
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">API-first</span>
+        </div>
+      </div>
+
+       <!-- Underwriting Agent -->
+       <div class="card" style="padding:28px;border-top:3px solid #00D68F;transition:border-color .2s,transform .2s" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='#00D68F'" onmouseout="this.style.transform='none';this.style.borderColor='var(--border)'">
+        <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:18px">
+          <div style="width:48px;height:48px;border-radius:12px;background:rgba(0,214,143,0.15);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">📋</div>
+          <div><div style="font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text);margin-bottom:3px">Underwriting Agent</div><div style="font-size:12px;color:#00D68F;font-weight:600">Thẩm định hồ sơ tự động</div></div>
+        </div>
+        <p style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:18px">Tự động thẩm định và ra quyết định chấp nhận/từ chối/điều kiện cho 94% hồ sơ không cần can thiệp con người, rút ngắn chu kỳ từ 5 ngày xuống 4 giờ.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:18px">
+          <div style="background:var(--navy3);padding:10px 6px;text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:16px;color:#00D68F">94%</div><div style="font-size:10px;color:var(--text3);margin-top:2px">Auto-approve rate</div></div>
+          <div style="background:var(--navy3);padding:10px 6px;text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:16px;color:#00D68F">4h</div><div style="font-size:10px;color:var(--text3);margin-top:2px">Chu kỳ xử lý</div></div>
+          <div style="background:var(--navy3);padding:10px 6px;text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:16px;color:#00D68F">89%</div><div style="font-size:10px;color:var(--text3);margin-top:2px">STP rate</div></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">Decision engine</span>
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">Document AI</span>
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">Risk scoring</span>
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">Audit trail</span>
+        </div>
+      </div>
+
+       <!-- Billing Agent -->
+       <div class="card" style="padding:28px;border-top:3px solid #1A5FE8;transition:border-color .2s,transform .2s" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='#1A5FE8'" onmouseout="this.style.transform='none';this.style.borderColor='var(--border)'">
+        <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:18px">
+          <div style="width:48px;height:48px;border-radius:12px;background:rgba(26,95,232,0.15);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🧾</div>
+          <div><div style="font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text);margin-bottom:3px">Billing Agent</div><div style="font-size:12px;color:#1A5FE8;font-weight:600">Hóa đơn & thu phí tự động</div></div>
+        </div>
+        <p style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:18px">Tự động hóa toàn bộ vòng đời thanh toán — phát hành hóa đơn, nhắc nhở, xử lý thanh toán và quản lý hủy hợp đồng — giảm 40% tỷ lệ churn.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:18px">
+          <div style="background:var(--navy3);padding:10px 6px;text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:16px;color:#1A5FE8">100%</div><div style="font-size:10px;color:var(--text3);margin-top:2px">Automation rate</div></div>
+          <div style="background:var(--navy3);padding:10px 6px;text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:16px;color:#1A5FE8">-40%</div><div style="font-size:10px;color:var(--text3);margin-top:2px">Churn reduction</div></div>
+          <div style="background:var(--navy3);padding:10px 6px;text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:16px;color:#1A5FE8">97.3%</div><div style="font-size:10px;color:var(--text3);margin-top:2px">Collection rate</div></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">Auto invoicing</span>
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">Smart reminders</span>
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">Multi-payment</span>
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">Dunning management</span>
+        </div>
+      </div>
+
+      <!-- Actuarial Agent -->
+      <div class="card" style="padding:28px;border-top:3px solid #A78BFA;transition:border-color .2s,transform .2s" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='#A78BFA'" onmouseout="this.style.transform='none';this.style.borderColor='var(--border)'">
+        <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:18px">
+          <div style="width:48px;height:48px;border-radius:12px;background:rgba(167,139,250,0.15);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">📊</div>
+          <div><div style="font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text);margin-bottom:3px">Actuarial Agent</div><div style="font-size:12px;color:#A78BFA;font-weight:600">Mô hình hóa rủi ro, IFRS 17</div></div>
+        </div>
+        <p style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:18px">Tính toán dự phòng kỹ thuật, mô hình hóa rủi ro và báo cáo IFRS 17 tự động. Loại bỏ hàng tuần công việc thủ công của đội ngũ actuarial.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:18px">
+          <div style="background:var(--navy3);padding:10px 6px;text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:16px;color:#A78BFA">99.1%</div><div style="font-size:10px;color:var(--text3);margin-top:2px">Reserve accuracy</div></div>
+          <div style="background:var(--navy3);padding:10px 6px;text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:16px;color:#A78BFA">Compliant</div><div style="font-size:10px;color:var(--text3);margin-top:2px">IFRS 17</div></div>
+          <div style="background:var(--navy3);padding:10px 6px;text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:16px;color:#A78BFA">-85%</div><div style="font-size:10px;color:var(--text3);margin-top:2px">Report time</div></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">Loss reserving</span>
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">Mortality modeling</span>
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">IFRS 17 auto</span>
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">Stress testing</span>
+        </div>
+      </div>
+
+       <!-- Reporting Agent -->
+       <div class="card" style="padding:28px;border-top:3px solid #00C4E8;transition:border-color .2s,transform .2s" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='#00C4E8'" onmouseout="this.style.transform='none';this.style.borderColor='var(--border)'">
+        <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:18px">
+          <div style="width:48px;height:48px;border-radius:12px;background:rgba(0,196,232,0.15);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">📈</div>
+          <div><div style="font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text);margin-bottom:3px">Reporting Agent</div><div style="font-size:12px;color:#00C4E8;font-weight:600">15+ loại báo cáo, 0 manual work</div></div>
+        </div>
+        <p style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:18px">Tự động tổng hợp và phát hành 15+ loại báo cáo định kỳ — từ báo cáo nội bộ đến báo cáo Cục QLBH — theo lịch hoặc on-demand.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:18px">
+          <div style="background:var(--navy3);padding:10px 6px;text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:16px;color:#00C4E8">15+</div><div style="font-size:10px;color:var(--text3);margin-top:2px">Report types</div></div>
+          <div style="background:var(--navy3);padding:10px 6px;text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:16px;color:#00C4E8">0%</div><div style="font-size:10px;color:var(--text3);margin-top:2px">Manual work</div></div>
+          <div style="background:var(--navy3);padding:10px 6px;text-align:center"><div style="font-family:var(--font-head);font-weight:800;font-size:16px;color:#00C4E8">&lt;1min</div><div style="font-size:10px;color:var(--text3);margin-top:2px">Turnaround</div></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">Regulatory reports</span>
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">Executive dashboards</span>
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">Scheduled delivery</span>
+          <span style="background:var(--navy3);border:1px solid var(--border);color:var(--text3);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500">Custom templates</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section style="padding:60px 5% 80px" class="alt">
+  <div class="sec-inner">
+    <div style="text-align:center;margin-bottom:48px">
+      <h2>Tại sao chọn AI BaoTech?</h2>
+      <p style="font-size:15px;color:var(--text2);max-width:540px;margin:0 auto">Được thiết kế riêng cho thị trường bảo hiểm Việt Nam và Đông Nam Á.</p>
+    </div>
+    <div class="grid-4">
+      <div class="card" style="padding:24px"><div style="font-size:28px;margin-bottom:12px">⚡</div><div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);margin-bottom:8px">Triển khai nhanh</div><p style="font-size:13px;color:var(--text2);line-height:1.7">Tích hợp với hệ thống core hiện có trong 2–4 tuần. API-first, không cần thay thế hệ thống cũ.</p></div>
+      <div class="card" style="padding:24px"><div style="font-size:28px;margin-bottom:12px">🔒</div><div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);margin-bottom:8px">Bảo mật doanh nghiệp</div><p style="font-size:13px;color:var(--text2);line-height:1.7">ISO 27001, SOC 2 Type II, mã hóa end-to-end. Dữ liệu không bao giờ rời khỏi hạ tầng của bạn.</p></div>
+      <div class="card" style="padding:24px"><div style="font-size:28px;margin-bottom:12px">📐</div><div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);margin-bottom:8px">Tuân thủ địa phương</div><p style="font-size:13px;color:var(--text2);line-height:1.7">Được thiết kế cho thị trường Việt Nam — tuân thủ đầy đủ quy định Cục QLBH và IFRS 17.</p></div>
+      <div class="card" style="padding:24px"><div style="font-size:28px;margin-bottom:12px">📦</div><div style="font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--text);margin-bottom:8px">Modular & Scalable</div><p style="font-size:13px;color:var(--text2);line-height:1.7">Triển khai từng module theo nhu cầu. Scale tuyến tính khi doanh nghiệp phát triển.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:80px 5%;text-align:center">
+  <div style="max-width:600px;margin:0 auto">
+    <h2>Sẵn sàng trải nghiệm?</h2>
+    <p style="font-size:15px;color:var(--text2);line-height:1.75;margin-bottom:32px">Đặt lịch demo miễn phí với đội ngũ chuyên gia. Chúng tôi sẽ demo trực tiếp trên dữ liệu của doanh nghiệp bạn.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+       <a class="btn-primary" href="lien-he.html">Đặt lịch demo →</a>
+       <a class="btn-outline" href="bao-gia.html">Xem bảng giá</a>
+    </div>
+  </div>
+</section>
+</body>
+</html>

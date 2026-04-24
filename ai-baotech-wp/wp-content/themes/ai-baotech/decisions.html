@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Decision Explorer – AI BaoTech</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#050D1E;--navy2:#0A1628;--navy3:#0F1F3D;--blue:#1A5FE8;--blue2:#1E6FFF;--cyan:#00C4E8;--surface:#0D1E3C;--border:#1E3460;--border2:#253D6B;--text:#E4ECFF;--text2:#8BA3CC;--text3:#5A7399;--green:#00D68F;--amber:#F5A623;--font-head:'Sora',sans-serif;--font-body:'Plus Jakarta Sans',sans-serif}
+body{background:var(--navy);color:var(--text);font-family:var(--font-body);line-height:1.6;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(5,13,30,0.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between}
+.nl{display:flex;align-items:center;gap:10px;text-decoration:none}
+.ni{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--cyan));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:14px;color:#fff}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500}
+nav ul a:hover{color:var(--cyan)}
+.nc{background:var(--blue2);color:#fff;padding:9px 22px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600}
+.sl{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+.sl::before{content:'';width:20px;height:2px;background:var(--cyan);border-radius:2px}
+h1{font-family:var(--font-head);font-size:clamp(26px,4vw,44px);font-weight:800;line-height:1.1;letter-spacing:-1px;margin-bottom:14px}
+h1 span{background:linear-gradient(90deg,var(--blue2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+h3{font-family:var(--font-head);font-size:15px;font-weight:700;margin-bottom:8px}
+.main{max-width:1300px;margin:0 auto;padding:100px 5% 60px;display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.list-header{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.decision-item{padding:14px 18px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s}
+.decision-item:hover{background:rgba(255,255,255,0.03)}
+.decision-item.active{background:rgba(30,111,255,0.1);border-left:3px solid var(--blue2)}
+.di-id{font-size:11px;color:var(--text3);margin-bottom:2px}
+.di-title{font-size:13px;font-weight:600;margin-bottom:4px}
+.di-meta{display:flex;align-items:center;gap:8px}
+.badge{padding:2px 8px;border-radius:10px;font-size:10px;font-weight:600}
+.detail-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.detail-body{padding:20px 24px}
+.xai-bar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.xai-label{font-size:12px;min-width:140px;color:var(--text2)}
+.xai-track{flex:1;height:8px;background:var(--navy3);border-radius:4px;overflow:hidden}
+.xai-fill{height:100%;border-radius:4px;transition:width .6s ease}
+.xai-val{font-size:12px;font-weight:700;min-width:36px;text-align:right}
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl-step{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.tl-step:last-child{border-bottom:none}
+.tl-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px}
+.tl-content{flex:1}
+.tl-title{font-size:13px;font-weight:600;margin-bottom:2px}
+.tl-time{font-size:11px;color:var(--text3)}
+.action-btn{padding:9px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;border:none;font-family:var(--font-body)}
+footer{background:var(--navy2);border-top:1px solid var(--border);padding:32px 5%;display:flex;align-items:center;justify-content:space-between;max-width:100%}
+footer p{font-size:13px;color:var(--text3)}
+@media(max-width:900px){nav ul{display:none}.main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nl" href="../index.html"><div class="ni">AI</div><span style="font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text)">BaoTech<span style="color:var(--cyan)">.</span></span></a>
+  <ul>
+    <li><a href="../san-pham.html">Sản phẩm</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="fraud.html">Fraud</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+  </ul>
+  <a class="nc" href="../lien-he.html">Demo thật →</a>
+</nav>
+
+<div style="padding:110px 5% 20px">
+  <div style="max-width:1300px;margin:0 auto">
+    <div class="sl">Control Panel · Decision Explorer</div>
+    <h1>🔎 Decision Explorer <span>Demo</span></h1>
+    <p style="font-size:14px;color:var(--text2);max-width:600px;margin-bottom:0">Xem và giải thích từng quyết định AI – click vào hồ sơ để xem chi tiết XAI, timeline và lịch sử override.</p>
+  </div>
+</div>
+
+<div class="main">
+  <!-- LIST -->
+  <div class="card">
+    <div class="list-header">
+      <div>
+        <h3 style="margin-bottom:0;font-size:14px">Quyết định gần đây</h3>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">127 quyết định hôm nay</div>
+      </div>
+      <select style="background:var(--navy3);border:1px solid var(--border);border-radius:6px;padding:6px 10px;color:var(--text2);font-size:12px;outline:none">
+        <option>Tất cả agents</option>
+        <option>Fraud Agent</option>
+        <option>UW Agent</option>
+        <option>Pricing Agent</option>
+      </select>
+    </div>
+
+    <div id="dec-list">
+      <!-- populated by JS -->
+    </div>
+  </div>
+
+  <!-- DETAIL -->
+  <div class="card" id="detail-panel">
+    <div style="padding:60px;text-align:center;color:var(--text3)">
+      <div style="font-size:40px;margin-bottom:12px">🔎</div>
+      <div style="font-size:14px">Chọn một hồ sơ<br>để xem chi tiết quyết định</div>
+    </div>
+  </div>
+</div>
+
+<div style="max-width:1300px;margin:0 auto;padding:0 5% 60px">
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;align-items:center;gap:14px">
+    <span style="font-size:16px">ℹ️</span>
+    <p style="font-size:13px;color:var(--text2)">Đây là <strong style="color:var(--text)">Decision Explorer demo tĩnh</strong>. Hệ thống thực cho phép tìm kiếm, lọc theo thời gian, agent, kết quả – và thực hiện override với reason log đầy đủ. <a href="../lien-he.html" style="color:var(--cyan)">Đặt lịch demo →</a></p>
+  </div>
+</div>
+
+<footer>
+  <p>© 2024 AI BaoTech · <a href="../index.html" style="color:var(--cyan);text-decoration:none">Trang chủ</a></p>
+  <a href="../lien-he.html" style="background:var(--blue2);color:#fff;padding:8px 18px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600">Demo thực tế →</a>
+</footer>
+
+<script>
+var decisions = [
+  {id:'UW-2024-0847',agent:'UW Agent',icon:'📝',result:'Approved',confidence:97.3,time:'2 phút trước',
+   subject:'Đơn xe ô tô – Nguyễn Văn A',policy:'BHVC-20240411-4521',
+   badgeBg:'rgba(0,214,143,0.12)',badgeColor:'var(--green)',
+   explanation:'Hồ sơ đạt tất cả tiêu chí thẩm định tự động. Rủi ro tổng hợp thấp.',
+   factors:[
+    {label:'Hồ sơ đầy đủ',val:92,color:'var(--green)'},
+    {label:'Lịch sử lái xe sạch',val:88,color:'var(--green)'},
+    {label:'Xe đời mới 2022',val:85,color:'var(--green)'},
+    {label:'No-claim 3 năm',val:95,color:'var(--green)'},
+    {label:'Khu vực rủi ro thấp',val:78,color:'var(--cyan)'},
+   ],
+   steps:[
+    {icon:'📥',color:'rgba(26,95,232,0.15)',title:'Nhận hồ sơ từ Portal','time':'14:22:03'},
+    {icon:'🔍',color:'rgba(0,196,232,0.12)',title:'Data validation – 12 trường kiểm tra','time':'14:22:03'},
+    {icon:'🤖',color:'rgba(0,214,143,0.1)',title:'UW Agent phân tích – 47 features','time':'14:22:04'},
+    {icon:'✅',color:'rgba(0,214,143,0.12)',title:'Phê duyệt tự động (confidence 97.3%)','time':'14:22:05'},
+    {icon:'📧',color:'rgba(245,166,35,0.1)',title:'Email xác nhận gửi cho khách hàng','time':'14:22:06'},
+   ]},
+  {id:'FR-2024-0846',agent:'Fraud Agent',icon:'🕵️',result:'Flagged',confidence:89.1,time:'3 phút trước',
+   subject:'Bồi thường xe – Trần Thị B',policy:'BHVC-20240302-1234',
+   badgeBg:'rgba(245,166,35,0.12)',badgeColor:'var(--amber)',
+   explanation:'Phát hiện 3 dấu hiệu bất thường: claim sớm, gara quen thuộc, số tiền bất thường.',
+   factors:[
+    {label:'Claim sau 8 ngày mua BH',val:88,color:'#FF7070'},
+    {label:'Gara dùng 4 lần liên tiếp',val:78,color:'#FF7070'},
+    {label:'Số tiền 180M – bất thường',val:72,color:'var(--amber)'},
+    {label:'Không có nhân chứng',val:55,color:'var(--amber)'},
+    {label:'Hồ sơ thiếu biên bản CA',val:48,color:'var(--amber)'},
+   ],
+   steps:[
+    {icon:'📥',color:'rgba(26,95,232,0.15)',title:'Nhận hồ sơ bồi thường','time':'14:21:12'},
+    {icon:'⚡',color:'rgba(255,77,77,0.1)',title:'Fraud Agent scoring – real-time','time':'14:21:12'},
+    {icon:'🕸️',color:'rgba(255,77,77,0.1)',title:'Network analysis – phát hiện pattern','time':'14:21:13'},
+    {icon:'🚨',color:'rgba(255,77,77,0.12)',title:'Flag gian lận nghi ngờ (score 89.1)','time':'14:21:13'},
+    {icon:'📋',color:'rgba(245,166,35,0.1)',title:'Tạo investigation case tự động','time':'14:21:14'},
+   ]},
+  {id:'UW-2024-0845',agent:'UW Agent',icon:'📝',result:'Approved',confidence:94.8,time:'4 phút trước',
+   subject:'Bảo hiểm sức khỏe – Lê Văn C',policy:'BHSK-20240411-8823',
+   badgeBg:'rgba(0,214,143,0.12)',badgeColor:'var(--green)',
+   explanation:'Phê duyệt thẳng. Sức khỏe tốt, tuổi trung bình, không tiền sử bệnh lý.',
+   factors:[
+    {label:'Sức khỏe hiện tại',val:90,color:'var(--green)'},
+    {label:'Tuổi 34 – nhóm thấp rủi ro',val:86,color:'var(--green)'},
+    {label:'Không tiền sử bệnh lý',val:92,color:'var(--green)'},
+    {label:'Hồ sơ hoàn chỉnh',val:88,color:'var(--green)'},
+    {label:'BMI bình thường',val:82,color:'var(--cyan)'},
+   ],
+   steps:[
+    {icon:'📥',color:'rgba(26,95,232,0.15)',title:'Nhận đơn bảo hiểm sức khỏe','time':'14:20:45'},
+    {icon:'🏥',color:'rgba(0,196,232,0.12)',title:'Truy xuất dữ liệu y tế từ database','time':'14:20:46'},
+    {icon:'🤖',color:'rgba(0,214,143,0.1)',title:'UW Agent phân tích risk profile','time':'14:20:47'},
+    {icon:'✅',color:'rgba(0,214,143,0.12)',title:'Phê duyệt – STP không cần xem xét','time':'14:20:48'},
+   ]},
+  {id:'PR-2024-0844',agent:'Pricing Agent',icon:'💰',result:'Quoted',confidence:null,time:'5 phút trước',
+   subject:'Báo giá xe – Phạm Thị D',policy:'QUOTE-20240411-0391',
+   badgeBg:'rgba(0,196,232,0.12)',badgeColor:'var(--cyan)',
+   explanation:'Tính phí cá nhân hóa dựa trên 12 yếu tố rủi ro. Phí đề xuất: 3.2M VNĐ/năm.',
+   factors:[
+    {label:'Rủi ro lái xe tổng hợp',val:65,color:'var(--cyan)'},
+    {label:'Xe đời 2019 – bình thường',val:50,color:'var(--amber)'},
+    {label:'Khu vực Quận 1 – cao hơn TB',val:72,color:'var(--amber)'},
+    {label:'1 vi phạm nhỏ – điều chỉnh',val:35,color:'var(--amber)'},
+    {label:'No-claim 2 năm – giảm phí',val:20,color:'var(--green)'},
+   ],
+   steps:[
+    {icon:'📊',color:'rgba(26,95,232,0.15)',title:'Nhận yêu cầu báo giá từ agent','time':'14:19:55'},
+    {icon:'📈',color:'rgba(26,111,255,0.1)',title:'Pricing Agent phân tích 12 features','time':'14:19:55'},
+    {icon:'💰',color:'rgba(0,196,232,0.12)',title:'Tính phí: 3.2M VNĐ/năm','time':'14:19:56'},
+    {icon:'📧',color:'rgba(0,196,232,0.1)',title:'Gửi báo giá qua email + SMS','time':'14:19:57'},
+   ]},
+  {id:'UW-2024-0842',agent:'UW Agent',icon:'📝',result:'Escalated',confidence:64.2,time:'7 phút trước',
+   subject:'Thẩm định nhân thọ – Hoàng Văn E',policy:'BHNL-20240411-2201',
+   badgeBg:'rgba(167,139,250,0.1)',badgeColor:'#A78BFA',
+   explanation:'AI không đủ tự tin để quyết định. Escalate đến chuyên gia UW với đầy đủ context.',
+   factors:[
+    {label:'Tiền sử bệnh tim 5 năm trước',val:68,color:'#FF7070'},
+    {label:'Tuổi 58 – cần kiểm tra bổ sung',val:60,color:'var(--amber)'},
+    {label:'Số tiền BH 5 tỷ – lớn',val:72,color:'var(--amber)'},
+    {label:'Nghề nghiệp rủi ro cao',val:55,color:'var(--amber)'},
+    {label:'Hồ sơ y tế chưa đầy đủ',val:45,color:'var(--amber)'},
+   ],
+   steps:[
+    {icon:'📥',color:'rgba(26,95,232,0.15)',title:'Nhận đơn bảo hiểm nhân thọ','time':'14:17:22'},
+    {icon:'🤖',color:'rgba(0,196,232,0.12)',title:'UW Agent phân tích – confidence thấp','time':'14:17:23'},
+    {icon:'⬆️',color:'rgba(167,139,250,0.1)',title:'Escalate với AI-prepared context','time':'14:17:24'},
+    {icon:'👤',color:'rgba(245,166,35,0.1)',title:'Assign: Senior UW Trần Minh (ETA 2h)','time':'14:17:24'},
+   ]},
+];
+
+var activeId = null;
+
+function renderList() {
+  var html = '';
+  decisions.forEach(function(d) {
+    var isActive = d.id === activeId;
+    html += '<div class="decision-item' + (isActive ? ' active' : '') + '" onclick="showDetail(\'' + d.id + '\')">' +
+      '<div class="di-id">' + d.id + ' · ' + d.time + '</div>' +
+      '<div class="di-title">' + d.subject + '</div>' +
+      '<div class="di-meta">' +
+        '<span style="font-size:14px">' + d.icon + '</span>' +
+        '<span style="font-size:11px;color:var(--text3)">' + d.agent + '</span>' +
+        '<span class="badge" style="background:' + d.badgeBg + ';color:' + d.badgeColor + ';margin-left:auto">' + d.result + '</span>' +
+      '</div>' +
+    '</div>';
+  });
+  document.getElementById('dec-list').innerHTML = html;
+}
+
+function showDetail(id) {
+  activeId = id;
+  renderList();
+  var d = decisions.find(function(x){ return x.id === id; });
+  if (!d) return;
+
+  var factorBars = d.factors.map(function(f) {
+    return '<div class="xai-bar">' +
+      '<div class="xai-label">' + f.label + '</div>' +
+      '<div class="xai-track"><div class="xai-fill" style="width:' + f.val + '%;background:' + f.color + '"></div></div>' +
+      '<div class="xai-val" style="color:' + f.color + '">' + f.val + '%</div>' +
+    '</div>';
+  }).join('');
+
+  var stepList = d.steps.map(function(s) {
+    return '<div class="tl-step">' +
+      '<div class="tl-dot" style="background:' + s.color + ';font-size:14px">' + s.icon + '</div>' +
+      '<div class="tl-content"><div class="tl-title">' + s.title + '</div><div class="tl-time">' + s.time + '</div></div>' +
+    '</div>';
+  }).join('');
+
+  var confBadge = d.confidence
+    ? '<span style="font-size:13px;color:var(--cyan);font-weight:700">Confidence: ' + d.confidence + '%</span>'
+    : '<span style="font-size:13px;color:var(--cyan);font-weight:700">Pricing completed</span>';
+
+  document.getElementById('detail-panel').innerHTML =
+    '<div class="detail-header">' +
+      '<div>' +
+        '<div style="font-size:11px;color:var(--text3);margin-bottom:4px">' + d.id + ' · ' + d.agent + '</div>' +
+        '<h3 style="font-size:17px;margin-bottom:4px">' + d.icon + ' ' + d.subject + '</h3>' +
+        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
+          '<span class="badge" style="background:' + d.badgeBg + ';color:' + d.badgeColor + ';font-size:12px;padding:4px 12px">' + d.result + '</span>' +
+          confBadge +
+          '<span style="font-size:12px;color:var(--text3)">' + d.time + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div style="display:flex;gap:8px">' +
+        '<button class="action-btn" style="background:rgba(255,77,77,0.1);color:#FF7070" onclick="alert(\'Override đã ghi lại trong audit trail. Lý do bắt buộc trong hệ thống thực.\')">Override</button>' +
+        '<button class="action-btn" style="background:rgba(26,95,232,0.15);color:#5B96FF" onclick="alert(\'Escalate thành công. Assigned: Senior Specialist.\')">Escalate</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="detail-body">' +
+      '<div style="margin-bottom:20px">' +
+        '<h3 style="font-size:13px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3);margin-bottom:12px">Giải thích AI (XAI)</h3>' +
+        '<div style="background:var(--navy3);border-radius:10px;padding:14px;margin-bottom:10px;font-size:13px;color:var(--text2);line-height:1.6">' + d.explanation + '</div>' +
+        factorBars +
+      '</div>' +
+      '<div>' +
+        '<h3 style="font-size:13px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3);margin-bottom:12px">Audit Trail</h3>' +
+        '<div style="background:var(--navy3);border-radius:10px;padding:2px 14px">' + stepList + '</div>' +
+      '</div>' +
+    '</div>';
+}
+
+renderList();
+showDetail('UW-2024-0847');
+
+window.addEventListener('scroll', function() {
+  document.querySelector('nav').style.background = window.scrollY > 50 ? 'rgba(5,13,30,0.97)' : 'rgba(5,13,30,0.9)';
+});
+</script>
+</body>
+</html>
